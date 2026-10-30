@@ -368,9 +368,26 @@ export function ProductDetailPage() {
                             </span>
                         )}
 
-                        <h1 className="text-2xl md:text-4xl font-extrabold text-white mb-4 leading-tight tracking-tight">
+                        <h1 className="text-2xl md:text-4xl font-extrabold text-white mb-2 leading-tight tracking-tight">
                             {product.ad}
                         </h1>
+
+                        {/* Tagline / Penerangan Ringkas & Berat Bersih */}
+                        <div className="flex flex-wrap items-center gap-2.5 mb-4">
+                            {product.kisaAciklama && (
+                                <span className="text-xs text-emerald-300 font-mono font-medium bg-emerald-500/10 px-2.5 py-1 rounded-lg border border-emerald-500/20">
+                                    {product.kisaAciklama}
+                                </span>
+                            )}
+                            {product.agirlik && (
+                                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-mono text-white/80">
+                                    <span className="text-white/50">Berat:</span>
+                                    <strong className="text-emerald-400">
+                                        {Number(product.agirlik) < 1 ? `${Math.round(Number(product.agirlik) * 1000)} g` : `${Number(product.agirlik)} kg`}
+                                    </strong>
+                                </span>
+                            )}
+                        </div>
 
                         {/* Price */}
                         <div className="flex flex-col gap-1 mb-6">

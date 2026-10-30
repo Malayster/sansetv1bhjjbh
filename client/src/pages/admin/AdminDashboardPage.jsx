@@ -400,7 +400,9 @@ export function AdminDashboardPage() {
         indirimliFiyat: '',
         kategoriId: '',
         stokAdedi: 10,
-        agirlik: 0.5,
+        weightUnit: 'g', // 'g' | 'kg'
+        weightValue: 250,
+        agirlik: 0.25,
         resimUrl: '',
         resimUrl2: '',
         aciklama: '',
@@ -410,6 +412,48 @@ export function AdminDashboardPage() {
         aktif: true,
         oneCikan: false
     });
+
+    // Pembantu Format Berat Produk Pintar (Gram & Kilogram)
+    const formatProductWeight = (weightInKg) => {
+        if (!weightInKg || isNaN(weightInKg)) return '250 g';
+        const num = Number(weightInKg);
+        if (num < 1) {
+            return `${Math.round(num * 1000)} g`;
+        }
+        return `${num % 1 === 0 ? num : num.toFixed(2)} kg`;
+    };
+
+    const handleWeightUnitChange = (newUnit) => {
+        if (newUnit === productForm.weightUnit) return;
+        const currentVal = Number(productForm.weightValue) || (newUnit === 'g' ? 0.25 : 250);
+        if (newUnit === 'g') {
+            const inGrams = Math.round(currentVal * 1000);
+            setProductForm(prev => ({
+                ...prev,
+                weightUnit: 'g',
+                weightValue: inGrams,
+                agirlik: inGrams / 1000
+            }));
+        } else {
+            const inKg = Number((currentVal / 1000).toFixed(3));
+            setProductForm(prev => ({
+                ...prev,
+                weightUnit: 'kg',
+                weightValue: inKg,
+                agirlik: inKg
+            }));
+        }
+    };
+
+    const handleWeightValueChange = (val) => {
+        const num = Number(val);
+        const inKg = productForm.weightUnit === 'g' ? (num / 1000) : num;
+        setProductForm(prev => ({
+            ...prev,
+            weightValue: val,
+            agirlik: inKg
+        }));
+    };
 
     // Keadaan Modal Urus Pesanan
     const [selectedOrder, setSelectedOrder] = useState(null);
@@ -432,7 +476,9 @@ export function AdminDashboardPage() {
             indirimliFiyat: '',
             kategoriId: categories[0]?.id || '',
             stokAdedi: 10,
-            agirlik: 0.5,
+            weightUnit: 'g',
+            weightValue: 250,
+            agirlik: 0.25,
             resimUrl: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=500&auto=format&fit=crop&q=80',
             resimUrl2: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=500&auto=format&fit=crop&q=80',
             aciklama: '',
@@ -459,13 +505,19 @@ export function AdminDashboardPage() {
             }
         }
 
+        const rawWeight = Number(prod.agirlik || prod.desi || 0.5);
+        const weightUnit = rawWeight < 1 ? 'g' : 'kg';
+        const weightValue = weightUnit === 'g' ? Math.round(rawWeight * 1000) : rawWeight;
+
         setProductForm({
             ad: prod.ad || '',
             fiyat: String(prod.fiyat || ''),
             indirimliFiyat: prod.indirimliFiyat ? String(prod.indirimliFiyat) : '',
             kategoriId: prod.kategoriId || '',
             stokAdedi: Number(prod.stokAdedi || 0),
-            agirlik: Number(prod.agirlik || prod.desi || 0.5),
+            weightUnit,
+            weightValue,
+            agirlik: rawWeight,
             resimUrl: img1,
             resimUrl2: img2,
             aciklama: prod.aciklama || '',
@@ -492,13 +544,19 @@ export function AdminDashboardPage() {
             }
         }
 
+        const rawWeight = Number(prod.agirlik || prod.desi || 0.5);
+        const weightUnit = rawWeight < 1 ? 'g' : 'kg';
+        const weightValue = weightUnit === 'g' ? Math.round(rawWeight * 1000) : rawWeight;
+
         setProductForm({
             ad: `${prod.ad} (Salinan)`,
             fiyat: String(prod.fiyat || ''),
             indirimliFiyat: prod.indirimliFiyat ? String(prod.indirimliFiyat) : '',
             kategoriId: prod.kategoriId || categories[0]?.id || '',
             stokAdedi: Number(prod.stokAdedi || 10),
-            agirlik: Number(prod.agirlik || prod.desi || 0.5),
+            weightUnit,
+            weightValue,
+            agirlik: rawWeight,
             resimUrl: img1,
             resimUrl2: img2,
             aciklama: prod.aciklama || '',
@@ -561,14 +619,21 @@ export function AdminDashboardPage() {
                 { url: img1, sira: 0 },
                 { url: img2, sira: 1 }
             ];
+            let finalWeight = productForm.weightUnit === 'g'
+                ? Number(productForm.weightValue || 250) / 1000
+                : Number(productForm.weightValue || 0.5);
+            if (!finalWeight || isNaN(finalWeight) || finalWeight <= 0) {
+                finalWeight = 0.05; // 50g minima
+            }
+
             const payload = {
                 ad: productForm.ad,
                 fiyat: Number(productForm.fiyat),
                 indirimliFiyat: productForm.indirimliFiyat ? Number(productForm.indirimliFiyat) : null,
                 kategoriId: productForm.kategoriId || categories[0]?.id || null,
                 stokAdedi: Number(productForm.stokAdedi || 0),
-                desi: Number(productForm.agirlik || 0.5),
-                agirlik: Number(productForm.agirlik || 0.5),
+                desi: Number(finalWeight.toFixed(3)),
+                agirlik: Number(finalWeight.toFixed(3)),
                 resimUrl: img1,
                 resimler: resimlerList,
                 aciklama: productForm.aciklama,
@@ -1916,7 +1981,8 @@ export function AdminDashboardPage() {
                             </div>
                         </div>
 
-                        <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+                        {/* Paparan Jadual Desktop (hidden md:block) */}
+                        <div className="hidden md:block bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-sm">
                             <div className="overflow-x-auto">
                                 <table className="w-full text-left text-sm">
                                     <thead>
@@ -1967,7 +2033,9 @@ export function AdminDashboardPage() {
                                                 </td>
                                                 <td className="p-4 text-xs">
                                                     <div className="font-bold text-slate-300">{prod.kategoriAd || 'Umum'}</div>
-                                                    <div className="text-slate-500 font-mono mt-0.5">Berat: {prod.agirlik || prod.desi || 0.5} kg</div>
+                                                    <div className="text-slate-400 font-mono mt-0.5 font-bold">
+                                                        Berat: {formatProductWeight(prod.agirlik || prod.desi)}
+                                                    </div>
                                                 </td>
                                                 <td className="p-4">
                                                     <div className="font-black text-amber-400 text-base leading-tight">
@@ -2056,6 +2124,134 @@ export function AdminDashboardPage() {
                                     </tbody>
                                 </table>
                             </div>
+                        </div>
+
+                        {/* Paparan Kad Mobile Khusus Telefon (md:hidden) */}
+                        <div className="md:hidden space-y-3">
+                            {filteredProducts.length === 0 ? (
+                                <div className="bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center text-slate-500 text-xs">
+                                    Tiada produk dijumpai untuk carian/penapis ini.
+                                </div>
+                            ) : filteredProducts.map(prod => (
+                                <div key={prod.id} className="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3 shadow-md">
+                                    {/* Bahagian Atas: Gambar + Tajuk + Kategori + Star */}
+                                    <div className="flex items-start gap-3">
+                                        <img
+                                            src={prod.resimUrl || 'https://via.placeholder.com/80'}
+                                            alt={prod.ad}
+                                            className="w-14 h-14 object-cover rounded-xl bg-slate-800 shrink-0 border border-slate-700/80"
+                                        />
+                                        <div className="flex-1 min-w-0">
+                                            <div className="font-bold text-white text-sm leading-snug line-clamp-1">{prod.ad}</div>
+                                            <div className="flex items-center gap-2 mt-1">
+                                                <span className="text-[10px] font-bold text-slate-300 px-2 py-0.5 rounded bg-slate-800 border border-slate-700">
+                                                    {prod.kategoriAd || 'Umum'}
+                                                </span>
+                                                <span className="text-[10px] font-mono font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
+                                                    {formatProductWeight(prod.agirlik || prod.desi)}
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            onClick={() => handleToggleFeatured(prod)}
+                                            className={`p-2 rounded-xl transition cursor-pointer shrink-0 ${
+                                                prod.oneCikan
+                                                    ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                                                    : 'bg-slate-800 text-slate-500 hover:text-amber-300'
+                                            }`}
+                                            title="Togol Pilihan Ramai"
+                                        >
+                                            <Star size={16} className={prod.oneCikan ? 'fill-amber-400 text-amber-400' : ''} />
+                                        </button>
+                                    </div>
+
+                                    {/* Bahagian Tengah: Harga & Status */}
+                                    <div className="flex items-center justify-between pt-2 border-t border-slate-800/80">
+                                        <div>
+                                            <div className="text-[10px] uppercase font-bold text-slate-500">Harga Jualan</div>
+                                            <div className="flex items-baseline gap-1.5">
+                                                <span className="font-black text-amber-400 text-base">
+                                                    RM {Number(prod.indirimliFiyat || prod.fiyat || 0).toFixed(2)}
+                                                </span>
+                                                {prod.indirimliFiyat && Number(prod.indirimliFiyat) !== Number(prod.fiyat) && (
+                                                    <span className="text-[11px] text-slate-500 line-through">
+                                                        RM {Number(prod.fiyat || 0).toFixed(2)}
+                                                    </span>
+                                                )}
+                                            </div>
+                                        </div>
+
+                                        {/* Butang Togol Aktif / Nyahaktif Mobile */}
+                                        <button
+                                            type="button"
+                                            onClick={() => handleToggleProductStatus(prod)}
+                                            className={`px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
+                                                prod.aktif !== false
+                                                    ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+                                                    : 'bg-slate-800 text-slate-400 border border-slate-700'
+                                            }`}
+                                        >
+                                            <span className={`w-2 h-2 rounded-full ${prod.aktif !== false ? 'bg-emerald-400 animate-pulse' : 'bg-slate-500'}`} />
+                                            <span>{prod.aktif !== false ? 'Aktif' : 'Nyahaktif'}</span>
+                                        </button>
+                                    </div>
+
+                                    {/* Bahagian Bawah: Baki Stok Pantas & Tindakan CRUD */}
+                                    <div className="flex items-center justify-between pt-2 border-t border-slate-800/80 gap-2">
+                                        {/* Stepper Stok Pantas */}
+                                        <div className="flex items-center gap-1.5 bg-slate-950/80 p-1 rounded-xl border border-slate-800">
+                                            <button
+                                                type="button"
+                                                onClick={() => handleQuickStock(prod, -1)}
+                                                className="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 active:scale-95 transition cursor-pointer"
+                                                title="Tolak 1 unit"
+                                            >
+                                                <Minus size={14} />
+                                            </button>
+                                            <span className="font-mono font-bold text-xs min-w-[3rem] text-center text-white">
+                                                {prod.stokAdedi || 0} unit
+                                            </span>
+                                            <button
+                                                type="button"
+                                                onClick={() => handleQuickStock(prod, 1)}
+                                                className="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 active:scale-95 transition cursor-pointer"
+                                                title="Tambah 1 unit"
+                                            >
+                                                <Plus size={14} />
+                                            </button>
+                                        </div>
+
+                                        {/* Butang Tindakan: Duplicate, Edit, Padam */}
+                                        <div className="flex items-center gap-1.5">
+                                            <button
+                                                type="button"
+                                                onClick={() => handleDuplicateProduct(prod)}
+                                                className="p-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl transition cursor-pointer"
+                                                title="Klon / Salin"
+                                            >
+                                                <Copy size={15} />
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => openEditProductModal(prod)}
+                                                className="p-2.5 bg-amber-500/15 hover:bg-amber-500/25 text-amber-400 border border-amber-500/30 rounded-xl transition cursor-pointer"
+                                                title="Sunting"
+                                            >
+                                                <Edit2 size={15} />
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => handleDeleteProduct(prod.id)}
+                                                className="p-2.5 bg-red-500/15 hover:bg-red-500/25 text-red-400 border border-red-500/30 rounded-xl transition cursor-pointer"
+                                                title="Padam"
+                                            >
+                                                <Trash2 size={15} />
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
                         </div>
                     </div>
                 )}
@@ -2208,8 +2404,8 @@ export function AdminDashboardPage() {
                             </div>
                         </div>
 
-                        {/* Jadual Utama Pesanan dengan Butang Cetak Slip EasyParcel & Urus */}
-                        <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+                        {/* Jadual Utama Pesanan Desktop (hidden md:block) */}
+                        <div className="hidden md:block bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
                             <div className="overflow-x-auto">
                                 <table className="w-full text-left text-sm">
                                     <thead>
@@ -2375,6 +2571,151 @@ export function AdminDashboardPage() {
                                     </tbody>
                                 </table>
                             </div>
+                        </div>
+
+                        {/* Paparan Kad Pesanan Mobile Khusus Telefon (md:hidden) */}
+                        <div className="md:hidden space-y-3">
+                            {filteredOrders.length === 0 ? (
+                                <div className="bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center text-slate-500 text-xs">
+                                    Tiada rekod pesanan dijumpai untuk kriteria ini.
+                                </div>
+                            ) : filteredOrders.map(order => {
+                                const status = getStatusBadge(order.durum);
+                                const buyerName = order.aliciAdSoyad || order.misafirBilgi?.ad || `${order.ad || ''} ${order.soyad || ''}`.trim() || 'Pelanggan';
+                                const buyerPhone = order.aliciTelefon || order.misafirBilgi?.telefon || order.telefon || '-';
+                                const address = order.teslimatAdresi?.adres || order.adres || '-';
+                                const state = order.teslimatAdresi?.sehir || order.sehir || 'Kedah';
+                                const district = order.teslimatAdresi?.ilce || order.ilce || '-';
+                                const orderNum = order.siparisNumarasi || order.siparisNo;
+                                const items = order.items || order.kalemler || [];
+                                const StatusIcon = status.icon || Clock;
+
+                                return (
+                                    <div key={order.id} className="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3 shadow-md">
+                                        {/* Header Kad: No Pesanan, Tarikh, Status */}
+                                        <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-slate-800">
+                                            <div>
+                                                <div className="font-mono font-black text-white text-base">#{orderNum}</div>
+                                                <div className="text-[11px] text-slate-400 mt-0.5">
+                                                    {order.olusturulmaTarihi ? new Date(order.olusturulmaTarihi).toLocaleDateString('ms-MY', {
+                                                        day: 'numeric',
+                                                        month: 'short',
+                                                        year: 'numeric'
+                                                    }) : '-'}
+                                                </div>
+                                            </div>
+                                            <span className={`px-2.5 py-1 rounded-full text-xs font-bold inline-flex items-center gap-1.5 ${status.cls}`}>
+                                                <StatusIcon size={12} className="shrink-0" />
+                                                <span>{status.label}</span>
+                                            </span>
+                                        </div>
+
+                                        {/* Maklumat Pembeli & Telefon + WhatsApp */}
+                                        <div className="flex items-center justify-between text-xs">
+                                            <div>
+                                                <div className="font-bold text-white text-sm">{buyerName}</div>
+                                                <div className="text-slate-400 font-mono text-[11px] mt-0.5">{buyerPhone}</div>
+                                                <div className="text-[11px] text-slate-400 mt-1 line-clamp-1">{district}, {state}</div>
+                                            </div>
+                                            {buyerPhone && buyerPhone !== '-' && (
+                                                <a
+                                                    href={`https://wa.me/${buyerPhone.replace(/[^0-9]/g, '').startsWith('6') ? buyerPhone.replace(/[^0-9]/g, '') : '6' + buyerPhone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Salam ${buyerName}, pesanan anda #${orderNum} di DIN'O EMPIRE sedang diproses.`)}`}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="inline-flex items-center gap-1 px-3 py-2 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/30 rounded-xl text-xs font-bold cursor-pointer"
+                                                >
+                                                    <MessageCircle size={14} />
+                                                    <span>WhatsApp</span>
+                                                </a>
+                                            )}
+                                        </div>
+
+                                        {/* Ringkasan Item & Jumlah Bayaran */}
+                                        <div className="bg-slate-950/70 p-3 rounded-xl border border-slate-800/80 flex items-center justify-between">
+                                            <div>
+                                                <div className="text-[11px] text-slate-400">
+                                                    {items.length > 0 ? `${items[0].quantity || 1}x ${items[0].name || items[0].ad || 'Item'}` : '1 Pakej Pesanan'}
+                                                </div>
+                                                {order.kargoTakipNo ? (
+                                                    <span className="font-mono text-[10px] text-blue-300 font-bold block mt-0.5">
+                                                        Pos: {order.kargoTakipNo}
+                                                    </span>
+                                                ) : (
+                                                    <span className="text-[10px] text-slate-500 italic block mt-0.5">Belum ada no. tracking</span>
+                                                )}
+                                            </div>
+                                            <div className="text-right">
+                                                <div className="text-[10px] text-slate-500 uppercase font-bold">Jumlah FPX</div>
+                                                <div className="text-lg font-black text-amber-400 font-mono">
+                                                    RM {Number(order.toplamTutar || 0).toFixed(2)}
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        {/* Dropdown Tukar Status Pantas (Full-Width Mobile) */}
+                                        <div>
+                                            <label className="text-[10px] font-bold text-slate-400 uppercase block mb-1">Kemas Kini Status:</label>
+                                            <select
+                                                value={order.durum || 'BEKLEMEDE'}
+                                                onChange={(e) => handleQuickUpdateOrderStatus(order.id, e.target.value)}
+                                                className="w-full text-xs bg-slate-950 border border-slate-800 text-slate-200 rounded-xl px-3 py-2 font-bold focus:outline-none focus:border-amber-500 cursor-pointer"
+                                            >
+                                                <option value="BEKLEMEDE">⏳ Menunggu Bayaran</option>
+                                                <option value="ODENDI">✓ Dibayar (Proses)</option>
+                                                <option value="HAZIRLANIYOR">📦 Sedang Bungkus</option>
+                                                <option value="KARGOLANDI">🚚 Telah Dipos</option>
+                                                <option value="TESLIM_EDILDI">🎉 Selesai Dihantar</option>
+                                                <option value="IPTAL_EDILDI">❌ Dibatalkan</option>
+                                            </select>
+                                        </div>
+
+                                        {/* Butang Tindakan Baris Bawah */}
+                                        <div className="grid grid-cols-4 gap-2 pt-2 border-t border-slate-800">
+                                            <button
+                                                type="button"
+                                                onClick={() => handleCopyOrderInfo(order)}
+                                                className="flex flex-col items-center justify-center gap-1 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-[10px] font-bold cursor-pointer"
+                                                title="Salin Info"
+                                            >
+                                                <Clipboard size={14} />
+                                                <span>Salin</span>
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => setPrintingOrder(order)}
+                                                className="flex flex-col items-center justify-center gap-1 py-2 bg-blue-600/15 hover:bg-blue-600/25 text-blue-400 border border-blue-500/20 rounded-xl text-[10px] font-bold cursor-pointer"
+                                                title="Slip Pos EasyParcel"
+                                            >
+                                                <Printer size={14} />
+                                                <span>Slip Pos</span>
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    setSelectedOrder(order);
+                                                    setOrderStatus(order.durum || 'BEKLEMEDE');
+                                                    setTrackingNumber(order.kargoTakipNo || '');
+                                                    setCourierName(order.kargoFirmasi || 'J&T Express');
+                                                }}
+                                                className="flex flex-col items-center justify-center gap-1 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 rounded-xl text-[10px] font-black cursor-pointer shadow-sm"
+                                                title="Urus Tracking"
+                                            >
+                                                <Edit2 size={14} />
+                                                <span>Urus</span>
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => handleDeleteOrder(order.id, orderNum)}
+                                                className="flex flex-col items-center justify-center gap-1 py-2 bg-red-600/15 hover:bg-red-600/25 text-red-400 border border-red-500/20 rounded-xl text-[10px] font-bold cursor-pointer"
+                                                title="Padam Pesanan"
+                                            >
+                                                <Trash2 size={14} />
+                                                <span>Padam</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                );
+                            })}
                         </div>
                     </div>
                 )}
@@ -3457,14 +3798,53 @@ export function AdminDashboardPage() {
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Berat Pos (kg)</label>
-                                    <input
-                                        type="number"
-                                        step="0.05"
-                                        value={productForm.agirlik || 0.5}
-                                        onChange={(e) => setProductForm({ ...productForm, agirlik: Number(e.target.value) })}
-                                        className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-amber-500 font-bold"
-                                    />
+                                    <div className="flex items-center justify-between mb-1">
+                                        <label className="block text-xs font-bold text-slate-300 uppercase">Berat Pos</label>
+                                        <div className="inline-flex rounded-lg bg-slate-950 p-0.5 border border-slate-800">
+                                            <button
+                                                type="button"
+                                                onClick={() => handleWeightUnitChange('g')}
+                                                className={`px-2 py-0.5 rounded text-[10px] font-black transition cursor-pointer ${
+                                                    productForm.weightUnit === 'g'
+                                                        ? 'bg-amber-500 text-slate-950 shadow-xs'
+                                                        : 'text-slate-400 hover:text-white'
+                                                }`}
+                                            >
+                                                g
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => handleWeightUnitChange('kg')}
+                                                className={`px-2 py-0.5 rounded text-[10px] font-black transition cursor-pointer ${
+                                                    productForm.weightUnit === 'kg'
+                                                        ? 'bg-amber-500 text-slate-950 shadow-xs'
+                                                        : 'text-slate-400 hover:text-white'
+                                                }`}
+                                            >
+                                                kg
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div className="relative">
+                                        <input
+                                            type="number"
+                                            step={productForm.weightUnit === 'g' ? '10' : '0.05'}
+                                            min="1"
+                                            required
+                                            value={productForm.weightValue}
+                                            onChange={(e) => handleWeightValueChange(e.target.value)}
+                                            placeholder={productForm.weightUnit === 'g' ? 'Cth: 250' : 'Cth: 0.25'}
+                                            className="w-full pr-10 pl-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-amber-500 font-bold font-mono"
+                                        />
+                                        <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-amber-400 font-mono">
+                                            {productForm.weightUnit}
+                                        </span>
+                                    </div>
+                                    <div className="text-[10px] text-slate-400 mt-1">
+                                        {productForm.weightUnit === 'g'
+                                            ? `≈ ${(Number(productForm.weightValue || 0) / 1000).toFixed(2)} kg`
+                                            : `≈ ${Math.round(Number(productForm.weightValue || 0) * 1000)} g`}
+                                    </div>
                                 </div>
                             </div>
 

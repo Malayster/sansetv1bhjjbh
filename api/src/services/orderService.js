@@ -218,60 +218,17 @@ export class OrderService {
         const isKedah = state.includes('kedah');
         const isBorneo = state.includes('sabah') || state.includes('sarawak') || state.includes('labuan');
 
-        let rawModel = (settings?.kargoPolitikaTuru || 'BUYER_TANGGUNG').toUpperCase();
-        if (rawModel === 'UCRETSIZ') rawModel = 'OWNER_TANGGUNG';
-        if (rawModel === 'SABIT_UCRET') rawModel = 'BUYER_TANGGUNG';
-
-        let fullZoneFee = Number(settings?.posSemenanjung ?? settings?.kargoSabitUcret ?? 8.00);
-        if (isKedah) fullZoneFee = Number(settings?.posKedah ?? 6.00);
-        else if (isBorneo) fullZoneFee = Number(settings?.posBorneo ?? 15.00);
+        let shippingFee = Number(settings?.posSemenanjung ?? settings?.kargoSabitUcret ?? 8.00);
+        if (isKedah) shippingFee = Number(settings?.posKedah ?? 6.00);
+        else if (isBorneo) shippingFee = Number(settings?.posBorneo ?? 15.00);
 
         const freeShippingLimit = Number(settings?.freeShippingMin ?? settings?.ucretsizKargoAltLimit ?? 100.00);
-
-        let shippingFee = fullZoneFee;
-        if (rawModel === 'OWNER_TANGGUNG') {
-            // Cara 1: Owner tanggung sepenuhnya (100% Free Shipping)
-            shippingFee = 0.00;
-        } else if (rawModel === 'KONGSI_SUBSIDI') {
-            // Cara 3: Sama-sama kongsi subsidi
-            let sharedBuyerRate = 4.00;
-            if (isKedah) sharedBuyerRate = Number(settings?.kongsiKadarKedah ?? 3.00);
-            else if (isBorneo) sharedBuyerRate = Number(settings?.kongsiKadarBorneo ?? 8.00);
-            else sharedBuyerRate = Number(settings?.kongsiKadarSemenanjung ?? 4.00);
-
-            if (freeShippingLimit > 0 && subTotal >= freeShippingLimit && !isBorneo) {
-                shippingFee = 0.00;
-            } else {
-                shippingFee = Math.min(sharedBuyerRate, fullZoneFee);
-            }
-        } else {
-            // Cara 2: Buyer tanggung kadar penuh zon
-            if (freeShippingLimit > 0 && subTotal >= freeShippingLimit && !isBorneo) {
-                shippingFee = 0.00;
-            } else {
-                shippingFee = fullZoneFee;
-            }
-        }
+        if (subTotal >= freeShippingLimit && !isBorneo) shippingFee = 0.00;
 
         let couponDiscount = 0;
         if (couponCode && typeof couponCode === 'string') {
             const cleanCode = couponCode.trim().toUpperCase();
-            let validCoupons = { 'TIKTOK10': 10, 'WELCOME10': 10, 'DINO10': 10, 'KILANG15': 15 };
-
-            // Baca kupon dinamik dari tetapan pangkalan data jika ada
-            if (settings?.kargoFiyatListesi) {
-                try {
-                    const parsedCfg = typeof settings.kargoFiyatListesi === 'string' ? JSON.parse(settings.kargoFiyatListesi) : settings.kargoFiyatListesi;
-                    if (Array.isArray(parsedCfg?.coupons)) {
-                        for (const cp of parsedCfg.coupons) {
-                            if (cp?.code && cp?.aktif !== false) {
-                                validCoupons[cp.code.toUpperCase()] = Number(cp.percent || 10);
-                            }
-                        }
-                    }
-                } catch (e) {}
-            }
-
+            const validCoupons = { 'TIKTOK10': 10, 'WELCOME10': 10, 'DINO10': 10, 'KILANG15': 15 };
             const pct = validCoupons[cleanCode] || 0;
             if (pct > 0) {
                 couponDiscount = Number(((subTotal * pct) / 100).toFixed(2));
