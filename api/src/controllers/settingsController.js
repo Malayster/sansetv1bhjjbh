@@ -28,6 +28,7 @@ export class SettingsController {
         if (body.kargoAgirlikCarpani !== undefined) data.kargoAgirlikCarpani = parseFloat(body.kargoAgirlikCarpani);
         if (body.ambarEsikAgirlik !== undefined) data.ambarEsikAgirlik = parseInt(body.ambarEsikAgirlik, 10);
         if (body.ucretsizKargoAltLimit !== undefined) data.ucretsizKargoAltLimit = parseFloat(body.ucretsizKargoAltLimit);
+        if (body.freeShippingMin !== undefined) data.ucretsizKargoAltLimit = parseFloat(body.freeShippingMin);
         if (body.kargoFiyatListesi !== undefined) {
             data.kargoFiyatListesi = typeof body.kargoFiyatListesi === 'object'
                 ? JSON.stringify(body.kargoFiyatListesi)

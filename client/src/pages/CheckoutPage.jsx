@@ -99,7 +99,7 @@ export function CheckoutPage() {
     const subTotal = cartItems.reduce((acc, item) => acc + (Number(item.indirimliFiyat || item.fiyat) * item.quantity), 0);
     const totalWeight = cartItems.reduce((acc, item) => acc + (Number(item.agirlik || 1) * item.quantity), 0);
 
-    const { shippingFee, isFreeShipping } = calculateShippingFee({
+    const { shippingFee, isFreeShipping, subsidyAmount, shippingNote, shippingModel } = calculateShippingFee({
         cartTotal: subTotal,
         totalWeight: totalWeight,
         settings: settings || {},
@@ -126,6 +126,19 @@ export function CheckoutPage() {
             'DINO10': 10,
             'KILANG15': 15
         };
+
+        if (settings?.kargoFiyatListesi) {
+            try {
+                const parsed = typeof settings.kargoFiyatListesi === 'string' ? JSON.parse(settings.kargoFiyatListesi) : settings.kargoFiyatListesi;
+                if (Array.isArray(parsed?.coupons)) {
+                    for (const cp of parsed.coupons) {
+                        if (cp?.code && cp?.aktif !== false) {
+                            validCoupons[cp.code.toUpperCase()] = Number(cp.percent || 10);
+                        }
+                    }
+                }
+            } catch (e) {}
+        }
         if (validCoupons[code]) {
             const pct = validCoupons[code];
             setAppliedCoupon({ code, percent: pct });
@@ -700,8 +713,13 @@ export function CheckoutPage() {
                                         <span className="font-mono font-bold">- RM {couponDiscount.toFixed(2)}</span>
                                     </div>
                                 )}
-                                <div className="flex justify-between">
-                                    <span>Kadar Pos Kurier</span>
+                                <div className="flex justify-between items-center">
+                                    <div className="flex flex-col">
+                                        <span>Kadar Pos Kurier</span>
+                                        {shippingNote && (
+                                            <span className="text-[10px] text-emerald-400/90 font-medium">{shippingNote}</span>
+                                        )}
+                                    </div>
                                     <span className="font-mono font-bold text-white">
                                         {shippingFee === 0 ? <span className="text-emerald-400">PERCUMA</span> : `RM ${shippingFee.toFixed(2)}`}
                                     </span>

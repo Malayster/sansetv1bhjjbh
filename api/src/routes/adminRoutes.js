@@ -377,6 +377,18 @@ router.delete('/brands/:id', requirePermission('brands'), adapt(brandController.
 router.get('/orders', requirePermission('orders'), adapt(orderController.adminGetOrders));
 router.get('/orders/:id', requirePermission('orders'), adapt(orderController.adminGetOrder));
 router.put('/orders/:id', requirePermission('orders'), adapt(orderController.adminUpdateOrder));
+router.delete('/orders/:id', requirePermission('orders'), async (c) => {
+  const id = c.req.param('id');
+  const prisma = getPrisma(c.env);
+  try {
+    await prisma.siparisKalemi.deleteMany({ where: { siparisId: id } }).catch(() => {});
+    await prisma.islemGecmisi.deleteMany({ where: { siparisId: id } }).catch(() => {});
+    await prisma.siparis.delete({ where: { id } });
+    return c.json({ status: 'success', message: 'Pesanan berjaya dipadam daripada pangkalan data.' });
+  } catch (err) {
+    return c.json({ status: 'error', errorMessage: err.message }, 500);
+  }
+});
 
 function getMalaysiaStateCode(stateName = '') {
   const s = String(stateName || '').toLowerCase().trim();
