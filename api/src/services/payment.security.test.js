@@ -3,6 +3,7 @@ import crypto from 'node:crypto';
 import { ParamService } from './paramService.js';
 import { PaytrService } from './paytrService.js';
 import { IyzicoService } from './iyzicoService.js';
+import { ToyyibPayService } from './toyyibpayService.js';
 import { PaymentService } from './paymentService.js';
 import { OrderService } from './orderService.js';
 
@@ -228,5 +229,111 @@ describe('OrderService payment completion', () => {
         payments.cancelPayment.mockRejectedValue(new Error('gateway down'));
         await expect(service.cancelOrder('track-1', 'x')).rejects.toThrow(/Refund could not be completed/);
         expect(repo.cancelOrder).not.toHaveBeenCalled();
+    });
+});
+
+describe('ToyyibPayService.verifyCallback (Security Hardening)', () => {
+    const SECRET_KEY = 'secret-test-key-12345';
+    let toyyib;
+
+    beforeEach(() => {
+        toyyib = new ToyyibPayService({
+            userSecretKey: SECRET_KEY,
+            categoryCode: 'cat-test'
+        });
+    });
+
+    const createValidToyyibHash = (status, orderId, refno, secret = SECRET_KEY) => {
+        return crypto.createHash('md5')
+            .update(`${secret}${status}${orderId}${refno}ok`)
+            .digest('hex');
+    };
+
+    it('rejects a forged callback missing hash parameter', async () => {
+        const result = await toyyib.verifyCallback({
+            status_id: '1',
+            order_id: 'DINO-12345',
+            refno: 'TP998877'
+            // no hash
+        });
+        expect(result.status).toBe('failure');
+        expect(result.errorMessage).toContain('Hash keselamatan ToyyibPay tidak sah');
+    });
+
+    it('rejects a callback with empty string hash', async () => {
+        const result = await toyyib.verifyCallback({
+            status_id: '1',
+            order_id: 'DINO-12345',
+            refno: 'TP998877',
+            hash: ''
+        });
+        expect(result.status).toBe('failure');
+        expect(result.errorMessage).toContain('Hash keselamatan ToyyibPay tidak sah');
+    });
+
+    it('rejects a callback when secret key is not configured', async () => {
+        const unconfigured = new ToyyibPayService({});
+        const hash = createValidToyyibHash('1', 'DINO-12345', 'TP998877', '');
+        const result = await unconfigured.verifyCallback({
+            status_id: '1',
+            order_id: 'DINO-12345',
+            refno: 'TP998877',
+            hash
+        });
+        expect(result.status).toBe('failure');
+        expect(result.errorMessage).toContain('Hash keselamatan ToyyibPay tidak sah');
+    });
+
+    it('rejects a tampered callback where order_id or status was altered', async () => {
+        const validHash = createValidToyyibHash('1', 'DINO-1001', 'TP998877');
+        const result = await toyyib.verifyCallback({
+            status_id: '1',
+            order_id: 'DINO-9999', // tampered
+            refno: 'TP998877',
+            hash: validHash
+        });
+        expect(result.status).toBe('failure');
+        expect(result.errorMessage).toContain('Hash keselamatan ToyyibPay tidak sah');
+    });
+
+    it('accepts a valid signed callback and extracts correct paymentId and amount', async () => {
+        const status = '1';
+        const orderId = 'DINO-1001';
+        const refno = 'TP112233';
+        const validHash = createValidToyyibHash(status, orderId, refno);
+
+        const result = await toyyib.verifyCallback({
+            status_id: status,
+            order_id: orderId,
+            refno: refno,
+            amount: '2800', // 2800 cents = RM28.00
+            hash: validHash
+        });
+
+        expect(result).toMatchObject({
+            status: 'success',
+            paymentId: refno,
+            siparisNumarasi: orderId,
+            amount: 28.00,
+            amountBoundAtInit: true
+        });
+    });
+
+    it('fails when status is not successful (status_id = 3)', async () => {
+        const status = '3';
+        const orderId = 'DINO-1001';
+        const refno = 'TP112233';
+        const validHash = createValidToyyibHash(status, orderId, refno);
+
+        const result = await toyyib.verifyCallback({
+            status_id: status,
+            order_id: orderId,
+            refno: refno,
+            msg: 'Pembayaran dibatalkan oleh pengguna',
+            hash: validHash
+        });
+
+        expect(result.status).toBe('failure');
+        expect(result.errorMessage).toBe('Pembayaran dibatalkan oleh pengguna');
     });
 });

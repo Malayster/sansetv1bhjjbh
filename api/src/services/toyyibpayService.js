@@ -115,19 +115,49 @@ export class ToyyibPayService {
     }
 
     verifyHash(callbackData) {
-        const secretKey = this.config.toyyibpayUserSecretKey || '';
+        const secretKey = this.getUserSecretKey();
         const status = String(callbackData.status || callbackData.status_id || '');
-        const orderId = callbackData.order_id || callbackData.billExternalReferenceNo || '';
-        const refno = callbackData.refno || '';
-        const received = callbackData.hash || '';
+        const orderId = String(callbackData.order_id || callbackData.billExternalReferenceNo || '');
+        const refno = String(callbackData.refno || '');
+        const received = String(callbackData.hash || '').trim();
 
-        if (!received || !secretKey) return true;
+        // 1. Semakan Mandatori: Tolak serta-merta jika tiada hash atau secret key
+        if (!received || !secretKey) {
+            console.warn('[ToyyibPay Security] Ditolak: Parameter hash atau secret key tidak ditemui.');
+            return false;
+        }
 
         const expected = crypto.createHash('md5')
             .update(`${secretKey}${status}${orderId}${refno}ok`)
             .digest('hex');
 
-        return expected.toLowerCase() === String(received).toLowerCase();
+        // 2. Perbandingan Constant-Time (Kalis Timing Side-Channel Attacks)
+        const expectedBuf = Buffer.from(expected.toLowerCase(), 'utf8');
+        const receivedBuf = Buffer.from(received.toLowerCase(), 'utf8');
+        if (expectedBuf.length !== receivedBuf.length) {
+            return false;
+        }
+
+        return crypto.timingSafeEqual(expectedBuf, receivedBuf);
+    }
+
+    async getBillTransactions(billCode) {
+        if (!billCode) return null;
+        const baseUrl = this.getBaseUrl();
+        try {
+            const formData = new URLSearchParams();
+            formData.append('billCode', billCode);
+            const res = await fetch(`${baseUrl}/index.php/api/getBillTransactions`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: formData.toString()
+            });
+            if (!res.ok) return null;
+            return await res.json();
+        } catch (err) {
+            console.error('[ToyyibPay Security] getBillTransactions ralat:', err.message);
+            return null;
+        }
     }
 
     async verifyCallback(callbackData) {
@@ -135,8 +165,8 @@ export class ToyyibPayService {
             return {
                 status: 'failure',
                 paymentId: callbackData.refno || callbackData.billcode,
-                siparisNumarasi: callbackData.order_id,
-                errorMessage: 'Hash ToyyibPay tidak sah.'
+                siparisNumarasi: callbackData.order_id || callbackData.billExternalReferenceNo,
+                errorMessage: 'Hash keselamatan ToyyibPay tidak sah atau tidak disertakan.'
             };
         }
 

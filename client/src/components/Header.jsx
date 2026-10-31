@@ -35,21 +35,12 @@ export function Header() {
     return (
         <header className="sticky top-0 left-0 right-0 z-50 font-sans shadow-2xl">
             {/* ── TOP ANNOUNCEMENT BAR ── */}
-            {settings?.holidayMode?.active ? (
-                <div className="bg-gradient-to-r from-amber-600 via-amber-500 to-amber-600 text-slate-950 text-xs font-black py-2.5 px-4 text-center tracking-wide flex items-center justify-center gap-2 shadow-inner border-b border-amber-400">
-                    <span className="text-base">🌴</span>
-                    <span>
-                        <strong>MOD CUTI OPERASI:</strong> {settings.holidayMode.notice || "Kilang sedang bercuti sempena cuti perayaan. Pesanan masih diterima & penghantaran akan diproses sejurus operasi bersambung semula."}
-                    </span>
-                </div>
-            ) : (
-                <div className="bg-gradient-to-r from-emerald-950 via-emerald-800 to-emerald-950 text-white text-[11px] font-bold py-2 px-4 text-center tracking-wide flex items-center justify-center gap-2 border-b border-emerald-500/20">
-                    <Truck className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
-                    <span>
-                        {cms?.announcement_bar?.text || "PENGHANTARAN PERCUMA ke seluruh Semenanjung untuk pesanan atas RM100 • 100% Halal Kilang Kuala Ketil"}
-                    </span>
-                </div>
-            )}
+            <div className="bg-gradient-to-r from-emerald-950 via-emerald-800 to-emerald-950 text-white text-[11px] font-bold py-2 px-4 text-center tracking-wide flex items-center justify-center gap-2 border-b border-emerald-500/20">
+                <Truck className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
+                <span>
+                    {cms?.announcement_bar?.text || "PENGHANTARAN PERCUMA ke seluruh Semenanjung untuk pesanan atas RM100 • 100% Halal Kilang Kuala Ketil"}
+                </span>
+            </div>
 
             {/* ── MAIN LUXURY NAVIGATION BAR ── */}
             <nav className="bg-[#020507]/95 backdrop-blur-xl border-b border-white/10 transition-all">
