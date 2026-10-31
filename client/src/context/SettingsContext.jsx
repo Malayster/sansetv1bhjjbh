@@ -64,10 +64,23 @@ export function SettingsProvider({ children }) {
                     }
                 }
 
+                let parsedHolidayMode = null;
+                if (rawSettings.kargoFiyatListesi) {
+                    try {
+                        const parsedKargo = typeof rawSettings.kargoFiyatListesi === 'string'
+                            ? JSON.parse(rawSettings.kargoFiyatListesi)
+                            : rawSettings.kargoFiyatListesi;
+                        if (parsedKargo?.holidayMode) {
+                            parsedHolidayMode = parsedKargo.holidayMode;
+                        }
+                    } catch {}
+                }
+
                 setSettings(prev => ({
                     ...prev,
                     ...rawSettings,
                     parsedTheme: parsedTheme || prev.parsedTheme || null,
+                    holidayMode: parsedHolidayMode || prev.holidayMode || { active: false, notice: '' },
                     installPrompt: rawSettings.installPrompt !== undefined ? !!rawSettings.installPrompt : true,
                     siteTitle: rawSettings.siteAdi || prev.siteTitle || "DIN'O EMPIRE",
                     companyName: rawSettings.siteAdi || prev.companyName || "DIN'O EMPIRE Enterprise",
