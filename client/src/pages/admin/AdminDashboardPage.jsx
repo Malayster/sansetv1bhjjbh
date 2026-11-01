@@ -1,69 +1,3 @@
-import { useState, useEffect, useCallback } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
-import {
-    LayoutDashboard,
-    Package,
-    Layers,
-    ShoppingBag,
-    RotateCcw,
-    Settings,
-    LogOut,
-    Plus,
-    Edit2,
-    Trash2,
-    TrendingUp,
-    X,
-    CheckCircle,
-    Clock,
-    Truck,
-    Store,
-    Save,
-    Search,
-    RefreshCw,
-    Loader2,
-    BarChart3,
-    Globe,
-    AlertTriangle,
-    ShieldCheck,
-    DollarSign,
-    ArrowUpRight,
-    Mail,
-    ExternalLink,
-    Printer,
-    Download,
-    Link2,
-    CheckCircle2,
-    Key,
-    Lock,
-    Image as ImageIcon,
-    Phone,
-    Send,
-    Check,
-    Menu,
-    MessageCircle,
-    Clock3,
-    Boxes,
-    Sparkles,
-    ChevronRight,
-    SlidersHorizontal,
-    Share2,
-    PhoneCall,
-    Palette,
-    BookOpen,
-    Copy,
-    Star,
-    Tag,
-    Minus,
-    Gift,
-    Clipboard,
-    Palmtree,
-    MapPin,
-    MessageSquare,
-    Bell
-} from 'lucide-react';
-import SEO from '../../components/SEO';
-import api from '../../lib/axios';
-import { applyThemeToDocument } from '../../lib/colorTemplates';
 
 // Komponen Modul Tambahan Pentadbir DIN'O EMPIRE
 import { FinancialTrajectoryTab } from '../../components/admin/FinancialTrajectoryTab';
@@ -432,7 +366,11 @@ export function AdminDashboardPage() {
     // Pembantu Format Berat Produk Pintar (Gram & Kilogram)
     const formatProductWeight = (weightInKg) => {
         if (!weightInKg || isNaN(weightInKg)) return '250 g';
-        const num = Number(weightInKg);
+        let num = Number(weightInKg);
+        // Pemulihan automatik jika data lapuk disimpan terus dalam gram (cth: 460)
+        if (num >= 50) {
+            num = num / 1000;
+        }
         if (num < 1) {
             return `${Math.round(num * 1000)} g`;
         }
@@ -441,7 +379,16 @@ export function AdminDashboardPage() {
 
     const handleWeightUnitChange = (newUnit) => {
         if (newUnit === productForm.weightUnit) return;
-        const currentVal = Number(productForm.weightValue) || (newUnit === 'g' ? 0.25 : 250);
+        const currentVal = parseFloat(productForm.weightValue);
+        if (isNaN(currentVal) || currentVal <= 0) {
+            setProductForm(prev => ({
+                ...prev,
+                weightUnit: newUnit,
+                weightValue: newUnit === 'g' ? 250 : 0.25,
+                agirlik: 0.25
+            }));
+            return;
+        }
         if (newUnit === 'g') {
             const inGrams = Math.round(currentVal * 1000);
             setProductForm(prev => ({
@@ -462,8 +409,8 @@ export function AdminDashboardPage() {
     };
 
     const handleWeightValueChange = (val) => {
-        const num = Number(val);
-        const inKg = productForm.weightUnit === 'g' ? (num / 1000) : num;
+        const num = parseFloat(val);
+        const inKg = isNaN(num) ? 0 : (productForm.weightUnit === 'g' ? num / 1000 : num);
         setProductForm(prev => ({
             ...prev,
             weightValue: val,
@@ -521,9 +468,13 @@ export function AdminDashboardPage() {
             }
         }
 
-        const rawWeight = Number(prod.agirlik || prod.desi || 0.5);
+        let rawWeight = Number(prod.agirlik || prod.desi || 0.5);
+        // Pemulihan pintar: jika data lama tersimpan sebagai gram (cth: >= 50 seperti 460)
+        if (rawWeight >= 50) {
+            rawWeight = rawWeight / 1000;
+        }
         const weightUnit = rawWeight < 1 ? 'g' : 'kg';
-        const weightValue = weightUnit === 'g' ? Math.round(rawWeight * 1000) : rawWeight;
+        const weightValue = weightUnit === 'g' ? Math.round(rawWeight * 1000) : Number(rawWeight.toFixed(3));
 
         setProductForm({
             ad: prod.ad || '',
@@ -560,9 +511,12 @@ export function AdminDashboardPage() {
             }
         }
 
-        const rawWeight = Number(prod.agirlik || prod.desi || 0.5);
+        let rawWeight = Number(prod.agirlik || prod.desi || 0.5);
+        if (rawWeight >= 50) {
+            rawWeight = rawWeight / 1000;
+        }
         const weightUnit = rawWeight < 1 ? 'g' : 'kg';
-        const weightValue = weightUnit === 'g' ? Math.round(rawWeight * 1000) : rawWeight;
+        const weightValue = weightUnit === 'g' ? Math.round(rawWeight * 1000) : Number(rawWeight.toFixed(3));
 
         setProductForm({
             ad: `${prod.ad} (Salinan)`,
@@ -4041,149 +3995,190 @@ export function AdminDashboardPage() {
 
             {/* Modal Tambah/Sunting Produk */}
             {isProductModalOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs">
-                    <div className="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-xl max-h-[90vh] overflow-y-auto p-6 md:p-8 animate-in zoom-in-95">
-                        <div className="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
-                            <h3 className="text-xl font-bold text-white">
-                                {editingProduct ? 'Sunting Produk' : 'Tambah Produk Baharu'}
-                            </h3>
-                            <button onClick={() => setIsProductModalOpen(false)} className="text-slate-400 hover:text-white cursor-pointer">
-                                <X size={20} />
-                            </button>
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-xs">
+                    <div className="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-xl max-h-[92vh] flex flex-col animate-in zoom-in-95 shadow-2xl overflow-hidden">
+                        {/* Header Sticky dengan Butang Simpan Terus (Sangat Mesra Mobile) */}
+                        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800 bg-slate-900/95 shrink-0">
+                            <div>
+                                <h3 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                                    <span>{editingProduct ? 'Sunting Produk' : 'Tambah Produk Baharu'}</span>
+                                    {editingProduct && (
+                                        <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20">
+                                            ID: {editingProduct.id.slice(0, 8)}...
+                                        </span>
+                                    )}
+                                </h3>
+                                <p className="text-[11px] text-slate-400">Kemas kini berat (g/kg), gambar & butiran produk</p>
+                            </div>
+                            <div className="flex items-center gap-2">
+                                <button
+                                    type="submit"
+                                    form="admin-product-form"
+                                    disabled={isSavingProduct}
+                                    className="px-3.5 py-1.5 bg-amber-500 hover:bg-amber-600 active:scale-95 text-slate-950 font-black text-xs rounded-xl shadow-md cursor-pointer flex items-center gap-1.5 transition"
+                                >
+                                    {isSavingProduct ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
+                                    <span>{editingProduct ? 'Kemas Kini' : 'Simpan'}</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => setIsProductModalOpen(false)}
+                                    className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 cursor-pointer transition"
+                                >
+                                    <X size={18} />
+                                </button>
+                            </div>
                         </div>
 
-                        <form onSubmit={handleSaveProduct} className="space-y-4 text-sm">
-                            <div>
-                                <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Nama Produk</label>
-                                <input
-                                    type="text"
-                                    required
-                                    value={productForm.ad}
-                                    onChange={(e) => setProductForm({ ...productForm, ad: e.target.value })}
-                                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-amber-500"
-                                />
-                            </div>
-
-                            <div className="grid grid-cols-2 gap-4">
+                        <div className="overflow-y-auto p-5 sm:p-6 space-y-4 text-sm flex-1">
+                            <form id="admin-product-form" onSubmit={handleSaveProduct} className="space-y-4">
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Harga Asal (RM)</label>
-                                    <input
-                                        type="number"
-                                        step="0.01"
-                                        required
-                                        value={productForm.fiyat}
-                                        onChange={(e) => setProductForm({ ...productForm, fiyat: e.target.value })}
-                                        className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-amber-500 font-bold"
-                                    />
-                                </div>
-                                <div>
-                                    <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Harga Jualan Tawaran (RM)</label>
-                                    <input
-                                        type="number"
-                                        step="0.01"
-                                        value={productForm.indirimliFiyat}
-                                        onChange={(e) => setProductForm({ ...productForm, indirimliFiyat: e.target.value })}
-                                        className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-amber-500 font-bold text-amber-400"
-                                    />
-                                </div>
-                            </div>
-
-                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                                <div>
-                                    <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Kategori</label>
-                                    <select
-                                        value={productForm.kategoriId}
-                                        onChange={(e) => setProductForm({ ...productForm, kategoriId: e.target.value })}
-                                        className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-amber-500"
-                                    >
-                                        {categories.map((c, i) => (
-                                            <option key={c.id || i} value={c.id}>{c.ad}</option>
-                                        ))}
-                                    </select>
-                                </div>
-                                <div>
-                                    <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Kuantiti Baki Stok</label>
-                                    <input
-                                        type="number"
-                                        required
-                                        value={productForm.stokAdedi}
-                                        onChange={(e) => setProductForm({ ...productForm, stokAdedi: Number(e.target.value) })}
-                                        className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-amber-500 font-bold"
-                                    />
-                                </div>
-                                <div>
-                                    <div className="flex items-center justify-between mb-1">
-                                        <label className="block text-xs font-bold text-slate-300 uppercase">Berat Pos</label>
-                                        <div className="inline-flex rounded-lg bg-slate-950 p-0.5 border border-slate-800">
-                                            <button
-                                                type="button"
-                                                onClick={() => handleWeightUnitChange('g')}
-                                                className={`px-2 py-0.5 rounded text-[10px] font-black transition cursor-pointer ${
-                                                    productForm.weightUnit === 'g'
-                                                        ? 'bg-amber-500 text-slate-950 shadow-xs'
-                                                        : 'text-slate-400 hover:text-white'
-                                                }`}
-                                            >
-                                                g
-                                            </button>
-                                            <button
-                                                type="button"
-                                                onClick={() => handleWeightUnitChange('kg')}
-                                                className={`px-2 py-0.5 rounded text-[10px] font-black transition cursor-pointer ${
-                                                    productForm.weightUnit === 'kg'
-                                                        ? 'bg-amber-500 text-slate-950 shadow-xs'
-                                                        : 'text-slate-400 hover:text-white'
-                                                }`}
-                                            >
-                                                kg
-                                            </button>
-                                        </div>
-                                    </div>
-                                    <div className="relative">
-                                        <input
-                                            type="number"
-                                            step={productForm.weightUnit === 'g' ? '10' : '0.05'}
-                                            min="1"
-                                            required
-                                            value={productForm.weightValue}
-                                            onChange={(e) => handleWeightValueChange(e.target.value)}
-                                            placeholder={productForm.weightUnit === 'g' ? 'Cth: 250' : 'Cth: 0.25'}
-                                            className="w-full pr-10 pl-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-amber-500 font-bold font-mono"
-                                        />
-                                        <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-amber-400 font-mono">
-                                            {productForm.weightUnit}
-                                        </span>
-                                    </div>
-                                    <div className="text-[10px] text-slate-400 mt-1">
-                                        {productForm.weightUnit === 'g'
-                                            ? `≈ ${(Number(productForm.weightValue || 0) / 1000).toFixed(2)} kg`
-                                            : `≈ ${Math.round(Number(productForm.weightValue || 0) * 1000)} g`}
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div>
-                                <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Tagline Ringkas / Kualiti</label>
-                                <input
-                                    type="text"
-                                    value={productForm.kisaAciklama || ''}
-                                    onChange={(e) => setProductForm({ ...productForm, kisaAciklama: e.target.value })}
-                                    placeholder="Cth: 100% Microfibre Interlock, Sejuk & Selesa Terus Dari Kilang"
-                                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-amber-500 text-xs"
-                                />
-                            </div>
-
-                            {/* Pilihan Warna / Variasi Tag Manager */}
-                            <div>
-                                <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Pilihan Warna / Variasi (Pilihan)</label>
-                                <div className="flex gap-2 mb-2">
+                                    <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Nama Produk</label>
                                     <input
                                         type="text"
-                                        value={productForm.colorInput || ''}
-                                        onChange={(e) => setProductForm({ ...productForm, colorInput: e.target.value })}
-                                        onKeyDown={(e) => {
-                                            if (e.key === 'Enter') {
-                                                e.preventDefault();
+                                        required
+                                        value={productForm.ad}
+                                        onChange={(e) => setProductForm({ ...productForm, ad: e.target.value })}
+                                        className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-amber-500"
+                                    />
+                                </div>
+
+                                <div className="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Harga Asal (RM)</label>
+                                        <input
+                                            type="number"
+                                            step="0.01"
+                                            required
+                                            value={productForm.fiyat}
+                                            onChange={(e) => setProductForm({ ...productForm, fiyat: e.target.value })}
+                                            className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-amber-500 font-bold"
+                                        />
+                                    </div>
+                                    <div>
+                                        <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Harga Jualan Tawaran (RM)</label>
+                                        <input
+                                            type="number"
+                                            step="0.01"
+                                            value={productForm.indirimliFiyat}
+                                            onChange={(e) => setProductForm({ ...productForm, indirimliFiyat: e.target.value })}
+                                            className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-amber-500 font-bold text-amber-400"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                    <div>
+                                        <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Kategori</label>
+                                        <select
+                                            value={productForm.kategoriId}
+                                            onChange={(e) => setProductForm({ ...productForm, kategoriId: e.target.value })}
+                                            className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-amber-500"
+                                        >
+                                            {categories.map((c, i) => (
+                                                <option key={c.id || i} value={c.id}>{c.ad}</option>
+                                            ))}
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Kuantiti Baki Stok</label>
+                                        <input
+                                            type="number"
+                                            required
+                                            value={productForm.stokAdedi}
+                                            onChange={(e) => setProductForm({ ...productForm, stokAdedi: Number(e.target.value) })}
+                                            className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-amber-500 font-bold"
+                                        />
+                                    </div>
+                                    <div>
+                                        <div className="flex items-center justify-between mb-1">
+                                            <label className="block text-xs font-bold text-slate-300 uppercase">Berat Pos</label>
+                                            <div className="inline-flex rounded-lg bg-slate-950 p-0.5 border border-slate-800">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => handleWeightUnitChange('g')}
+                                                    className={`px-2 py-0.5 rounded text-[10px] font-black transition cursor-pointer ${
+                                                        productForm.weightUnit === 'g'
+                                                            ? 'bg-amber-500 text-slate-950 shadow-xs'
+                                                            : 'text-slate-400 hover:text-white'
+                                                    }`}
+                                                >
+                                                    g
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => handleWeightUnitChange('kg')}
+                                                    className={`px-2 py-0.5 rounded text-[10px] font-black transition cursor-pointer ${
+                                                        productForm.weightUnit === 'kg'
+                                                            ? 'bg-amber-500 text-slate-950 shadow-xs'
+                                                            : 'text-slate-400 hover:text-white'
+                                                    }`}
+                                                >
+                                                    kg
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div className="relative">
+                                            <input
+                                                type="number"
+                                                step="any"
+                                                min={productForm.weightUnit === 'g' ? '1' : '0.001'}
+                                                required
+                                                value={productForm.weightValue}
+                                                onChange={(e) => handleWeightValueChange(e.target.value)}
+                                                placeholder={productForm.weightUnit === 'g' ? 'Cth: 460' : 'Cth: 0.46'}
+                                                className="w-full pr-10 pl-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-amber-500 font-bold font-mono"
+                                            />
+                                            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-amber-400 font-mono">
+                                                {productForm.weightUnit}
+                                            </span>
+                                        </div>
+                                        <div className="text-[10px] text-slate-400 mt-1">
+                                            {productForm.weightUnit === 'g'
+                                                ? `≈ ${(Number(productForm.weightValue || 0) / 1000).toFixed(2)} kg`
+                                                : `≈ ${Math.round(Number(productForm.weightValue || 0) * 1000)} g`}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Tagline Ringkas / Kualiti</label>
+                                    <input
+                                        type="text"
+                                        value={productForm.kisaAciklama || ''}
+                                        onChange={(e) => setProductForm({ ...productForm, kisaAciklama: e.target.value })}
+                                        placeholder="Cth: 100% Microfibre Interlock, Sejuk & Selesa Terus Dari Kilang"
+                                        className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-amber-500 text-xs"
+                                    />
+                                </div>
+
+                                {/* Pilihan Warna / Variasi Tag Manager */}
+                                <div>
+                                    <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Pilihan Warna / Variasi (Pilihan)</label>
+                                    <div className="flex gap-2 mb-2">
+                                        <input
+                                            type="text"
+                                            value={productForm.colorInput || ''}
+                                            onChange={(e) => setProductForm({ ...productForm, colorInput: e.target.value })}
+                                            onKeyDown={(e) => {
+                                                if (e.key === 'Enter') {
+                                                    e.preventDefault();
+                                                    const val = productForm.colorInput?.trim();
+                                                    if (val && !productForm.renkSecenekleri?.includes(val)) {
+                                                        setProductForm({
+                                                            ...productForm,
+                                                            renkSecenekleri: [...(productForm.renkSecenekleri || []), val],
+                                                            colorInput: ''
+                                                        });
+                                                    }
+                                                }
+                                            }}
+                                            placeholder="Taip pilihan warna cth: Hitam, Merah, Navy..."
+                                            className="flex-1 px-3.5 py-2 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-amber-500 text-xs"
+                                        />
+                                        <button
+                                            type="button"
+                                            onClick={() => {
                                                 const val = productForm.colorInput?.trim();
                                                 if (val && !productForm.renkSecenekleri?.includes(val)) {
                                                     setProductForm({
@@ -4192,120 +4187,107 @@ export function AdminDashboardPage() {
                                                         colorInput: ''
                                                     });
                                                 }
-                                            }
-                                        }}
-                                        placeholder="Taip pilihan warna cth: Hitam, Merah, Navy..."
-                                        className="flex-1 px-3.5 py-2 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-amber-500 text-xs"
-                                    />
-                                    <button
-                                        type="button"
-                                        onClick={() => {
-                                            const val = productForm.colorInput?.trim();
-                                            if (val && !productForm.renkSecenekleri?.includes(val)) {
-                                                setProductForm({
-                                                    ...productForm,
-                                                    renkSecenekleri: [...(productForm.renkSecenekleri || []), val],
-                                                    colorInput: ''
-                                                });
-                                            }
-                                        }}
-                                        className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-bold cursor-pointer"
-                                    >
-                                        + Tambah
-                                    </button>
-                                </div>
-                                {productForm.renkSecenekleri?.length > 0 && (
-                                    <div className="flex flex-wrap gap-1.5 pt-1">
-                                        {productForm.renkSecenekleri.map((col, idx) => (
-                                            <span
-                                                key={idx}
-                                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-300 border border-amber-500/30 text-xs font-medium"
-                                            >
-                                                <span>{col}</span>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => setProductForm({
-                                                        ...productForm,
-                                                        renkSecenekleri: productForm.renkSecenekleri.filter((_, i) => i !== idx)
-                                                    })}
-                                                    className="text-amber-400 hover:text-white cursor-pointer ml-1 font-bold"
-                                                >
-                                                    ×
-                                                </button>
-                                            </span>
-                                        ))}
+                                            }}
+                                            className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-bold cursor-pointer"
+                                        >
+                                            + Tambah
+                                        </button>
                                     </div>
-                                )}
-                            </div>
+                                    {productForm.renkSecenekleri?.length > 0 && (
+                                        <div className="flex flex-wrap gap-1.5 pt-1">
+                                            {productForm.renkSecenekleri.map((col, idx) => (
+                                                <span
+                                                    key={idx}
+                                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-300 border border-amber-500/30 text-xs font-medium"
+                                                >
+                                                    <span>{col}</span>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setProductForm({
+                                                            ...productForm,
+                                                            renkSecenekleri: productForm.renkSecenekleri.filter((_, i) => i !== idx)
+                                                        })}
+                                                        className="text-amber-400 hover:text-white cursor-pointer ml-1 font-bold"
+                                                    >
+                                                        ×
+                                                    </button>
+                                                </span>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
 
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <ImageUploader
-                                    label="Gambar 1 (Utama)"
-                                    value={productForm.resimUrl}
-                                    onChange={(url) => setProductForm({ ...productForm, resimUrl: url })}
-                                    folder="products"
-                                    placeholder="https://..."
-                                    required
-                                />
-                                <ImageUploader
-                                    label="Gambar 2 (Pilihan / Sudut Lain)"
-                                    value={productForm.resimUrl2}
-                                    onChange={(url) => setProductForm({ ...productForm, resimUrl2: url })}
-                                    folder="products"
-                                    placeholder="Jika tiada, sistem automatik guna Gambar 1"
-                                />
-                            </div>
-
-                            <div>
-                                <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Penerangan Produk Penuh</label>
-                                <textarea
-                                    rows="3"
-                                    value={productForm.aciklama}
-                                    onChange={(e) => setProductForm({ ...productForm, aciklama: e.target.value })}
-                                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-amber-500 text-xs"
-                                    placeholder="Maklumat kualiti fabrik, buatan kilang Kuala Ketil..."
-                                />
-                            </div>
-
-                            <div className="flex items-center gap-6 pt-2">
-                                <label className="flex items-center gap-2 cursor-pointer">
-                                    <input
-                                        type="checkbox"
-                                        checked={productForm.aktif}
-                                        onChange={(e) => setProductForm({ ...productForm, aktif: e.target.checked })}
-                                        className="rounded text-amber-500"
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <ImageUploader
+                                        label="Gambar 1 (Utama)"
+                                        value={productForm.resimUrl}
+                                        onChange={(url) => setProductForm({ ...productForm, resimUrl: url })}
+                                        folder="products"
+                                        placeholder="https://..."
+                                        required
                                     />
-                                    <span className="text-xs font-bold text-slate-300">Status Aktif (Dipaparkan di Kedai)</span>
-                                </label>
-                                <label className="flex items-center gap-2 cursor-pointer">
-                                    <input
-                                        type="checkbox"
-                                        checked={productForm.oneCikan}
-                                        onChange={(e) => setProductForm({ ...productForm, oneCikan: e.target.checked })}
-                                        className="rounded text-amber-500"
+                                    <ImageUploader
+                                        label="Gambar 2 (Pilihan / Sudut Lain)"
+                                        value={productForm.resimUrl2}
+                                        onChange={(url) => setProductForm({ ...productForm, resimUrl2: url })}
+                                        folder="products"
+                                        placeholder="Jika tiada, sistem automatik guna Gambar 1"
                                     />
-                                    <span className="text-xs font-bold text-amber-400">Pilihan Ramai (Featured)</span>
-                                </label>
-                            </div>
+                                </div>
 
-                            <div className="flex justify-end gap-3 pt-4 border-t border-slate-800 mt-6">
-                                <button
-                                    type="button"
-                                    onClick={() => setIsProductModalOpen(false)}
-                                    className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl font-bold cursor-pointer"
-                                >
-                                    Batal
-                                </button>
-                                <button
-                                    type="submit"
-                                    disabled={isSavingProduct}
-                                    className="px-6 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 rounded-xl font-black shadow-lg cursor-pointer flex items-center gap-2"
-                                >
-                                    {isSavingProduct && <Loader2 size={16} className="animate-spin" />}
-                                    <span>{editingProduct ? 'Kemas Kini Produk' : 'Simpan Produk'}</span>
-                                </button>
-                            </div>
-                        </form>
+                                <div>
+                                    <label className="block text-xs font-bold text-slate-300 uppercase mb-1">Penerangan Produk Penuh</label>
+                                    <textarea
+                                        rows="3"
+                                        value={productForm.aciklama}
+                                        onChange={(e) => setProductForm({ ...productForm, aciklama: e.target.value })}
+                                        className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-amber-500 text-xs"
+                                        placeholder="Maklumat kualiti fabrik, buatan kilang Kuala Ketil..."
+                                    />
+                                </div>
+
+                                <div className="flex items-center gap-6 pt-2">
+                                    <label className="flex items-center gap-2 cursor-pointer">
+                                        <input
+                                            type="checkbox"
+                                            checked={productForm.aktif}
+                                            onChange={(e) => setProductForm({ ...productForm, aktif: e.target.checked })}
+                                            className="rounded text-amber-500"
+                                        />
+                                        <span className="text-xs font-bold text-slate-300">Status Aktif (Dipaparkan di Kedai)</span>
+                                    </label>
+                                    <label className="flex items-center gap-2 cursor-pointer">
+                                        <input
+                                            type="checkbox"
+                                            checked={productForm.oneCikan}
+                                            onChange={(e) => setProductForm({ ...productForm, oneCikan: e.target.checked })}
+                                            className="rounded text-amber-500"
+                                        />
+                                        <span className="text-xs font-bold text-amber-400">Pilihan Ramai (Featured)</span>
+                                    </label>
+                                </div>
+                            </form>
+                        </div>
+
+                        {/* Footer Sticky dengan Butang Penuh */}
+                        <div className="flex items-center justify-between px-5 py-3 border-t border-slate-800 bg-slate-900/95 shrink-0">
+                            <button
+                                type="button"
+                                onClick={() => setIsProductModalOpen(false)}
+                                className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl font-bold text-xs cursor-pointer"
+                            >
+                                Batal
+                            </button>
+                            <button
+                                type="submit"
+                                form="admin-product-form"
+                                disabled={isSavingProduct}
+                                className="px-6 py-2.5 bg-amber-500 hover:bg-amber-600 active:scale-95 text-slate-950 rounded-xl font-black text-xs shadow-lg cursor-pointer flex items-center gap-2 transition"
+                            >
+                                {isSavingProduct && <Loader2 size={15} className="animate-spin" />}
+                                <span>{editingProduct ? 'Kemas Kini Produk' : 'Simpan Produk'}</span>
+                            </button>
+                        </div>
                     </div>
                 </div>
             )}
