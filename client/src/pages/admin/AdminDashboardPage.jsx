@@ -1,4 +1,71 @@
 
+import { useState, useEffect, useCallback } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
+import {
+    LayoutDashboard,
+    Package,
+    Layers,
+    ShoppingBag,
+    RotateCcw,
+    Settings,
+    LogOut,
+    Plus,
+    Edit2,
+    Trash2,
+    TrendingUp,
+    X,
+    CheckCircle,
+    Clock,
+    Truck,
+    Store,
+    Save,
+    Search,
+    RefreshCw,
+    Loader2,
+    BarChart3,
+    Globe,
+    AlertTriangle,
+    ShieldCheck,
+    DollarSign,
+    ArrowUpRight,
+    Mail,
+    ExternalLink,
+    Printer,
+    Download,
+    Link2,
+    CheckCircle2,
+    Key,
+    Lock,
+    Image as ImageIcon,
+    Phone,
+    Send,
+    Check,
+    Menu,
+    MessageCircle,
+    Clock3,
+    Boxes,
+    Sparkles,
+    ChevronRight,
+    SlidersHorizontal,
+    Share2,
+    PhoneCall,
+    Palette,
+    BookOpen,
+    Copy,
+    Star,
+    Tag,
+    Minus,
+    Gift,
+    Clipboard,
+    Palmtree,
+    MapPin,
+    MessageSquare,
+    Bell
+} from 'lucide-react';
+import SEO from '../../components/SEO';
+import api from '../../lib/axios';
+import { applyThemeToDocument } from '../../lib/colorTemplates';
+
 // Komponen Modul Tambahan Pentadbir DIN'O EMPIRE
 import { FinancialTrajectoryTab } from '../../components/admin/FinancialTrajectoryTab';
 import { AnalyticsTab } from '../../components/admin/AnalyticsTab';
