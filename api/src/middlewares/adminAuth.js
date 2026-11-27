@@ -97,8 +97,10 @@ async function verifyAccessJwt(token, access) {
 export const adminAuth = async (c, next) => {
     const env = c.env || {};
 
-    // Bypass hanya untuk pembangunan tempatan.
-    if (env.NODE_ENV === 'development') {
+    // Bypass pembangunan tempatan — HANYA aktif apabila flag eksplisit diset.
+    // NODE_ENV sengaja tidak digunakan: nilai lalai 'development' pernah membuat
+    // persekitaran yang terlepas konfigurasi terbuka penuh tanpa kredensial.
+    if (env.DEV_AUTH_BYPASS === 'local-dev-only') {
         c.set('adminUser', { email: 'admin@dinoempire.my', sub: 'local-dev-admin' });
         return next();
     }

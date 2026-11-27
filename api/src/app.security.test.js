@@ -195,3 +195,43 @@ describe('rate limiting (Workers Rate Limiting binding)', () => {
         expect(SENSITIVE_RATE_LIMITER.calls).toEqual(['sensitive:unknown']);
     });
 });
+
+describe('points endpoints locked down', () => {
+    const post = (path, body) => call(path, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+    });
+
+    it('rejects unauthenticated POST /points/earn (was: unlimited points fraud)', async () => {
+        const res = await post('/api/v1/points/earn', { eposta: 'victim@example.com', jumlah: 999999 });
+        expect([401, 503]).toContain(res.status);
+    });
+
+    it('rejects unauthenticated POST /points/redeem', async () => {
+        const res = await post('/api/v1/points/redeem', { eposta: 'victim@example.com', jumlah: 500 });
+        expect([401, 503]).toContain(res.status);
+    });
+
+    it('still serves the customer balance lookup (no auth gate; 500 = test env has no DB)', async () => {
+        const res = await call('/api/v1/points/balance?eposta=a@b.com');
+        expect([200, 500]).toContain(res.status);
+    });
+});
+
+describe('admin dev bypass removed', () => {
+    it('NODE_ENV=development no longer bypasses admin authentication', async () => {
+        const res = await call('/api/v1/admin/orders', {}, { ...baseEnv, NODE_ENV: 'development' });
+        expect([401, 503]).toContain(res.status);
+    });
+
+    it('auth is bypassed only with the explicit DEV_AUTH_BYPASS flag', async () => {
+        const app = new Hono();
+        app.use('*', adminAuth);
+        app.get('/whoami', (c) => c.json(c.get('adminUser')));
+        const env = { ...baseEnv, DEV_AUTH_BYPASS: 'local-dev-only' };
+        const res = await app.request('/whoami', {}, env);
+        expect(res.status).toBe(200);
+        expect(await res.json()).toEqual({ email: 'admin@dinoempire.my', sub: 'local-dev-admin' });
+    });
+});
