@@ -328,7 +328,7 @@ router.post('/upload', requirePermission('upload'), async (c) => {
     return c.json({ status: 'error', errorMessage: 'Hanya WebP, JPEG, PNG, SVG atau ICO dibenarkan.' }, 415);
   }
 
-  const folder = ['products', 'cms', 'branding', 'categories'].includes(folderRaw) ? folderRaw : 'products';
+  const folder = ['products', 'cms', 'branding', 'categories', 'guide'].includes(folderRaw) ? folderRaw : 'products';
   const key = `${folder}/${crypto.randomUUID()}.${ext}`;
   await env.IMAGES_BUCKET.put(key, buffer, { httpMetadata: { contentType: mime } });
 
