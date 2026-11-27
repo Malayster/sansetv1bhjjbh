@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-label="Pengurusan CMS">
+<rect width="900" height="560" fill="#f8fafc"/>
+<rect width="900" height="92" rx="0" fill="#1e293b"/>
+<rect x="28" y="18" width="120" height="56" rx="12" fill="#f59e0b"/>
+<text x="88" y="53" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#0f172a" text-anchor="middle">BAB 5</text>
+<text x="170" y="45" font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="#ffffff" text-anchor="start">Pengurusan CMS</text>
+<text x="170" y="72" font-family="Arial, sans-serif" font-size="15" font-weight="normal" fill="#94a3b8" text-anchor="start">Ubah ayat &amp; banner laman website</text>
+<rect x="28" y="112" width="844" height="408" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+
+<rect x="58" y="140" width="780" height="44" rx="14" fill="#f59e0b" stroke="none" stroke-width="2"/>
+<text x="450" y="168" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">Selamat Datang! Pengumuman kedai di sini</text>
+<circle cx="855" cy="162" r="17" fill="#f59e0b"/><text x="855" y="169" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
+<rect x="58" y="200" width="780" height="120" rx="14" fill="#1e293b" stroke="none" stroke-width="2"/>
+<text x="450" y="250" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#ffffff" text-anchor="middle">Tajuk Besar Muka Depan</text>
+<text x="450" y="285" font-family="Arial, sans-serif" font-size="16" font-weight="normal" fill="#94a3b8" text-anchor="middle">Ayat sambutan pelanggan</text>
+<circle cx="855" cy="260" r="17" fill="#f59e0b"/><text x="855" y="267" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
+<rect x="58" y="340" width="500" height="120" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="78" y="375" font-family="Arial, sans-serif" font-size="17" font-weight="normal" fill="#475569" text-anchor="start">Menu: Pengurusan CMS</text>
+<text x="78" y="405" font-family="Arial, sans-serif" font-size="16" font-weight="normal" fill="#475569" text-anchor="start">Klik teks lama, taip teks baru,</text>
+<text x="78" y="430" font-family="Arial, sans-serif" font-size="16" font-weight="normal" fill="#475569" text-anchor="start">kemudian klik butang simpan.</text>
+<rect x="600" y="375" width="200" height="52" rx="999" fill="#f59e0b" stroke="none" stroke-width="2"/><text x="700" y="407" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#ffffff" text-anchor="middle">Simpan CMS</text>
+<text x="450" y="542" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#94a3b8" text-anchor="middle">Panduan Pentadbir DIN'O EMPIRE</text>
+</svg>

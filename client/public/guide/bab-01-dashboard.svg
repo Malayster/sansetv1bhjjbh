@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-label="Papan Pemuka">
+<rect width="900" height="560" fill="#f8fafc"/>
+<rect width="900" height="92" rx="0" fill="#1e293b"/>
+<rect x="28" y="18" width="120" height="56" rx="12" fill="#f59e0b"/>
+<text x="88" y="53" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#0f172a" text-anchor="middle">BAB 1</text>
+<text x="170" y="45" font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="#ffffff" text-anchor="start">Papan Pemuka</text>
+<text x="170" y="72" font-family="Arial, sans-serif" font-size="15" font-weight="normal" fill="#94a3b8" text-anchor="start">Ringkasan jualan &amp; kedai pada satu skrin</text>
+<rect x="28" y="112" width="844" height="408" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+
+<rect x="58" y="140" width="180" height="90" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/><rect x="258" y="140" width="180" height="90" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/><rect x="458" y="140" width="180" height="90" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/><rect x="658" y="140" width="180" height="90" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="70" y="175" font-family="Arial, sans-serif" font-size="15" font-weight="normal" fill="#475569" text-anchor="start">Jualan Hari Ini</text><text x="270" y="175" font-family="Arial, sans-serif" font-size="15" font-weight="normal" fill="#475569" text-anchor="start">Pesanan Baru</text><text x="470" y="175" font-family="Arial, sans-serif" font-size="15" font-weight="normal" fill="#475569" text-anchor="start">Produk Aktif</text><text x="670" y="175" font-family="Arial, sans-serif" font-size="15" font-weight="normal" fill="#475569" text-anchor="start">Pelanggan</text>
+<text x="70" y="210" font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="#b45309" text-anchor="start">RM 0</text><text x="270" y="210" font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="#b45309" text-anchor="start">0</text><text x="470" y="210" font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="#b45309" text-anchor="start">0</text><text x="670" y="210" font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="#b45309" text-anchor="start">0</text>
+<rect x="58" y="255" width="780" height="200" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+<polyline points="90,420 210,380 330,395 450,340 570,300 690,315 810,275" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
+<circle cx="58" cy="480" r="17" fill="#f59e0b"/><text x="58" y="487" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text><text x="84" y="486" font-family="Arial, sans-serif" font-size="17" font-weight="normal" fill="#0f172a" text-anchor="start">4 kotak ini menunjukkan angka penting kedai anda</text>
+<circle cx="490" cy="480" r="17" fill="#f59e0b"/><text x="490" y="487" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text><text x="516" y="486" font-family="Arial, sans-serif" font-size="17" font-weight="normal" fill="#0f172a" text-anchor="start">Graf menunjukkan arah jualan naik atau turun</text>
+<text x="450" y="542" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#94a3b8" text-anchor="middle">Panduan Pentadbir DIN'O EMPIRE</text>
+</svg>

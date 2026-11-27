@@ -37,6 +37,7 @@ import {
     Key,
     Lock,
     Image as ImageIcon,
+    Images,
     Phone,
     Send,
     Check,
@@ -78,6 +79,7 @@ import { AuditLogsTab } from '../../components/admin/AuditLogsTab';
 import { SalesAnalyticsCharts } from '../../components/admin/SalesAnalyticsCharts';
 import { OrderPrintSlipModal } from '../../components/admin/OrderPrintSlipModal';
 import { ElderlyUserGuideModal } from '../../components/admin/ElderlyUserGuideModal';
+import { GuideImagesTab } from '../../components/admin/GuideImagesTab';
 import ImageUploader from '../../components/common/ImageUploader';
 
 export function AdminDashboardPage() {
@@ -1391,7 +1393,8 @@ export function AdminDashboardPage() {
                                     { id: 'coupons', label: 'Kupon & Promosi', icon: Tag, badge: couponsList.length },
                                     { id: 'returns', label: 'Pemulangan', icon: RotateCcw },
                                     { id: 'settings', label: 'Tetapan & Mod Cuti', icon: Settings, badge: holidayMode.active ? 'Cuti Aktif' : null },
-                                    { id: 'audit', label: 'Jejak Audit', icon: ShieldCheck }
+                                    { id: 'audit', label: 'Jejak Audit', icon: ShieldCheck },
+                                    { id: 'guideimages', label: 'Imej Manual', icon: Images }
                                 ].map(item => {
                                     const Icon = item.icon;
                                     const isActive = activeTab === item.id;
@@ -1495,7 +1498,8 @@ export function AdminDashboardPage() {
                         { id: 'coupons', label: 'Kupon & Promosi', icon: Tag, badge: couponsList.length },
                         { id: 'returns', label: 'Pemulangan', icon: RotateCcw },
                         { id: 'settings', label: 'Tetapan & Mod Cuti', icon: Settings, badge: holidayMode.active ? 'Cuti Aktif' : null },
-                        { id: 'audit', label: 'Jejak Audit', icon: ShieldCheck }
+                        { id: 'audit', label: 'Jejak Audit', icon: ShieldCheck },
+                        { id: 'guideimages', label: 'Imej Manual', icon: Images }
                     ].map(item => {
                         const Icon = item.icon;
                         const isActive = activeTab === item.id;
@@ -2103,6 +2107,11 @@ export function AdminDashboardPage() {
                         onRefresh={loadAllData}
                         isLoading={isLoadingData}
                     />
+                )}
+
+                {/* Tab Imej Manual Pentadbir */}
+                {activeTab === 'guideimages' && (
+                    <GuideImagesTab />
                 )}
 
                 {/* Tab Pengurusan Produk */}

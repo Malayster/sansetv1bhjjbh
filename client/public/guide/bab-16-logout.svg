@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-label="Log Keluar &amp; Keselamatan">
+<rect width="900" height="560" fill="#f8fafc"/>
+<rect width="900" height="92" rx="0" fill="#1e293b"/>
+<rect x="28" y="18" width="120" height="56" rx="12" fill="#f59e0b"/>
+<text x="88" y="53" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#0f172a" text-anchor="middle">BAB 16</text>
+<text x="170" y="45" font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="#ffffff" text-anchor="start">Log Keluar &amp; Keselamatan</text>
+<text x="170" y="72" font-family="Arial, sans-serif" font-size="15" font-weight="normal" fill="#94a3b8" text-anchor="start">Kunci kedai selepas selesai bekerja</text>
+<rect x="28" y="112" width="844" height="408" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+
+<rect x="230" y="150" width="440" height="130" rx="14" fill="#fee2e2" stroke="#ef4444" stroke-width="3"/>
+<rect x="420" y="185" width="60" height="50" rx="8" fill="#ef4444"/>
+<path d="M435 185 v-12 a15 15 0 0 1 30 0 v12" fill="none" stroke="#ef4444" stroke-width="7"/>
+<text x="465" y="255" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#ef4444" text-anchor="middle">LOG KELUAR</text>
+<circle cx="230" cy="330" r="17" fill="#f59e0b"/><text x="230" y="337" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text><text x="256" y="336" font-family="Arial, sans-serif" font-size="17" font-weight="normal" fill="#0f172a" text-anchor="start">SELALU log keluar selepas guna komputer kedai</text>
+<circle cx="230" cy="370" r="17" fill="#f59e0b"/><text x="230" y="377" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text><text x="256" y="376" font-family="Arial, sans-serif" font-size="17" font-weight="normal" fill="#0f172a" text-anchor="start">Jangan kongsi kata laluan/PIN dengan sesiapa</text>
+<circle cx="230" cy="410" r="17" fill="#f59e0b"/><text x="230" y="417" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text><text x="256" y="416" font-family="Arial, sans-serif" font-size="17" font-weight="normal" fill="#0f172a" text-anchor="start">PIN baru? Tukar di menu Tetapan</text>
+<rect x="230" y="440" width="440" height="50" rx="14" fill="#dcfce7" stroke="#10b981" stroke-width="2"/>
+<text x="450" y="472" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#10b981" text-anchor="middle">Kedai anda selamat!</text>
+<text x="450" y="542" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#94a3b8" text-anchor="middle">Panduan Pentadbir DIN'O EMPIRE</text>
+</svg>

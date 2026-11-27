@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-label="Jangan Panik!">
+<rect width="900" height="560" fill="#f8fafc"/>
+<rect width="900" height="92" rx="0" fill="#1e293b"/>
+<rect x="28" y="18" width="120" height="56" rx="12" fill="#f59e0b"/>
+<text x="88" y="53" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#0f172a" text-anchor="middle">BAB 17</text>
+<text x="170" y="45" font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="#ffffff" text-anchor="start">Jangan Panik!</text>
+<text x="170" y="72" font-family="Arial, sans-serif" font-size="15" font-weight="normal" fill="#94a3b8" text-anchor="start">Panduan tenang bila ada masalah</text>
+<rect x="28" y="112" width="844" height="408" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+
+<circle cx="450" cy="200" r="55" fill="#dcfce7"/>
+<text x="450" y="218" font-family="Arial, sans-serif" font-size="60" font-weight="bold" fill="#10b981" text-anchor="middle">?</text>
+<rect x="58" y="280" width="780" height="54" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/><text x="80" y="302" font-family="Arial, sans-serif" font-size="16" font-weight="normal" fill="#0f172a" text-anchor="start">Salah klik / salah padam?</text><text x="80" y="324" font-family="Arial, sans-serif" font-size="14" font-weight="normal" fill="#475569" text-anchor="start">Semua perubahan ada rekod di Jejak Audit</text><rect x="58" y="344" width="780" height="54" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/><text x="80" y="366" font-family="Arial, sans-serif" font-size="16" font-weight="normal" fill="#0f172a" text-anchor="start">Website nampak pelik?</text><text x="80" y="388" font-family="Arial, sans-serif" font-size="14" font-weight="normal" fill="#475569" text-anchor="start">Klik Segarkan Data API atau muat semula</text><rect x="58" y="408" width="780" height="54" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/><text x="80" y="430" font-family="Arial, sans-serif" font-size="16" font-weight="normal" fill="#0f172a" text-anchor="start">Pelanggan kata tak dapat bayar?</text><text x="80" y="452" font-family="Arial, sans-serif" font-size="14" font-weight="normal" fill="#475569" text-anchor="start">Semak status pesanan di menu Pesanan</text>
+<rect x="230" y="490" width="440" height="44" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+<text x="450" y="519" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#b45309" text-anchor="middle">Tarik nafas. Semuanya boleh diselesaikan.</text>
+<text x="450" y="542" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#94a3b8" text-anchor="middle">Panduan Pentadbir DIN'O EMPIRE</text>
+</svg>

@@ -1,4 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import api from '../../lib/axios';
+import { GuideImage } from './GuideImage';
+import { getGuideChapter } from '../../data/guideChapters';
 import {
     BookOpen,
     X,
@@ -29,6 +32,24 @@ import {
 
 export function ElderlyUserGuideModal({ isOpen, onClose }) {
     const [activeSection, setActiveSection] = useState('dashboard');
+    const [guideImages, setGuideImages] = useState({});
+
+    // Imej sendiri untuk setiap bab (ditetapkan melalui tab "Imej Manual").
+    useEffect(() => {
+        if (!isOpen) return undefined;
+        let alive = true;
+        api.get('/api/v1/admin/cms')
+            .then((res) => {
+                const data = res?.data?.data ?? res?.data ?? {};
+                if (alive && data?.guide_images && typeof data.guide_images === 'object') {
+                    setGuideImages(data.guide_images);
+                }
+            })
+            .catch(() => { /* tanpa imej custom — guna ilustrasi lalai */ });
+        return () => { alive = false; };
+    }, [isOpen]);
+
+    const chapter = getGuideChapter(activeSection);
 
     if (!isOpen) return null;
 
@@ -121,6 +142,14 @@ export function ElderlyUserGuideModal({ isOpen, onClose }) {
 
                     {/* Lajur Kanan: Isi Kandungan Terperinci */}
                     <div className="flex-1 p-5 sm:p-8 overflow-y-auto space-y-6 text-sm leading-relaxed">
+                        {/* Ilustrasi bab (imej sendiri atau ilustrasi lalai) */}
+                        {chapter && (
+                            <GuideImage
+                                src={guideImages[chapter.id] || chapter.fallback}
+                                alt={`Ilustrasi Bab ${chapter.num}: ${chapter.title}`}
+                            />
+                        )}
+
                         {/* BAB 1 */}
                         {activeSection === 'dashboard' && (
                             <div className="space-y-4">

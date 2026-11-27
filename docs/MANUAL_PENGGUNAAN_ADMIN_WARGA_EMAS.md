@@ -30,6 +30,8 @@
 
 ## Bab 1: Papan Pemuka (Ringkasan Jualan & Kedai)
 
+![Ilustrasi Bab 1](../client/public/guide/bab-01-dashboard.svg)
+
 ### 1. Tujuan Menu Ini
 Papan Pemuka adalah muka depan rumah kawalan anda. Apabila anda mula-mula masuk ke kedai, skrin ini memaparkan gambaran keseluruhan tentang duit jualan hari ini, jumlah pesanan, dan status pangkalan data.
 
@@ -53,6 +55,8 @@ Di bahagian atas ada butang kecil dengan ikon anak panah bulat berpusing.
 
 ## Bab 2: Tema & Warna (Website + Dashboard Admin)
 
+![Ilustrasi Bab 2](../client/public/guide/bab-02-theme.svg)
+
 ### 1. Tujuan Menu Ini
 Menu ini membolehkan anda mengubah wajah warna laman web pelanggan (`dinoempire.my`) dan papan pemuka pentadbir (`admin.dinoempire.my`). Anda boleh menukar suasana cerah untuk siang hari atau suasana sejuk mata untuk malam hari.
 
@@ -74,6 +78,8 @@ Menu ini membolehkan anda mengubah wajah warna laman web pelanggan (`dinoempire.
 
 ## Bab 3: Unjuran Kewangan (Financial Trajectory)
 
+![Ilustrasi Bab 3](../client/public/guide/bab-03-trajectory.svg)
+
 ### 1. Tujuan Menu Ini
 Menu ini membantu pemilik kedai mengira wang masuk, kos modal barang kilang, dan anggaran keuntungan bersih bulanan tanpa perlu menggunakan kalkulator luar.
 
@@ -89,6 +95,8 @@ Menu ini membantu pemilik kedai mengira wang masuk, kos modal barang kilang, dan
 
 ## Bab 4: Analitik & Pasaran (Analytics & Market)
 
+![Ilustrasi Bab 4](../client/public/guide/bab-04-analytics.svg)
+
 ### 1. Tujuan Menu Ini
 Mengetahui siapa yang melawat kedai anda dan dari mana mereka datang.
 
@@ -100,6 +108,8 @@ Mengetahui siapa yang melawat kedai anda dan dari mana mereka datang.
 ---
 
 ## Bab 5: Pengurusan CMS (Mengubah Ayat & Banner Laman Web)
+
+![Ilustrasi Bab 5](../client/public/guide/bab-05-cms.svg)
 
 ### 1. Tujuan Menu Ini
 Membolehkan anda mengubah ayat promosi, pengumuman pos percuma, dan tajuk utama di muka depan kedai tanpa perlu mengupah pakar komputer.
@@ -120,6 +130,8 @@ Membolehkan anda mengubah ayat promosi, pengumuman pos percuma, dan tajuk utama 
 
 ## Bab 6: Tetapan Bio & Video TikTok Reels
 
+![Ilustrasi Bab 6](../client/public/guide/bab-06-bio.svg)
+
 ### 1. Tujuan Menu Ini
 Perniagaan moden banyak mendapat pelanggan daripada aplikasi TikTok. Menu ini menguruskan halaman khas pautan bio (`dinoempire.my/tt` dan `dinoempire.my/bio`) serta susunan video promosi.
 
@@ -132,6 +144,8 @@ Perniagaan moden banyak mendapat pelanggan daripada aplikasi TikTok. Menu ini me
 ---
 
 ## Bab 7: Maklumat Hubungan Kedai (Telefon, WhatsApp & Alamat)
+
+![Ilustrasi Bab 7](../client/public/guide/bab-07-contact.svg)
 
 ### 1. Tujuan Menu Ini
 Memastikan pelanggan dapat menghubungi kilang jika mereka mempunyai sebarang pertanyaan atau mahu membeli secara borong.
@@ -149,6 +163,8 @@ Memastikan pelanggan dapat menghubungi kilang jika mereka mempunyai sebarang per
 
 ## Bab 8: Amaran & Kesihatan Stok (Inventory Health)
 
+![Ilustrasi Bab 8](../client/public/guide/bab-08-inventory.svg)
+
 ### 1. Tujuan Menu Ini
 Mencegah daripada berlakunya situasi di mana pelanggan sudah membayar duit tetapi barang di kilang sebenarnya sudah habis.
 
@@ -160,6 +176,8 @@ Mencegah daripada berlakunya situasi di mana pelanggan sudah membayar duit tetap
 ---
 
 ## Bab 9: Pesanan Pelanggan & Mencetak Slip Pos EasyParcel
+
+![Ilustrasi Bab 9](../client/public/guide/bab-09-orders.svg)
 
 ### 1. Tujuan Menu Ini
 Ini adalah menu harian paling penting untuk bahagian pembungkusan barang.
@@ -181,6 +199,8 @@ Ini adalah menu harian paling penting untuk bahagian pembungkusan barang.
 ---
 
 ## Bab 10: Barangan (Produk) — Tambah Barang, Ubah Harga & Gambar
+
+![Ilustrasi Bab 10](../client/public/guide/bab-10-products.svg)
 
 ### 1. Tujuan Menu Ini
 Tempat menguruskan semua barangan kilang yang dipamerkan untuk jualan.
@@ -206,6 +226,8 @@ Tempat menguruskan semua barangan kilang yang dipamerkan untuk jualan.
 
 ## Bab 11: Pengurusan Kategori Barangan
 
+![Ilustrasi Bab 11](../client/public/guide/bab-11-categories.svg)
+
 ### 1. Tujuan Menu Ini
 Menyusun barangan mengikut kumpulan agar pelanggan senang mencari apa yang mereka mahukan.
 
@@ -221,6 +243,8 @@ Menyusun barangan mengikut kumpulan agar pelanggan senang mencari apa yang merek
 ---
 
 ## Bab 12: Tuntutan Pemulangan & Barang Rosak (Returns)
+
+![Ilustrasi Bab 12](../client/public/guide/bab-12-returns.svg)
 
 ### 1. Tujuan Menu Ini
 Jika bungkusan pos rosak semasa penghantaran, pelanggan boleh memohon gantian atau pemulangan wang mengikut polisi jaminan kualiti DIN'O EMPIRE.
@@ -238,6 +262,8 @@ Jika bungkusan pos rosak semasa penghantaran, pelanggan boleh memohon gantian at
 
 ## Bab 13: Tetapan Kedai & Kadar Tambang Pos Seluruh Malaysia
 
+![Ilustrasi Bab 13](../client/public/guide/bab-13-settings.svg)
+
 ### 1. Tujuan Menu Ini
 Menetapkan tambang pos kurier dan maklumat undang-undang kedai.
 
@@ -254,6 +280,8 @@ Di bahagian **Tetapan Kedai**:
 
 ## Bab 14: Jejak Audit Keselamatan (Audit Logs)
 
+![Ilustrasi Bab 14](../client/public/guide/bab-14-audit.svg)
+
 ### 1. Tujuan Menu Ini
 Buku log keselamatan yang mencatatkan setiap perkara yang berlaku di dalam dashboard pentadbir untuk mengelakkan penipuan atau pertikaian.
 
@@ -266,6 +294,8 @@ Buku log keselamatan yang mencatatkan setiap perkara yang berlaku di dalam dashb
 ---
 
 ## Bab 15: Tiga Butang Pintasan (Yahoo Mail, EasyParcel, ToyyibPay)
+
+![Ilustrasi Bab 15](../client/public/guide/bab-15-quicklinks.svg)
 
 Di bar paling atas sebelah kanan skrin, ada 3 butang berwarna untuk kemudahan harian anda:
 
@@ -284,6 +314,8 @@ Di bar paling atas sebelah kanan skrin, ada 3 butang berwarna untuk kemudahan ha
 ---
 
 ## Bab 16: Cara Log Keluar & Keselamatan Cloudflare PIN
+
+![Ilustrasi Bab 16](../client/public/guide/bab-16-logout.svg)
 
 ### 1. Mengapa Perlu Log Keluar?
 Apabila anda selesai menyemak pesanan dan mahu menutup komputer, sangat penting untuk menutup sesi kedai supaya tiada orang luar atau kanak-kanak yang tersilap tekan.
