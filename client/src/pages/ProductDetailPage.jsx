@@ -76,7 +76,6 @@ export function ProductDetailPage() {
 
     // UI state
     const [selectedImageIndex, setSelectedImageIndex] = useState(0);
-    const [isWishlisted, setIsWishlisted] = useState(false);
     const [quantity, setQuantity] = useState(1);
     const [isAdding, setIsAdding] = useState(false);
     const [selectedColor, setSelectedColor] = useState('');
@@ -318,13 +317,6 @@ export function ProductDetailPage() {
 
                             {/* Action Buttons */}
                             <div className="absolute top-4 right-4 flex flex-col gap-2">
-                                <button
-                                    onClick={() => setIsWishlisted(!isWishlisted)}
-                                    className={`w-10 h-10 rounded-full flex items-center justify-center shadow-lg transition-all cursor-pointer ${isWishlisted ? 'bg-rose-500 text-white' : 'bg-black/60 border border-white/15 text-white hover:bg-rose-500'
-                                        }`}
-                                >
-                                    <Heart size={18} fill={isWishlisted ? 'currentColor' : 'none'} />
-                                </button>
                                 <button
                                     onClick={handleShare}
                                     className="w-10 h-10 rounded-full bg-black/60 border border-white/15 text-white flex items-center justify-center shadow-lg hover:bg-white/10 transition-all cursor-pointer"

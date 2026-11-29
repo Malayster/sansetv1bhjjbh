@@ -84,7 +84,7 @@ export function TikTokReelsSection() {
                 </div>
 
                 <a
-                    href="https://www.tiktok.com"
+                    href="https://www.tiktok.com/@lemunikualaketil"
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-slate-700 hover:text-amber-600 transition-colors self-start md:self-auto"
