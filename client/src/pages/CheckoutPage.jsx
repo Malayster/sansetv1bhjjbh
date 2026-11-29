@@ -137,7 +137,7 @@ export function CheckoutPage() {
                         }
                     }
                 }
-            } catch (e) {}
+            } catch (e) { /* JSON rosak — guna senarai statik */ }
         }
         if (validCoupons[code]) {
             const pct = validCoupons[code];

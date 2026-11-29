@@ -61,6 +61,8 @@ export class SettingsController {
         if (body.posSemenanjung !== undefined) data.posSemenanjung = parseFloat(body.posSemenanjung);
         if (body.posBorneo !== undefined) data.posBorneo = parseFloat(body.posBorneo);
 
+        if (body.tiktokUrl !== undefined) data.tiktokUrl = body.tiktokUrl || null;
+
         if (body.hakkindaMetni !== undefined) data.hakkindaMetni = body.hakkindaMetni || null;
 
         // Tema

@@ -377,6 +377,7 @@ router.delete('/brands/:id', requirePermission('brands'), adapt(brandController.
 router.get('/orders', requirePermission('orders'), adapt(orderController.adminGetOrders));
 router.get('/orders/:id', requirePermission('orders'), adapt(orderController.adminGetOrder));
 router.put('/orders/:id', requirePermission('orders'), adapt(orderController.adminUpdateOrder));
+router.delete('/orders/:id', requirePermission('orders'), adapt(orderController.adminDeleteOrder));
 
 function getMalaysiaStateCode(stateName = '') {
   const s = String(stateName || '').toLowerCase().trim();

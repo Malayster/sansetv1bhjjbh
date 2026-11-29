@@ -132,4 +132,17 @@ export class OrderController {
             res.status(400).json({ status: 'error', errorMessage: error.message });
         }
     });
+
+    /**
+     * Admin panel order delete (hard delete with related records).
+     */
+    adminDeleteOrder = asyncHandler(async (req, res, next) => {
+        const { id } = req.params;
+        try {
+            const result = await this.orderService.adminDeleteOrder(id);
+            res.json(result);
+        } catch (error) {
+            res.status(400).json({ status: 'error', errorMessage: error.message });
+        }
+    });
 }

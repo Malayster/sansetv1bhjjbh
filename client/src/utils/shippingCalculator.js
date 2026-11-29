@@ -45,7 +45,7 @@ export const calculateShippingFee = ({ cartTotal = 0, totalWeight = 0, settings 
                      normalizedState.includes('labuan');
 
     // 1. Tentukan Kadar Penuh Asas Mengikut Zon
-    let fullZoneFee = 8.00;
+    let fullZoneFee;
     if (isKedah) {
         fullZoneFee = Number(settings?.posKedah ?? 6.00);
     } else if (isBorneo) {
@@ -64,8 +64,8 @@ export const calculateShippingFee = ({ cartTotal = 0, totalWeight = 0, settings 
 
     let shippingFee = fullZoneFee;
     let isFreeShipping = false;
-    let subsidyAmount = 0.00;
-    let shippingNote = '';
+    let subsidyAmount;
+    let shippingNote;
 
     // ==========================================
     // CARA 1: OWNER TANGGUNG SEPENUHNYA (100% FREE SHIPPING)
@@ -86,8 +86,6 @@ export const calculateShippingFee = ({ cartTotal = 0, totalWeight = 0, settings 
             sharedBuyerRate = Number(settings?.kongsiKadarKedah ?? 3.00);
         } else if (isBorneo) {
             sharedBuyerRate = Number(settings?.kongsiKadarBorneo ?? 8.00);
-        } else {
-            sharedBuyerRate = Number(settings?.kongsiKadarSemenanjung ?? 4.00);
         }
 
         // Semak jika layak pos percuma automatik (belian melebihi had minima)
@@ -106,16 +104,12 @@ export const calculateShippingFee = ({ cartTotal = 0, totalWeight = 0, settings 
     // CARA 2: BUYER TANGGUNG (KADAR PENUH MENGIKUT ZON)
     // ==========================================
     else {
-        // Kelayakan pos percuma melebihi had belanja minima (Semenanjung & Kedah sahaja)
         if (freeShippingLimit > 0 && cartTotal >= freeShippingLimit && !isBorneo) {
             shippingFee = 0.00;
             isFreeShipping = true;
             subsidyAmount = fullZoneFee;
             shippingNote = 'Tahniah! Pesanan anda layak Pos Percuma!';
         } else {
-            shippingFee = fullZoneFee;
-            isFreeShipping = false;
-            subsidyAmount = 0.00;
             shippingNote = isBorneo ? 'Kadar Kurier Borneo (Sabah & Sarawak)' : 'Kadar Pos Semenanjung Malaysia';
         }
     }

@@ -66,6 +66,7 @@ export class CategoryController {
             data.slug = body.ad.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
         }
         if (body.resim !== undefined) data.resim = body.resim;
+        if (body.resimUrl !== undefined) data.resim = body.resimUrl; // nama medan sambungan lama
         if (body.sira !== undefined) data.sira = parseInt(body.sira, 10);
         if (body.aktif !== undefined) data.aktif = body.aktif !== false;
 

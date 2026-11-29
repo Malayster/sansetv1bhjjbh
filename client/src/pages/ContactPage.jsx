@@ -109,8 +109,10 @@ export function ContactPage() {
                                 e.preventDefault();
                                 const fd = new FormData(e.target);
                                 const name = fd.get('name');
+                                const phone = fd.get('phone');
+                                const email = fd.get('email');
                                 const msg = fd.get('message');
-                                const text = encodeURIComponent(`Salam ${siteTitle}, nama saya ${name}. Pertanyaan: ${msg}`);
+                                const text = encodeURIComponent(`Salam ${siteTitle}, nama saya ${name}.\nTelefon: ${phone}\nE-mel: ${email}\nPertanyaan: ${msg}`);
                                 window.open(`https://wa.me/${cleanNum}?text=${text}`, '_blank');
                             }}
                             className="space-y-4"

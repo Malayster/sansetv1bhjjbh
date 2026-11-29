@@ -250,6 +250,14 @@ export class OrderRepository extends BaseRepository {
     }
 
     /**
+     * Padam pesanan secara kekal (hard delete).
+     * Prisma cascade akan membuang kalemler & gecmis berkaitan.
+     */
+    async hardDeleteOrder(id) {
+        return this.model.delete({ where: { id } });
+    }
+
+    /**
      * Retrieves all orders for administration panel lists.
      * @returns {Promise<Array>}
      */

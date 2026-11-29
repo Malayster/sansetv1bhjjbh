@@ -300,7 +300,7 @@ export function AdminDashboardPage() {
                                 notice: parsed.holidayMode.notice || "Kilang DIN'O EMPIRE sedang bercuti sempena cuti perayaan. Pesanan masih diterima & penghantaran akan diproses sejurus operasi bersambung semula."
                             });
                         }
-                    } catch (e) {}
+                    } catch (e) { /* JSON rosak — guna default */ }
                 }
 
                 setSettings({

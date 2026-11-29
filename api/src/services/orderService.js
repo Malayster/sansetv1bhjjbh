@@ -98,6 +98,16 @@ export class OrderService {
         return this.orderRepository.findAllForAdmin();
     }
 
+    /**
+     * Padam pesanan secara kekal (admin sahaja).
+     * Padam rekod berkaitan (kalemler, sejarah) dahulu elak ralat foreign key.
+     */
+    async adminDeleteOrder(id) {
+        const existing = await this.orderRepository.getOrderById(id);
+        if (!existing) throw new Error('Pesanan tidak dijumpai.');
+        return this.orderRepository.hardDeleteOrder(id);
+    }
+
     async getOrderByIdWithDetails(id) {
         return this.orderRepository.getOrderByIdWithDetails(id);
     }
@@ -218,18 +228,63 @@ export class OrderService {
         const isKedah = state.includes('kedah');
         const isBorneo = state.includes('sabah') || state.includes('sarawak') || state.includes('labuan');
 
+        // Baca model penghantaran & kadar kongsi dari kargoFiyatListesi (diset melalui dashboard admin).
+        let shippingModel = (settings?.kargoPolitikaTuru || 'BUYER_TANGGUNG').toUpperCase();
+        if (shippingModel === 'UCRETSIZ') shippingModel = 'OWNER_TANGGUNG';
+        if (shippingModel === 'SABIT_UCRET') shippingModel = 'BUYER_TANGGUNG';
+
+        let kongsiKadar = { kadarKedah: 3.00, kadarSemenanjung: 4.00, kadarBorneo: 8.00 };
+        try {
+            const parsedList = typeof settings?.kargoFiyatListesi === 'string'
+                ? JSON.parse(settings.kargoFiyatListesi || '{}')
+                : (settings?.kargoFiyatListesi || {});
+            if (parsedList?.kongsi && typeof parsedList.kongsi === 'object') {
+                kongsiKadar = { ...kongsiKadar, ...parsedList.kongsi };
+            }
+        } catch { /* abaikan JSON rosak */ }
+
         let shippingFee = Number(settings?.posSemenanjung ?? settings?.kargoSabitUcret ?? 8.00);
         if (isKedah) shippingFee = Number(settings?.posKedah ?? 6.00);
         else if (isBorneo) shippingFee = Number(settings?.posBorneo ?? 15.00);
 
+        const fullZoneFee = shippingFee;
         const freeShippingLimit = Number(settings?.freeShippingMin ?? settings?.ucretsizKargoAltLimit ?? 100.00);
-        if (subTotal >= freeShippingLimit && !isBorneo) shippingFee = 0.00;
+
+        // Model penghantaran (sepadan dengan client/src/utils/shippingCalculator.js):
+        // OWNER_TANGGUNG — kilang tanggung 100% kos pos
+        // KONGSI_SUBSIDI — pembeli bayar kadar subsidi (flat mengikut zon)
+        // BUYER_TANGGUNG (lalai) — pembeli bayar kadar penuh zon
+        if (shippingModel === 'OWNER_TANGGUNG') {
+            shippingFee = 0.00;
+        } else if (shippingModel === 'KONGSI_SUBSIDI') {
+            const sharedBuyerRate = isKedah ? Number(kongsiKadar.kadarKedah ?? 3.00)
+                : isBorneo ? Number(kongsiKadar.kadarBorneo ?? 8.00)
+                : Number(kongsiKadar.kadarSemenanjung ?? 4.00);
+            const layakPosPercuma = freeShippingLimit > 0 && subTotal >= freeShippingLimit && !isBorneo;
+            shippingFee = layakPosPercuma ? 0.00 : Math.min(sharedBuyerRate, fullZoneFee);
+        } else {
+            // BUYER_TANGGUNG: pos percuma melebihi had (Semenanjung & Kedah sahaja)
+            if (freeShippingLimit > 0 && subTotal >= freeShippingLimit && !isBorneo) shippingFee = 0.00;
+        }
 
         let couponDiscount = 0;
         if (couponCode && typeof couponCode === 'string') {
             const cleanCode = couponCode.trim().toUpperCase();
-            const validCoupons = { 'TIKTOK10': 10, 'WELCOME10': 10, 'DINO10': 10, 'KILANG15': 15 };
-            const pct = validCoupons[cleanCode] || 0;
+            // Baca kupon yang ditadbir melalui dashboard (kargoFiyatListesi.coupons) dahulu;
+            // fallback senarai statik hanya untuk keserasian lama.
+            let dynamicCoupons = [];
+            try {
+                const parsedList = typeof settings?.kargoFiyatListesi === 'string'
+                    ? JSON.parse(settings.kargoFiyatListesi || '{}')
+                    : (settings?.kargoFiyatListesi || {});
+                if (Array.isArray(parsedList?.coupons)) dynamicCoupons = parsedList.coupons;
+            } catch { /* abaikan JSON rosak */ }
+            const matched = dynamicCoupons.find(cp => cp?.code && cp.code.toUpperCase() === cleanCode && cp.aktif !== false);
+            let pct = matched ? Number(matched.percent || 0) : 0;
+            if (pct <= 0) {
+                const legacyCoupons = { 'TIKTOK10': 10, 'WELCOME10': 10, 'DINO10': 10, 'KILANG15': 15 };
+                pct = legacyCoupons[cleanCode] || 0;
+            }
             if (pct > 0) {
                 couponDiscount = Number(((subTotal * pct) / 100).toFixed(2));
             }

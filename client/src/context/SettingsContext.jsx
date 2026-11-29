@@ -64,10 +64,25 @@ export function SettingsProvider({ children }) {
                     }
                 }
 
+                // Baca Mod Cuti daripada kargoFiyatListesi (diset melalui tab Tetapan dashboard admin)
+                let holidayMode = { active: false, notice: '' };
+                try {
+                    const parsedKargo = typeof rawSettings.kargoFiyatListesi === 'string'
+                        ? JSON.parse(rawSettings.kargoFiyatListesi || '{}')
+                        : (rawSettings.kargoFiyatListesi || {});
+                    if (parsedKargo?.holidayMode && typeof parsedKargo.holidayMode === 'object') {
+                        holidayMode = {
+                            active: !!parsedKargo.holidayMode.active,
+                            notice: parsedKargo.holidayMode.notice || ''
+                        };
+                    }
+                } catch { /* abaikan JSON rosak */ }
+
                 setSettings(prev => ({
                     ...prev,
                     ...rawSettings,
                     parsedTheme: parsedTheme || prev.parsedTheme || null,
+                    holidayMode,
                     installPrompt: rawSettings.installPrompt !== undefined ? !!rawSettings.installPrompt : true,
                     siteTitle: rawSettings.siteAdi || prev.siteTitle || "DIN'O EMPIRE",
                     companyName: rawSettings.siteAdi || prev.companyName || "DIN'O EMPIRE Enterprise",

@@ -276,8 +276,8 @@ export function WarRoomDrawer({ isOpen, onClose }) {
                                 </div>
                             ) : (
                                 logs.map((log) => {
-                                    let parsed = null;
-                                    try { parsed = JSON.parse(log.butiran); } catch (e) { }
+                                    let parsed;
+                                    try { parsed = JSON.parse(log.butiran); } catch (e) { parsed = null; /* log rosak — skip */ }
                                     return (
                                         <div key={log.id} className="p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] border border-white/10 text-[11px] transition">
                                             <div className="flex items-center justify-between text-white/60 mb-1">

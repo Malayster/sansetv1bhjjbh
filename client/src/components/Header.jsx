@@ -34,6 +34,13 @@ export function Header() {
 
     return (
         <header className="sticky top-0 left-0 right-0 z-50 font-sans shadow-2xl">
+            {/* ── BANNER MOD CUTI (prioriti tertinggi bila aktif) ── */}
+            {settings?.holidayMode?.active && (
+                <div className="bg-rose-700 text-white text-[11px] sm:text-xs font-bold py-2 px-4 text-center border-b border-rose-500/30">
+                    🌴 {settings.holidayMode.notice || "Kilang sedang bercuti. Pesanan masih diterima & akan diproses sejurus operasi bersambung."}
+                </div>
+            )}
+
             {/* ── TOP ANNOUNCEMENT BAR ── */}
             <div className="bg-gradient-to-r from-emerald-950 via-emerald-800 to-emerald-950 text-white text-[11px] font-bold py-2 px-4 text-center tracking-wide flex items-center justify-center gap-2 border-b border-emerald-500/20">
                 <Truck className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
