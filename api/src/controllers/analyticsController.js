@@ -17,7 +17,8 @@ export class AnalyticsController {
       pointsUsed,
       recentSubs,
       recentOrders,
-      topProducts
+      topProducts,
+      allOrdersForInsights
     ] = await Promise.all([
       this.prisma.langganan.count(),
       this.prisma.langganan.count({ where: { status: 'AKTIF' } }),
@@ -37,6 +38,10 @@ export class AnalyticsController {
         take: 5,
         orderBy: { satisAdedi: 'desc' },
         select: { id: true, ad: true, satisAdedi: true, fiyat: true }
+      }),
+      // Ringan: status + negeri sahaja untuk carta statusRingkasan & taburanGeografi
+      this.prisma.siparis.findMany({
+        select: { toplamTutar: true, durum: true, sehir: true }
       })
     ]);
 
@@ -55,6 +60,56 @@ export class AnalyticsController {
       }
     }
 
+    // Medan yang diharapkan frontend (AnalyticsTab + SalesAnalyticsCharts):
+
+    // 1. jualanHarian: {tarikh, jumlah, pesanan}
+    const jualanHarian = Object.values(ordersByDay).map(d => ({
+      tarikh: d.date,
+      jumlah: Number(d.total.toFixed(2)),
+      pesanan: d.count
+    }));
+
+    // 2. topProduk: {nama, terjual, hasil}
+    const topProduk = topProducts.map(p => ({
+      nama: p.ad,
+      terjual: Number(p.satisAdedi || 0),
+      hasil: Number(((p.satisAdedi || 0) * Number(p.fiyat || 0)).toFixed(2))
+    }));
+
+    // 3. statusRingkasan: kumpul semua pesanan ikut durum
+    const STATUS_MAP = {
+      'BEKLEMEDE': 'menunggu', 'PENDING': 'menunggu',
+      'DIPROSES': 'dibungkus', 'PREPARING': 'dibungkus', 'HAZIRLANIYOR': 'dibungkus',
+      'KARGOLANDI': 'dipos', 'SHIPPED': 'dipos',
+      'TESLIM_EDILDI': 'selesai', 'TAMAMLANDI': 'selesai', 'DELIVERED': 'selesai',
+      'IPTAL_EDILDI': 'batal', 'CANCELLED': 'batal'
+    };
+    const statusRingkasan = { menunggu: 0, dibungkus: 0, dipos: 0, selesai: 0, batal: 0 };
+    for (const o of allOrdersForInsights) {
+      const k = STATUS_MAP[o.durum] || 'dibungkus';
+      statusRingkasan[k] += 1;
+    }
+
+    // 4. taburanGeografi: kumpul ikut negeri -> zon Malaysia
+    const zonOf = (sehir = '') => {
+      const s = String(sehir).toLowerCase();
+      if (s.includes('kedah')) return 'Kedah (Setempat)';
+      if (s.includes('sabah') || s.includes('sarawak') || s.includes('labuan')) return 'Sabah & Sarawak';
+      return 'Semenanjung';
+    };
+    const geoMap = {};
+    for (const o of allOrdersForInsights) {
+      const zon = zonOf(o.sehir);
+      if (!geoMap[zon]) geoMap[zon] = { zon, pesanan: 0, jumlah: 0 };
+      geoMap[zon].pesanan += 1;
+      geoMap[zon].jumlah += Number(o.toplamTutar || 0);
+    }
+    const taburanGeografi = Object.values(geoMap).map(g => ({
+      zon: g.zon,
+      pesanan: g.pesanan,
+      jumlah: Number(g.jumlah.toFixed(2))
+    }));
+
     res.json({
       status: 'success',
       data: {
@@ -62,7 +117,12 @@ export class AnalyticsController {
         points: { earned: totalPoints._sum.jumlahDiperoleh || 0, used: pointsUsed._sum.jumlahDigunakan || 0 },
         recentSubscriptions: recentSubs,
         ordersTrend: Object.values(ordersByDay),
-        topProducts
+        topProducts,
+        // Medan yang diharapkan frontend (AnalyticsTab + SalesAnalyticsCharts):
+        jualanHarian,
+        topProduk,
+        statusRingkasan,
+        taburanGeografi
       }
     });
   });

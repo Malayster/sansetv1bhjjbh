@@ -251,10 +251,17 @@ export class OrderRepository extends BaseRepository {
 
     /**
      * Padam pesanan secara kekal (hard delete).
-     * Prisma cascade akan membuang kalemler & gecmis berkaitan.
+     * Padam rekod anak dahulu dalam transaksi (kalemler, gecmis, iade) —
+     * FK DB ada ON DELETE RESTRICT, jadi parent tak boleh dipadam lebih dulu.
      */
     async hardDeleteOrder(id) {
-        return this.model.delete({ where: { id } });
+        const prisma = this.prisma;
+        return prisma.$transaction([
+            prisma.iadeTalebi.deleteMany({ where: { siparisId: id } }),
+            prisma.islemGecmisi.deleteMany({ where: { siparisId: id } }),
+            prisma.siparisKalemi.deleteMany({ where: { siparisId: id } }),
+            prisma.siparis.delete({ where: { id } })
+        ]);
     }
 
     /**
