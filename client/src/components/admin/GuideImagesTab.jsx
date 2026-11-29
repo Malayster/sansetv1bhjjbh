@@ -130,7 +130,7 @@ export function GuideImagesTab() {
                     return (
                         <div key={ch.id} className="bg-slate-900/60 border border-slate-700/60 rounded-2xl overflow-hidden flex flex-col">
                             {/* Previews */}
-                            <div className="bg-slate-950/60 p-3">
+                            <div className="glass-panel p-3">
                                 <img
                                     src={custom || ch.fallback}
                                     alt={`Ilustrasi Bab ${ch.num}: ${ch.title}`}

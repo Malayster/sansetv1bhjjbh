@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { ShoppingCart, ArrowLeft, Heart, Share2, Check, XCircle, ChevronLeft, ChevronRight, Minus, Plus, Package, Truck, Shield, AlertCircle } from 'lucide-react';
+import { ShoppingCart, ArrowLeft, Share2, Check, XCircle, ChevronLeft, ChevronRight, Minus, Plus, Package, Truck, Shield, AlertCircle } from 'lucide-react';
 import { FeaturesSection } from '../components/FeaturesSection';
 import { useCart } from '../context/CartContext';
 import { useProduct, useProducts } from '../hooks/useProducts';

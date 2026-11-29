@@ -43,7 +43,7 @@ export function AuditLogsTab({ logs, onRefresh, isLoading }) {
                 <button
                     onClick={onRefresh}
                     disabled={isLoading}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-xs font-bold text-slate-200 border border-slate-700 transition cursor-pointer self-start sm:self-auto"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass-subtle hover:bg-slate-800 text-xs font-bold text-slate-200 border border-slate-700 transition cursor-pointer self-start sm:self-auto"
                 >
                     <RefreshCw size={14} className={isLoading ? 'animate-spin' : ''} />
                     <span>Segarkan Log Audit</span>
@@ -73,7 +73,7 @@ export function AuditLogsTab({ logs, onRefresh, isLoading }) {
                                 logs.map(log => {
                                     const badge = getActionBadge(log.tindakan);
                                     return (
-                                        <tr key={log.id} className="hover:bg-slate-800/30 transition">
+                                        <tr key={log.id} className="hover:glass-subtle transition">
                                             <td className="py-4 px-3 font-mono text-xs text-slate-400 whitespace-nowrap">
                                                 <div className="flex items-center gap-1.5">
                                                     <Clock size={13} className="text-slate-500 shrink-0" />

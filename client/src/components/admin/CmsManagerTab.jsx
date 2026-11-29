@@ -347,7 +347,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                     </div>
 
                     {/* Pemilih Produk 3D Parallax */}
-                    <div className="md:col-span-2 p-5 rounded-2xl bg-slate-950/80 border border-emerald-500/30 space-y-3">
+                    <div className="md:col-span-2 p-5 rounded-2xl glass-panel-strong border border-emerald-500/30 space-y-3">
                         <div className="flex items-center justify-between">
                             <label className="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-2">
                                 <Sparkles size={16} />
@@ -795,7 +795,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
 
             {/* MODAL TAMBAH / SUNTING VIDEO TIKTOK */}
             {videoModalOpen && (
-                <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+                <div className="fixed inset-0 z-50 glass-panel-strong backdrop-blur-sm flex items-center justify-center p-4">
                     <div className="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-lg p-6 space-y-6 shadow-2xl animate-in zoom-in-95 duration-200">
                         <div className="flex items-center justify-between border-b border-slate-800 pb-4">
                             <h3 className="text-lg font-black text-white flex items-center gap-2">
@@ -925,7 +925,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
 
             {/* MODAL TAMBAH / SUNTING SLAID */}
             {slideModalOpen && (
-                <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+                <div className="fixed inset-0 z-50 glass-panel-strong backdrop-blur-sm flex items-center justify-center p-4">
                     <div className="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-lg p-6 space-y-6 shadow-2xl animate-in zoom-in-95 duration-200">
                         <div className="flex items-center justify-between border-b border-slate-800 pb-4">
                             <h3 className="text-lg font-black text-white">

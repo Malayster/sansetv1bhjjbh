@@ -61,7 +61,7 @@ export function FinancialTrajectoryTab({ data, onRefresh, isLoading }) {
                     <button
                         onClick={onRefresh}
                         disabled={isLoading}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-xs font-bold text-slate-200 border border-slate-700 transition cursor-pointer self-start md:self-center"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass-subtle hover:bg-slate-800 text-xs font-bold text-slate-200 border border-slate-700 transition cursor-pointer self-start md:self-center"
                     >
                         <RefreshCw size={14} className={isLoading ? 'animate-spin' : ''} />
                         <span>Kira Semula Unjuran</span>
@@ -134,7 +134,7 @@ export function FinancialTrajectoryTab({ data, onRefresh, isLoading }) {
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     {/* Unjuran 30 Hari */}
-                    <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-6 relative overflow-hidden group hover:border-emerald-500/40 transition">
+                    <div className="rounded-2xl border border-slate-800 glass-panel p-6 relative overflow-hidden group hover:border-emerald-500/40 transition">
                         <div className="flex items-center justify-between mb-3">
                             <span className="text-xs font-black uppercase tracking-wider text-slate-400">Unjuran 30 Hari</span>
                             <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 font-mono text-[10px] font-bold">1 Bulan</span>
@@ -148,7 +148,7 @@ export function FinancialTrajectoryTab({ data, onRefresh, isLoading }) {
                     </div>
 
                     {/* Unjuran 60 Hari */}
-                    <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-6 relative overflow-hidden group hover:border-blue-500/40 transition">
+                    <div className="rounded-2xl border border-slate-800 glass-panel p-6 relative overflow-hidden group hover:border-blue-500/40 transition">
                         <div className="flex items-center justify-between mb-3">
                             <span className="text-xs font-black uppercase tracking-wider text-slate-400">Unjuran 60 Hari</span>
                             <span className="px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-400 font-mono text-[10px] font-bold">2 Bulan</span>
@@ -162,7 +162,7 @@ export function FinancialTrajectoryTab({ data, onRefresh, isLoading }) {
                     </div>
 
                     {/* Unjuran 90 Hari */}
-                    <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-6 relative overflow-hidden group hover:border-purple-500/40 transition">
+                    <div className="rounded-2xl border border-slate-800 glass-panel p-6 relative overflow-hidden group hover:border-purple-500/40 transition">
                         <div className="flex items-center justify-between mb-3">
                             <span className="text-xs font-black uppercase tracking-wider text-slate-400">Unjuran 90 Hari</span>
                             <span className="px-2 py-0.5 rounded-md bg-purple-500/10 text-purple-400 font-mono text-[10px] font-bold">1 Suku Tahun (Q1)</span>
@@ -217,19 +217,19 @@ export function FinancialTrajectoryTab({ data, onRefresh, isLoading }) {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-                    <div className="rounded-xl border border-slate-800 bg-slate-950/40 p-4">
+                    <div className="rounded-xl border border-slate-800 glass-subtle p-4">
                         <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Baki Diperlukan</span>
                         <div className="text-xl font-black text-white font-mono mt-1">RM {bakiPerlu.toFixed(2)}</div>
                         <p className="text-[10px] text-slate-500 mt-1">Jumlah yang masih perlu dijana</p>
                     </div>
 
-                    <div className="rounded-xl border border-slate-800 bg-slate-950/40 p-4">
+                    <div className="rounded-xl border border-slate-800 glass-subtle p-4">
                         <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Sasaran Jualan / Hari</span>
                         <div className="text-xl font-black text-amber-400 font-mono mt-1">RM {sasaranHarianPerlu}</div>
                         <p className="text-[10px] text-slate-500 mt-1">Kutipan minimum setiap hari</p>
                     </div>
 
-                    <div className="rounded-xl border border-slate-800 bg-slate-950/40 p-4">
+                    <div className="rounded-xl border border-slate-800 glass-subtle p-4">
                         <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Anggaran Pesanan / Hari</span>
                         <div className="text-xl font-black text-emerald-400 font-mono mt-1">
                             {aov > 0 ? Math.ceil(Number(sasaranHarianPerlu) / aov) : 1} Pesanan

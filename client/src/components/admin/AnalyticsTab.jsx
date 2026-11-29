@@ -86,7 +86,7 @@ export function AnalyticsTab({ data }) {
 
                     <div className="space-y-4">
                         {geo.map((z, idx) => (
-                            <div key={idx} className="rounded-2xl border border-slate-800 bg-slate-950/60 p-5 flex items-center justify-between">
+                            <div key={idx} className="rounded-2xl border border-slate-800 glass-panel p-5 flex items-center justify-between">
                                 <div>
                                     <h3 className="font-bold text-white text-sm">{z.zon}</h3>
                                     <span className="text-xs text-slate-400 mt-1 inline-block">
@@ -122,7 +122,7 @@ export function AnalyticsTab({ data }) {
                             </div>
                         ) : (
                             topProducts.map((p, idx) => (
-                                <div key={idx} className="rounded-2xl border border-slate-800 bg-slate-950/60 p-4 flex items-center justify-between">
+                                <div key={idx} className="rounded-2xl border border-slate-800 glass-panel p-4 flex items-center justify-between">
                                     <div className="flex items-center gap-3">
                                         <div className="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20 flex items-center justify-center font-black text-xs shrink-0">
                                             #{idx + 1}

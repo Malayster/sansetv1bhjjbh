@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useCart } from '../context/CartContext';
 import { Link } from 'react-router-dom';
-import { ShoppingCart, Heart, Eye, Check } from 'lucide-react';
+import { ShoppingCart, Eye, Check } from 'lucide-react';
 
 /**
  * Enhanced ProductCard Component.
@@ -10,7 +10,6 @@ import { ShoppingCart, Heart, Eye, Check } from 'lucide-react';
 export function ProductCard({ product }) {
     const { addToCart } = useCart();
     const [isAdding, setIsAdding] = useState(false);
-    const [isWishlisted, setIsWishlisted] = useState(false);
 
     // Calculate discount percentage
     const discountPercentage = product.indirimliFiyat
@@ -37,12 +36,6 @@ export function ProductCard({ product }) {
             selectedColor: firstColor
         });
         setTimeout(() => setIsAdding(false), 1500);
-    };
-
-    const handleWishlist = (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        setIsWishlisted(!isWishlisted);
     };
 
     return (
@@ -77,18 +70,6 @@ export function ProductCard({ product }) {
                         </span>
                     )}
                 </div>
-
-                {/* Wishlist Button */}
-                <button
-                    onClick={handleWishlist}
-                    className={`absolute top-2.5 right-2.5 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 shadow-md z-10 cursor-pointer ${isWishlisted
-                        ? 'bg-rose-500 text-white scale-110'
-                        : 'bg-black/60 border border-white/15 text-white/80 opacity-0 group-hover:opacity-100 hover:bg-rose-500 hover:text-white'
-                        }`}
-                    aria-label="Tambah ke Kegemaran"
-                >
-                    <Heart size={15} fill={isWishlisted ? 'currentColor' : 'none'} />
-                </button>
 
                 {/* Quick View Overlay */}
                 <div className="absolute inset-0 bg-radial-[at_center] from-emerald-500/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />

@@ -54,7 +54,7 @@ export function InventoryHealthTab({ data, onRefresh, showNotif, isLoading }) {
                 <button
                     onClick={onRefresh}
                     disabled={isLoading}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-xs font-bold text-slate-200 border border-slate-700 transition cursor-pointer self-start sm:self-auto"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass-subtle hover:bg-slate-800 text-xs font-bold text-slate-200 border border-slate-700 transition cursor-pointer self-start sm:self-auto"
                 >
                     <RefreshCw size={14} className={isLoading ? 'animate-spin' : ''} />
                     <span>Segarkan Baki Stok</span>
@@ -207,7 +207,7 @@ export function InventoryHealthTab({ data, onRefresh, showNotif, isLoading }) {
                                 const isThin = stock > 0 && stock < 15;
 
                                 return (
-                                    <tr key={prod.id} className="hover:bg-slate-800/30 transition">
+                                    <tr key={prod.id} className="hover:glass-subtle transition">
                                         <td className="py-3 px-3 font-bold text-white text-xs">
                                             {prod.ad}
                                         </td>

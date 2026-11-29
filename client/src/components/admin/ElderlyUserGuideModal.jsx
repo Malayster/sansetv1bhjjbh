@@ -77,7 +77,7 @@ export function ElderlyUserGuideModal({ isOpen, onClose }) {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
             <div className="relative w-full max-w-5xl max-h-[92vh] bg-slate-900 border-2 border-amber-500/50 rounded-3xl shadow-2xl flex flex-col overflow-hidden text-slate-100">
                 {/* Header Modal */}
-                <div className="p-5 sm:p-6 border-b border-slate-800 bg-slate-950/80 flex items-center justify-between">
+                <div className="p-5 sm:p-6 border-b border-slate-800 glass-panel-strong flex items-center justify-between">
                     <div className="flex items-center gap-3">
                         <div className="w-12 h-12 rounded-2xl bg-amber-500 text-slate-950 flex items-center justify-center shadow-lg font-black">
                             <BookOpen size={24} />
@@ -106,7 +106,7 @@ export function ElderlyUserGuideModal({ isOpen, onClose }) {
                 {/* Body: Dua Lajur (Senarai Bab di kiri, Isi Kandungan di kanan) */}
                 <div className="flex-1 flex flex-col md:flex-row min-h-0 overflow-hidden">
                     {/* Lajur Kiri: Senarai 16 Bab */}
-                    <div className="w-full md:w-72 bg-slate-950/60 border-r border-slate-800 p-3 overflow-y-auto space-y-1 shrink-0">
+                    <div className="w-full md:w-72 glass-panel border-r border-slate-800 p-3 overflow-y-auto space-y-1 shrink-0">
                         {sections.map(s => {
                             const Icon = s.icon;
                             const isActive = activeSection === s.id;
@@ -160,19 +160,19 @@ export function ElderlyUserGuideModal({ isOpen, onClose }) {
                                 <p className="text-slate-300">Papan Pemuka adalah muka depan rumah kawalan anda. Di sini anda dapat melihat gambaran kewangan harian dan status pesanan.</p>
                                 
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                                    <div className="p-4 rounded-xl bg-slate-800/60 border border-slate-700">
+                                    <div className="p-4 rounded-xl glass-subtle border border-slate-700">
                                         <p className="font-bold text-white text-xs mb-1">1. Jumlah Jualan (RM)</p>
                                         <p className="text-xs text-slate-400">Jumlah ringgit bayaran pelanggan yang telah selamat masuk ke akaun perniagaan.</p>
                                     </div>
-                                    <div className="p-4 rounded-xl bg-slate-800/60 border border-slate-700">
+                                    <div className="p-4 rounded-xl glass-subtle border border-slate-700">
                                         <p className="font-bold text-white text-xs mb-1">2. Pesanan Menunggu (Pending)</p>
                                         <p className="text-xs text-slate-400">Jika ada nombor merah, ini bermakna ada bungkusan yang perlu dibungkus dan dipos kepada pembeli.</p>
                                     </div>
-                                    <div className="p-4 rounded-xl bg-slate-800/60 border border-slate-700">
+                                    <div className="p-4 rounded-xl glass-subtle border border-slate-700">
                                         <p className="font-bold text-white text-xs mb-1">3. Baki Jenis Barang</p>
                                         <p className="text-xs text-slate-400">Jumlah jenis produk kilang yang sedang aktif dijual di laman web.</p>
                                     </div>
-                                    <div className="p-4 rounded-xl bg-slate-800/60 border border-slate-700">
+                                    <div className="p-4 rounded-xl glass-subtle border border-slate-700">
                                         <p className="font-bold text-white text-xs mb-1">4. Butang Segarkan Data API</p>
                                         <p className="text-xs text-slate-400">Tekan butang anak panah bulat di bar atas bila-bila masa untuk menarik data pesanan paling terkini dari pangkalan data.</p>
                                     </div>
@@ -189,7 +189,7 @@ export function ElderlyUserGuideModal({ isOpen, onClose }) {
                                 </h3>
                                 <p className="text-slate-300">Anda kini boleh menukar suasana warna kedua-dua laman web pelanggan dan papan pemuka secara serentak:</p>
 
-                                <div className="p-4 rounded-2xl bg-slate-800/60 border border-slate-700 space-y-3">
+                                <div className="p-4 rounded-2xl glass-subtle border border-slate-700 space-y-3">
                                     <ol className="list-decimal list-inside space-y-2 text-xs text-slate-300">
                                         <li><strong>Pilih Skop:</strong> Pilihan lalai ialah <em>"Kedua-dua Website & Dashboard Admin"</em> supaya seluruh sistem nampak kemas dan seragam.</li>
                                         <li><strong>Suis Siang & Malam:</strong> Tekan <strong>Mod Terang (Light)</strong> untuk latar putih cerah pada waktu siang, atau <strong>Mod Gelap (Dark)</strong> untuk latar sejuk mata pada waktu malam.</li>
@@ -225,11 +225,11 @@ export function ElderlyUserGuideModal({ isOpen, onClose }) {
                                 </h3>
                                 <p className="text-slate-300">Ketahui siapa pembeli anda dan waktu bila kedai anda paling ramai pengunjung:</p>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-300">
-                                    <div className="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700">
+                                    <div className="p-3.5 rounded-xl glass-subtle border border-slate-700">
                                         <p className="font-bold text-white mb-1">Pelawat Telefon vs Komputer</p>
                                         <p>Menunjukkan peratusan pelanggan yang membeli melalui telefon bimbit.</p>
                                     </div>
-                                    <div className="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700">
+                                    <div className="p-3.5 rounded-xl glass-subtle border border-slate-700">
                                         <p className="font-bold text-white mb-1">Produk Paling Banyak Dilihat</p>
                                         <p>Membantu kilang mengetahui barangan mana yang paling diminati orang ramai.</p>
                                     </div>
@@ -246,11 +246,11 @@ export function ElderlyUserGuideModal({ isOpen, onClose }) {
                                 </h3>
                                 <p className="text-slate-300">Ubah ayat promosi dan poster di muka depan laman web bila-bila masa:</p>
                                 <div className="space-y-2.5 text-xs text-slate-300">
-                                    <div className="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700">
+                                    <div className="p-3.5 rounded-xl glass-subtle border border-slate-700">
                                         <p className="font-bold text-white mb-1">Bar Pengumuman Atas (Announcement Bar):</p>
                                         <p>Ayat yang bergerak di bahagian paling atas skrin (contohnya makluman: <em>Pos Percuma untuk belian RM100 ke atas!</em>). Anda boleh taip apa sahaja ayat promosi di petak ini dan tekan simpan.</p>
                                     </div>
-                                    <div className="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700">
+                                    <div className="p-3.5 rounded-xl glass-subtle border border-slate-700">
                                         <p className="font-bold text-white mb-1">Tajuk Besar Muka Depan (Hero Headline):</p>
                                         <p>Kata-kata aluan utama pelanggan apabila mula-mula membuka laman web `dinoempire.my`.</p>
                                     </div>
@@ -266,7 +266,7 @@ export function ElderlyUserGuideModal({ isOpen, onClose }) {
                                     <span>Bab 6: Tetapan Bio & Video TikTok Reels</span>
                                 </h3>
                                 <p className="text-slate-300">Urus pautan khas untuk pengguna TikTok yang menekan pautan di profil (@lemunikualaketil):</p>
-                                <div className="p-4 rounded-xl bg-slate-800/60 border border-slate-700 text-xs text-slate-300 space-y-2">
+                                <div className="p-4 rounded-xl glass-subtle border border-slate-700 text-xs text-slate-300 space-y-2">
                                     <p>• Masukkan pautan video TikTok kilang untuk dipaparkan secara kemas di muka depan.</p>
                                     <p>• Pautkan butang belian terus ke troli supaya pelanggan TikTok boleh membuat bayaran dengan satu klik.</p>
                                 </div>
@@ -338,11 +338,11 @@ export function ElderlyUserGuideModal({ isOpen, onClose }) {
                                 </h3>
                                 <p className="text-slate-300">Tempat menguruskan semua barang jualan kilang:</p>
                                 <div className="space-y-3 text-xs text-slate-300">
-                                    <div className="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700">
+                                    <div className="p-3.5 rounded-xl glass-subtle border border-slate-700">
                                         <p className="font-bold text-white mb-1">Cara Tukar Harga / Baki Kotak:</p>
                                         <p>Tekan butang pensel kecil <strong>Sunting (Edit)</strong> pada baris barang berkenaan → tukar nombor harga → tekan <strong>Kemas Kini Produk</strong>.</p>
                                     </div>
-                                    <div className="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700">
+                                    <div className="p-3.5 rounded-xl glass-subtle border border-slate-700">
                                         <p className="font-bold text-white mb-1">Peraturan Wajib Muat Naik Gambar:</p>
                                         <p>Setiap produk baharu wajib mempunyai sekurang-kurangnya <strong>2 keping gambar</strong> yang jelas sebelum boleh disimpan.</p>
                                     </div>
@@ -358,7 +358,7 @@ export function ElderlyUserGuideModal({ isOpen, onClose }) {
                                     <span>Bab 11: Pengurusan Kategori Barangan</span>
                                 </h3>
                                 <p className="text-slate-300">Susun barangan mengikut jenis agar pelanggan senang mencari:</p>
-                                <div className="p-4 rounded-xl bg-slate-800/60 border border-slate-700 text-xs text-slate-300 space-y-2">
+                                <div className="p-4 rounded-xl glass-subtle border border-slate-700 text-xs text-slate-300 space-y-2">
                                     <p>• Contoh kategori: <em>Pek Kilang, Makanan Tradisional, Cenderahati Rasmi</em>.</p>
                                     <p>• Anda boleh menyusun turutan kategori dengan menukar angka giliran (1, 2, 3).</p>
                                 </div>
@@ -373,7 +373,7 @@ export function ElderlyUserGuideModal({ isOpen, onClose }) {
                                     <span>Bab 12: Tuntutan Pemulangan & Barang Rosak</span>
                                 </h3>
                                 <p className="text-slate-300">Jaminan kualiti DIN'O EMPIRE sekiranya bungkusan rosak semasa pos:</p>
-                                <div className="p-4 rounded-xl bg-slate-800/60 border border-slate-700 text-xs text-slate-300 space-y-2">
+                                <div className="p-4 rounded-xl glass-subtle border border-slate-700 text-xs text-slate-300 space-y-2">
                                     <p>1. Pelanggan akan menghantar gambar bungkusan yang rosak.</p>
                                     <p>2. Anda boleh semak gambar tersebut di skrin ini.</p>
                                     <p>3. Jika terbukti rosak semasa penghantaran, tekan butang <strong>"Luluskan Gantian"</strong> dan poskan kotak baharu kepada pelanggan.</p>
@@ -406,7 +406,7 @@ export function ElderlyUserGuideModal({ isOpen, onClose }) {
                                     <span>Bab 14: Jejak Audit Keselamatan (Audit Logs)</span>
                                 </h3>
                                 <p className="text-slate-300">Buku log keselamatan digital yang mencatat segala urusan pentadbiran:</p>
-                                <div className="p-4 rounded-xl bg-slate-800/60 border border-slate-700 text-xs text-slate-300 space-y-1.5">
+                                <div className="p-4 rounded-xl glass-subtle border border-slate-700 text-xs text-slate-300 space-y-1.5">
                                     <p>• Mencatat masa setiap pentadbir masuk dan keluar dari kedai.</p>
                                     <p>• Mencatat jika ada perubahan harga barang atau penambahan stok.</p>
                                     <p>• Buku log ini dilindungi rapi dan tidak boleh dipadam demi keselamatan perniagaan.</p>
@@ -456,7 +456,7 @@ export function ElderlyUserGuideModal({ isOpen, onClose }) {
                                     <span>Bab 16: Log Keluar & Keselamatan Cloudflare PIN</span>
                                 </h3>
                                 <p className="text-slate-300">Menutup kedai dengan tertib dan selamat bila tamat waktu operasi:</p>
-                                <div className="p-4 rounded-xl bg-slate-800/60 border border-slate-700 space-y-2.5 text-xs text-slate-300">
+                                <div className="p-4 rounded-xl glass-subtle border border-slate-700 space-y-2.5 text-xs text-slate-300">
                                     <p>1. Tekan butang merah bertulis <strong>Log Keluar</strong> di bar atas kanan.</p>
                                     <p>2. Pintu kedai akan dikunci dengan selamat oleh sistem keselamatan Cloudflare Access.</p>
                                     <p>3. Bila mahu masuk semula esok hari, sistem akan menghantar nombor PIN 6-angka baharu ke e-mel anda.</p>
@@ -472,15 +472,15 @@ export function ElderlyUserGuideModal({ isOpen, onClose }) {
                                     <span>Bab Tambahan: Panduan "Jangan Panik"</span>
                                 </h3>
                                 <div className="space-y-3 text-xs text-slate-300">
-                                    <div className="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700">
+                                    <div className="p-3.5 rounded-xl glass-subtle border border-slate-700">
                                         <p className="font-bold text-white mb-0.5">S: "Saya tersalah tekan butang, adakah duit atau barang akan hilang?"</p>
                                         <p className="text-slate-400">J: <strong>Sama sekali tidak!</strong> Urusan duit bank dijamin oleh ToyyibPay. Cukup sekadar tekan butang <em>Papan Pemuka</em> di sebelah kiri untuk kembali ke laman utama.</p>
                                     </div>
-                                    <div className="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700">
+                                    <div className="p-3.5 rounded-xl glass-subtle border border-slate-700">
                                         <p className="font-bold text-white mb-0.5">S: "Komputer rasa perlahan atau gambar tidak keluar?"</p>
                                         <p className="text-slate-400">J: Tekan butang bulat berpusing <strong>Segarkan Data API</strong> di bar atas atau tekan kekunci <strong>F5</strong> pada papan kekunci anda.</p>
                                     </div>
-                                    <div className="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700">
+                                    <div className="p-3.5 rounded-xl glass-subtle border border-slate-700">
                                         <p className="font-bold text-white mb-0.5">S: "Bolehkah saya guna di telefon pintar?"</p>
                                         <p className="text-slate-400">J: Ya, boleh! Di telefon pintar, tekan lambang <strong>3 garisan (Menu)</strong> di sudut atas sebelah kiri logo untuk membuka senarai menu yang sama.</p>
                                     </div>
