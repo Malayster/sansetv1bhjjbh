@@ -117,7 +117,7 @@ export const calculateShippingFee = ({ cartTotal = 0, totalWeight = 0, settings 
     return {
         shippingFee: Number(shippingFee.toFixed(2)),
         originalFee: Number(fullZoneFee.toFixed(2)),
-        subsidyAmount: Number(subsidyAmount.toFixed(2)),
+        subsidyAmount: Number((subsidyAmount ?? 0).toFixed(2)),
         isFreeShipping,
         shippingModel: rawModel,
         shippingNote,
