@@ -179,17 +179,26 @@ export function EnterpriseHomePage() {
                 </div>
             </section>
 
-{/* ── 2.5 GALERI GAMBAR KACA (produk sebenar dari CDN) ── */}
-            <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 sm:mt-6 mb-4">
-                <div className="hero-gallery">
-                    {[featured3DProduct, pekKilang, pekKeluarga, tshirt].filter(Boolean).map((p, i) => (
-                        <figure key={i} className="glass-photo aspect-[4/3] cursor-pointer group" onClick={() => handleTabAddToCart(p, 1)} title={`Tambah ${p.ad} ke troli`}>
-                            <img src={p.resimUrl} alt={p.ad} loading="lazy" />
-                            <figcaption className="absolute bottom-0 left-0 right-0 z-10 p-3 flex items-center justify-between gap-2">
-                                <span className="text-xs font-bold text-white truncate">{p.ad}</span>
-                                <span className="text-xs font-black text-amber-400 font-mono shrink-0">RM {Number(p.indirimliFiyat || p.fiyat || 0).toFixed(2)}</span>
-                            </figcaption>
-                        </figure>
+{/* ── 2.5 MARQUEE SEMUA PRODUK (bergerak, pause hover, klik = troli) ── */}
+            <section className="kk2-prodmarq-wrap" aria-label="Semua Produk">
+                <div className="kk2-prodmarq">
+                    {[0, 1].map((copy) => (
+                        <div key={copy} aria-hidden={copy === 1} className="kk2-prodmarq__track">
+                            {products.filter(p => p.aktif !== false).map((p) => (
+                                <button
+                                    key={p.id + '-' + copy}
+                                    onClick={() => handleTabAddToCart(p, 1)}
+                                    className="kk2-prodcard cursor-pointer"
+                                    title={`Tambah ${p.ad} ke troli`}
+                                >
+                                    <div className="kk2-prodcard__img">
+                                        <img src={p.resimUrl} alt={p.ad} loading="lazy" />
+                                    </div>
+                                    <span className="kk2-prodcard__name">{p.ad}</span>
+                                    <span className="kk2-prodcard__price">RM {Number(p.indirimliFiyat || p.fiyat || 0).toFixed(2)}</span>
+                                </button>
+                            ))}
+                        </div>
                     ))}
                 </div>
             </section>
