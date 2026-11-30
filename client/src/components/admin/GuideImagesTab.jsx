@@ -128,7 +128,7 @@ export function GuideImagesTab() {
                 {GUIDE_CHAPTERS.map((ch) => {
                     const custom = images[ch.id];
                     return (
-                        <div key={ch.id} className="bg-slate-900/60 border border-slate-700/60 rounded-2xl overflow-hidden flex flex-col">
+                        <div key={ch.id} className="bg-slate-900/60 border border-white/10/60 rounded-2xl overflow-hidden flex flex-col">
                             {/* Previews */}
                             <div className="glass-panel p-3">
                                 <img

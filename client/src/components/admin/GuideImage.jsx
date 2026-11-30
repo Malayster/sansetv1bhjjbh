@@ -23,7 +23,7 @@ export function GuideImage({ src, alt }) {
                 type="button"
                 onClick={() => setZoom(true)}
                 title="Klik untuk besarkan gambar"
-                className="relative block w-full rounded-2xl overflow-hidden border-2 border-slate-700 hover:border-amber-500/60 transition group cursor-zoom-in bg-white"
+                className="relative block w-full rounded-2xl overflow-hidden border-2 border-white/10 hover:border-amber-500/60 transition group cursor-zoom-in bg-white"
             >
                 <img src={src} alt={alt} loading="lazy" className="w-full h-auto" />
                 <span className="absolute bottom-2 right-2 flex items-center gap-1 bg-slate-900/85 text-slate-300 text-[11px] font-bold px-2.5 py-1.5 rounded-lg group-hover:text-amber-400 transition">
@@ -42,7 +42,7 @@ export function GuideImage({ src, alt }) {
                     <button
                         type="button"
                         onClick={() => setZoom(false)}
-                        className="absolute top-4 right-4 p-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white transition"
+                        className="absolute top-4 right-4 p-3 rounded-xl bg-slate-800 hover:bg-white/10 text-white transition"
                         title="Tutup (atau tekan ESC)"
                     >
                         <X size={22} />

@@ -42,7 +42,7 @@ export function OrderPrintSlipModal({ order, onClose }) {
                         <button
                             type="button"
                             onClick={onClose}
-                            className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition"
+                            className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-white/10 transition"
                         >
                             <X size={20} />
                         </button>

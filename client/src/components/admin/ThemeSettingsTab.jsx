@@ -66,20 +66,20 @@ const DEFAULT_THEME = {
 };
 
 const ColorField = ({ label, field, value, onChange }) => (
-    <div className="p-3 rounded-xl border border-slate-800 bg-slate-950/60">
+    <div className="p-3 rounded-xl border border-white/10 glass-panel">
         <label className="block text-xs font-bold text-slate-300 mb-2">{label}</label>
         <div className="flex items-center gap-2.5">
             <input
                 type="color"
                 value={value && /^#[0-9a-fA-F]{6}$/.test(value) ? value : '#000000'}
                 onChange={(e) => onChange(field, e.target.value)}
-                className="w-10 h-10 rounded-lg border border-slate-700 cursor-pointer bg-transparent shrink-0"
+                className="w-10 h-10 rounded-lg border border-white/10 cursor-pointer bg-transparent shrink-0"
             />
             <input
                 type="text"
                 value={value || ''}
                 onChange={(e) => onChange(field, e.target.value)}
-                className="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono focus:outline-none focus:border-amber-500"
+                className="flex-1 glass-input rounded-xl px-3 py-2 text-xs text-white font-mono focus:outline-none focus:border-amber-500"
                 placeholder="#000000"
             />
         </div>
@@ -195,7 +195,7 @@ export function ThemeSettingsTab({ showNotif }) {
     return (
         <div className="space-y-6">
             {/* Bar Tajuk & Tindakan Pantas */}
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-800">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-white/10">
                 <div>
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 text-xs font-mono font-bold uppercase tracking-wider mb-2">
                         <Palette size={13} />
@@ -210,7 +210,7 @@ export function ThemeSettingsTab({ showNotif }) {
                     <button
                         type="button"
                         onClick={handleResetDefault}
-                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-bold text-xs transition cursor-pointer"
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-white/10 text-slate-300 border border-white/10 font-bold text-xs transition cursor-pointer"
                     >
                         <RotateCcw size={14} />
                         <span>Reset Asal</span>
@@ -228,7 +228,7 @@ export function ThemeSettingsTab({ showNotif }) {
             </div>
 
             {/* 1. Pilihan Skop Tema (Website + Admin Serentak / Berasingan) */}
-            <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+            <div className="p-6 rounded-2xl glass-panel border border-white/10">
                 <h3 className="font-bold text-sm text-white mb-1 flex items-center gap-2">
                     <Monitor size={16} className="text-amber-400" />
                     <span>1. Skop Penukaran Tema (Website & Dashboard Admin)</span>
@@ -248,7 +248,7 @@ export function ThemeSettingsTab({ showNotif }) {
                                 className={`p-4 rounded-xl border text-left transition cursor-pointer flex items-start gap-3 ${
                                     active
                                         ? 'border-amber-500 bg-amber-500/10'
-                                        : 'border-slate-800 bg-slate-950 hover:border-slate-700'
+                                        : 'border-white/10 bg-slate-950 hover:border-white/10'
                                 }`}
                             >
                                 <div className={`p-2 rounded-lg shrink-0 ${active ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-400'}`}>
@@ -265,7 +265,7 @@ export function ThemeSettingsTab({ showNotif }) {
             </div>
 
             {/* 2. Suis Pantas Mod Gelap (Dark Mode) vs Mod Terang (Light Mode) */}
-            <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+            <div className="p-6 rounded-2xl glass-panel border border-white/10">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
                         <h3 className="font-bold text-sm text-white flex items-center gap-2">
@@ -276,7 +276,7 @@ export function ThemeSettingsTab({ showNotif }) {
                             Tukar serta-merta keseluruhan latar, kad, teks, dan sempadan antara Mod Gelap dan Mod Terang.
                         </p>
                     </div>
-                    <div className="inline-flex p-1.5 rounded-xl bg-slate-950 border border-slate-800">
+                    <div className="inline-flex p-1.5 rounded-xl glass-panel-strong border border-white/10">
                         <button
                             type="button"
                             onClick={() => {
@@ -312,7 +312,7 @@ export function ThemeSettingsTab({ showNotif }) {
             </div>
 
             {/* 3. 16 Template Warna Rasmi (Klik untuk Live Preview Serta-Merta) */}
-            <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+            <div className="p-6 rounded-2xl glass-panel border border-white/10">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
                     <div>
                         <h3 className="font-bold text-sm text-white mb-1">3. Pilihan 16 Template Warna Profesional</h3>
@@ -327,7 +327,7 @@ export function ThemeSettingsTab({ showNotif }) {
                             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                                 activeCategory === 'semua'
                                     ? 'bg-amber-500 text-slate-950'
-                                    : 'bg-slate-950 text-slate-400 hover:text-white border border-slate-800'
+                                    : 'bg-slate-950 text-slate-400 hover:text-white border border-white/10'
                             }`}
                         >
                             Semua ({allTemplates.length})
@@ -340,7 +340,7 @@ export function ThemeSettingsTab({ showNotif }) {
                                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                                     activeCategory === cat.id
                                         ? 'bg-amber-500 text-slate-950'
-                                        : 'bg-slate-950 text-slate-400 hover:text-white border border-slate-800'
+                                        : 'bg-slate-950 text-slate-400 hover:text-white border border-white/10'
                                 }`}
                             >
                                 {cat.name} ({cat.count})
@@ -411,7 +411,7 @@ export function ThemeSettingsTab({ showNotif }) {
             </div>
 
             {/* 4. Kawalan Terperinci 10 Warna Manual (Color Pickers) */}
-            <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+            <div className="p-6 rounded-2xl glass-panel border border-white/10">
                 <div className="mb-4">
                     <h3 className="font-bold text-sm text-white">4. Ubah Suai 10 Komponen Warna Secara Manual</h3>
                     <p className="text-xs text-slate-400 mt-0.5">
@@ -435,7 +435,7 @@ export function ThemeSettingsTab({ showNotif }) {
             {/* 5. Tipografi, Lengkungan Sudut & Corak Latar (SVG Pattern) */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 {/* Corak Latar */}
-                <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+                <div className="p-6 rounded-2xl glass-panel border border-white/10">
                     <h3 className="font-bold text-sm text-white mb-1">5. Corak Latar (SVG Pattern)</h3>
                     <p className="text-xs text-slate-400 mb-4">Tambah tekstur halus pada latar belakang halaman.</p>
                     <div className="flex flex-wrap gap-2">
@@ -447,7 +447,7 @@ export function ThemeSettingsTab({ showNotif }) {
                                 className={`px-3.5 py-2 rounded-xl border text-xs font-bold transition cursor-pointer ${
                                     theme.pattern === p.id
                                         ? 'border-amber-500 bg-amber-500 text-slate-950'
-                                        : 'border-slate-700 bg-slate-950 text-slate-300 hover:border-slate-600'
+                                        : 'border-white/10 bg-slate-950 text-slate-300 hover:border-slate-600'
                                 }`}
                             >
                                 {p.name}
@@ -457,7 +457,7 @@ export function ThemeSettingsTab({ showNotif }) {
                 </div>
 
                 {/* Pilihan Fon */}
-                <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+                <div className="p-6 rounded-2xl glass-panel border border-white/10">
                     <h3 className="font-bold text-sm text-white mb-1 flex items-center gap-1.5">
                         <Type size={15} className="text-amber-400" />
                         <span>6. Gaya Tipografi (Font)</span>
@@ -472,7 +472,7 @@ export function ThemeSettingsTab({ showNotif }) {
                                 className={`px-3.5 py-2 rounded-xl border text-xs font-bold transition cursor-pointer ${
                                     (theme.font || FONTS[0].id) === f.id
                                         ? 'border-amber-500 bg-amber-500 text-slate-950'
-                                        : 'border-slate-700 bg-slate-950 text-slate-300 hover:border-slate-600'
+                                        : 'border-white/10 bg-slate-950 text-slate-300 hover:border-slate-600'
                                 }`}
                             >
                                 {f.name}
@@ -482,7 +482,7 @@ export function ThemeSettingsTab({ showNotif }) {
                 </div>
 
                 {/* Lengkungan Sudut */}
-                <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+                <div className="p-6 rounded-2xl glass-panel border border-white/10">
                     <h3 className="font-bold text-sm text-white mb-1">7. Gaya Sudut Kad & Butang</h3>
                     <p className="text-xs text-slate-400 mb-4">Kawal lengkungan bucu kad dan butang.</p>
                     <div className="flex flex-wrap gap-2">
@@ -494,7 +494,7 @@ export function ThemeSettingsTab({ showNotif }) {
                                 className={`px-3.5 py-2 rounded-xl border text-xs font-bold transition cursor-pointer ${
                                     (theme.radius || '1rem') === r.id
                                         ? 'border-amber-500 bg-amber-500 text-slate-950'
-                                        : 'border-slate-700 bg-slate-950 text-slate-300 hover:border-slate-600'
+                                        : 'border-white/10 bg-slate-950 text-slate-300 hover:border-slate-600'
                                 }`}
                             >
                                 {r.name}
@@ -634,7 +634,7 @@ export function ThemeSettingsTab({ showNotif }) {
             </div>
 
             {/* 9. Tetapan Tambahan: Prompt Pasang App */}
-            <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+            <div className="p-6 rounded-2xl glass-panel border border-white/10">
                 <div className="flex items-center justify-between">
                     <div>
                         <h3 className="font-bold text-sm text-white">Banner Pintasan Telefon</h3>

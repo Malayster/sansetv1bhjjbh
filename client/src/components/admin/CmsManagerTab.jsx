@@ -288,7 +288,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
 
             {/* SEKSYEN KHAS: KANDUNGAN LAMAN UTAMA MEWAH (SHOPIFY ENTERPRISE CMS) */}
             <div className="rounded-3xl border border-emerald-500/40 bg-gradient-to-b from-emerald-950/20 via-slate-900 to-slate-900 p-6 md:p-8 space-y-6 shadow-2xl relative overflow-hidden">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
                     <div>
                         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-mono font-bold uppercase tracking-wider mb-2 border border-emerald-500/30">
                             <Sparkles size={14} />
@@ -314,7 +314,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                             value={homepageConfig.heroHeadline}
                             onChange={(e) => setHomepageConfig({ ...homepageConfig, heroHeadline: e.target.value })}
                             placeholder="cth: Kualiti kilang tanpa kompromi."
-                            className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white font-bold text-sm focus:outline-none focus:border-emerald-500 transition"
+                            className="w-full px-4 py-3 rounded-xl glass-input text-white font-bold text-sm focus:outline-none focus:border-emerald-500 transition"
                         />
                     </div>
 
@@ -328,7 +328,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                             value={homepageConfig.heroBadge}
                             onChange={(e) => setHomepageConfig({ ...homepageConfig, heroBadge: e.target.value })}
                             placeholder="cth: PRODUK SEGAR HARIAN: TERUS DARI KILANG KUALA KETIL"
-                            className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-emerald-300 font-mono text-xs focus:outline-none focus:border-emerald-500 transition"
+                            className="w-full px-4 py-3 rounded-xl glass-input text-emerald-300 font-mono text-xs focus:outline-none focus:border-emerald-500 transition"
                         />
                     </div>
 
@@ -342,7 +342,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                             value={homepageConfig.heroSubtitle}
                             onChange={(e) => setHomepageConfig({ ...homepageConfig, heroSubtitle: e.target.value })}
                             placeholder="Penerangan ringkas tentang kualiti dan tawaran terus dari kilang..."
-                            className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-slate-200 text-xs leading-relaxed focus:outline-none focus:border-emerald-500 transition"
+                            className="w-full px-4 py-3 rounded-xl glass-input text-slate-200 text-xs leading-relaxed focus:outline-none focus:border-emerald-500 transition"
                         />
                     </div>
 
@@ -361,7 +361,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                         <select
                             value={homepageConfig.featuredProductId}
                             onChange={(e) => setHomepageConfig({ ...homepageConfig, featuredProductId: e.target.value })}
-                            className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white font-bold text-sm focus:outline-none focus:border-emerald-500 transition cursor-pointer"
+                            className="w-full px-4 py-3 rounded-xl glass-input text-white font-bold text-sm focus:outline-none focus:border-emerald-500 transition cursor-pointer"
                         >
                             {productList.length === 0 ? (
                                 <option value="9c2410a7-f275-46d6-b4d7-0c44a54cedbd">Pek Kilang DIN'O Special (RM 28.00)</option>
@@ -387,7 +387,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                             type="text"
                             value={homepageConfig.ctaPrimaryText}
                             onChange={(e) => setHomepageConfig({ ...homepageConfig, ctaPrimaryText: e.target.value })}
-                            className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white font-bold text-xs focus:outline-none focus:border-emerald-500 transition"
+                            className="w-full px-4 py-3 rounded-xl glass-input text-white font-bold text-xs focus:outline-none focus:border-emerald-500 transition"
                         />
                     </div>
 
@@ -400,15 +400,15 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                             value={homepageConfig.discountText}
                             onChange={(e) => setHomepageConfig({ ...homepageConfig, discountText: e.target.value })}
                             placeholder="cth: Jimat 35%"
-                            className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-amber-400 font-bold text-xs focus:outline-none focus:border-emerald-500 transition"
+                            className="w-full px-4 py-3 rounded-xl glass-input text-amber-400 font-bold text-xs focus:outline-none focus:border-emerald-500 transition"
                         />
                     </div>
                 </div>
             </div>
 
             {/* SEKSYEN 1: BAR PENGUMUMAN (ANNOUNCEMENT BAR) */}
-            <div className="rounded-3xl border border-slate-800 bg-slate-900 p-6 md:p-8 space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+            <div className="rounded-3xl border border-white/10 bg-slate-900 p-6 md:p-8 space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
                     <div>
                         <h2 className="text-lg font-black text-white flex items-center gap-2">
                             <Sparkles size={18} className="text-amber-400" />
@@ -441,7 +441,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                             type="text"
                             value={announcement.text}
                             onChange={(e) => setAnnouncement({ ...announcement, text: e.target.value })}
-                            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"
+                            className="w-full glass-panel-strong border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"
                             placeholder="Contoh: Tawaran Hebat Kilang..."
                         />
                     </div>
@@ -451,7 +451,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                             type="text"
                             value={announcement.link}
                             onChange={(e) => setAnnouncement({ ...announcement, link: e.target.value })}
-                            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"
+                            className="w-full glass-panel-strong border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"
                             placeholder="Contoh: /kedai"
                         />
                     </div>
@@ -459,7 +459,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
 
                 {/* Pratonton Langsung Bar Pengumuman */}
                 {announcement.active && (
-                    <div className="rounded-2xl border border-slate-800 bg-slate-950 p-3">
+                    <div className="rounded-2xl border border-white/10 bg-slate-950 p-3">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-1">Pratonton Paparan:</span>
                         <div className="bg-gradient-to-r from-amber-600 via-amber-500 to-amber-600 text-white text-xs font-bold py-2 px-4 rounded-xl text-center flex items-center justify-center gap-2">
                             <Sparkles size={14} className="text-amber-200 shrink-0" />
@@ -470,8 +470,8 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
             </div>
 
             {/* SEKSYEN 2: PENGURUS SLAID HERO (HERO SLIDER) */}
-            <div className="rounded-3xl border border-slate-800 bg-slate-900 p-6 md:p-8 space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+            <div className="rounded-3xl border border-white/10 bg-slate-900 p-6 md:p-8 space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
                     <div>
                         <h2 className="text-lg font-black text-white flex items-center gap-2">
                             <Eye size={18} className="text-amber-400" />
@@ -484,7 +484,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
 
                     <button
                         onClick={openAddSlideModal}
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-amber-400 border border-amber-500/20 transition cursor-pointer self-start sm:self-auto"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-white/10 text-xs font-bold text-amber-400 border border-amber-500/20 transition cursor-pointer self-start sm:self-auto"
                     >
                         <Plus size={16} />
                         <span>Tambah Slaid Baharu</span>
@@ -493,7 +493,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {slides.map((slide, idx) => (
-                        <div key={idx} className="rounded-2xl border border-slate-800 bg-slate-950 overflow-hidden flex flex-col justify-between group hover:border-amber-500/40 transition">
+                        <div key={idx} className="rounded-2xl border border-white/10 bg-slate-950 overflow-hidden flex flex-col justify-between group hover:border-amber-500/40 transition">
                             <div className="relative h-44 bg-slate-900 overflow-hidden">
                                 <img
                                     src={slide.image}
@@ -517,14 +517,14 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                                     </p>
                                 </div>
 
-                                <div className="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between">
+                                <div className="mt-4 pt-3 border-t border-white/10/80 flex items-center justify-between">
                                     <span className="text-[11px] font-mono text-slate-500">
                                         Butang: <span className="text-slate-300 font-bold">{slide.buttonText || 'Lihat'}</span>
                                     </span>
                                     <div className="flex items-center gap-1.5">
                                         <button
                                             onClick={() => openEditSlideModal(slide, idx)}
-                                            className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition cursor-pointer"
+                                            className="p-1.5 rounded-lg bg-slate-800 hover:bg-white/10 text-slate-300 hover:text-white transition cursor-pointer"
                                             title="Sunting Slaid"
                                         >
                                             <Edit2 size={14} />
@@ -545,8 +545,8 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
             </div>
 
             {/* SEKSYEN 3: MAKLUMAT OPERASI & WHATSAPP KEDAI */}
-            <div className="rounded-3xl border border-slate-800 bg-slate-900 p-6 md:p-8 space-y-6">
-                <div className="border-b border-slate-800 pb-4">
+            <div className="rounded-3xl border border-white/10 bg-slate-900 p-6 md:p-8 space-y-6">
+                <div className="border-b border-white/10 pb-4">
                     <h2 className="text-lg font-black text-white flex items-center gap-2">
                         <Building2 size={18} className="text-amber-400" />
                         Maklumat Operasi & Khidmat Pelanggan
@@ -565,7 +565,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                             type="text"
                             value={infoKedai.namaKedai}
                             onChange={(e) => setInfoKedai({ ...infoKedai, namaKedai: e.target.value })}
-                            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500 font-bold"
+                            className="w-full glass-panel-strong border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500 font-bold"
                         />
                     </div>
 
@@ -577,7 +577,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                             type="text"
                             value={infoKedai.whatsapp}
                             onChange={(e) => setInfoKedai({ ...infoKedai, whatsapp: e.target.value })}
-                            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-emerald-400 focus:outline-none focus:border-amber-500 font-mono font-bold"
+                            className="w-full glass-panel-strong border border-white/10 rounded-xl px-4 py-2.5 text-sm text-emerald-400 focus:outline-none focus:border-amber-500 font-mono font-bold"
                             placeholder="013-2359647"
                         />
                     </div>
@@ -590,7 +590,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                             type="text"
                             value={infoKedai.telefon}
                             onChange={(e) => setInfoKedai({ ...infoKedai, telefon: e.target.value })}
-                            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500 font-mono"
+                            className="w-full glass-panel-strong border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500 font-mono"
                             placeholder="016-6911020"
                         />
                     </div>
@@ -601,7 +601,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                             type="email"
                             value={infoKedai.email}
                             onChange={(e) => setInfoKedai({ ...infoKedai, email: e.target.value })}
-                            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"
+                            className="w-full glass-panel-strong border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"
                         />
                     </div>
 
@@ -613,15 +613,15 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                             type="text"
                             value={infoKedai.alamat}
                             onChange={(e) => setInfoKedai({ ...infoKedai, alamat: e.target.value })}
-                            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"
+                            className="w-full glass-panel-strong border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"
                         />
                     </div>
                 </div>
             </div>
 
             {/* SEKSYEN 4: VIDEO TIKTOK SHOPPABLE REELS (TIKTOK SHOWCASE) */}
-            <div className="rounded-3xl border border-slate-800 bg-slate-900 p-6 md:p-8 space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+            <div className="rounded-3xl border border-white/10 bg-slate-900 p-6 md:p-8 space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
                     <div>
                         <h2 className="text-lg font-black text-white flex items-center gap-2">
                             <Video size={20} className="text-rose-400" />
@@ -650,7 +650,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                         return (
                             <div
                                 key={vid.id || index}
-                                className="rounded-2xl border border-slate-800 bg-slate-950 p-4 space-y-3 relative group"
+                                className="rounded-2xl border border-white/10 bg-slate-950 p-4 space-y-3 relative group"
                             >
                                 <div className="flex items-start justify-between gap-2">
                                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-500/10 text-rose-400 border border-rose-500/20">
@@ -688,7 +688,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                                 </div>
 
                                 {linkedProd ? (
-                                    <div className="flex items-center gap-2 p-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300">
+                                    <div className="flex items-center gap-2 p-2 rounded-xl glass-panel border border-white/10 text-xs text-slate-300">
                                         <ShoppingBag size={14} className="text-amber-400 shrink-0" />
                                         <span className="truncate font-semibold">{linkedProd.ad}</span>
                                     </div>
@@ -698,7 +698,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                                     </div>
                                 )}
 
-                                <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs">
+                                <div className="pt-2 border-t border-white/10/80 flex items-center justify-between text-xs">
                                     <span className={`text-[10px] font-bold ${vid.active !== false ? 'text-emerald-400' : 'text-slate-500'}`}>
                                         {vid.active !== false ? '● Dipaparkan' : '○ Disembunyikan'}
                                     </span>
@@ -726,8 +726,8 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
             </div>
 
             {/* SEKSYEN 5: TETAPAN HALAMAN BIO TIKTOK (/tt & /bio) */}
-            <div className="rounded-3xl border border-slate-800 bg-slate-900 p-6 md:p-8 space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+            <div className="rounded-3xl border border-white/10 bg-slate-900 p-6 md:p-8 space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
                     <div>
                         <h2 className="text-lg font-black text-white flex items-center gap-2">
                             <Share2 size={20} className="text-amber-400" />
@@ -742,7 +742,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                         href="/tt"
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 font-bold text-xs border border-slate-700 transition"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-800 hover:bg-white/10 text-amber-400 font-bold text-xs border border-white/10 transition"
                     >
                         <span>Uji Halaman: /tt</span>
                         <ExternalLink size={13} />
@@ -756,7 +756,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                             type="text"
                             value={bioData.profileTitle}
                             onChange={(e) => setBioData({ ...bioData, profileTitle: e.target.value })}
-                            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"
+                            className="w-full glass-panel-strong border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"
                         />
                     </div>
 
@@ -766,7 +766,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                             type="text"
                             value={bioData.voucherCode}
                             onChange={(e) => setBioData({ ...bioData, voucherCode: e.target.value })}
-                            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-amber-400 font-mono font-bold focus:outline-none focus:border-amber-500"
+                            className="w-full glass-panel-strong border border-white/10 rounded-xl px-4 py-2.5 text-sm text-amber-400 font-mono font-bold focus:outline-none focus:border-amber-500"
                             placeholder="TIKTOK10"
                         />
                     </div>
@@ -777,7 +777,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                             type="text"
                             value={bioData.profileTagline}
                             onChange={(e) => setBioData({ ...bioData, profileTagline: e.target.value })}
-                            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"
+                            className="w-full glass-panel-strong border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"
                         />
                     </div>
 
@@ -787,7 +787,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                             type="text"
                             value={bioData.socialProofText}
                             onChange={(e) => setBioData({ ...bioData, socialProofText: e.target.value })}
-                            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-emerald-400 focus:outline-none focus:border-amber-500"
+                            className="w-full glass-panel-strong border border-white/10 rounded-xl px-4 py-2.5 text-sm text-emerald-400 focus:outline-none focus:border-amber-500"
                         />
                     </div>
                 </div>
@@ -796,8 +796,8 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
             {/* MODAL TAMBAH / SUNTING VIDEO TIKTOK */}
             {videoModalOpen && (
                 <div className="fixed inset-0 z-50 glass-panel-strong backdrop-blur-sm flex items-center justify-center p-4">
-                    <div className="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-lg p-6 space-y-6 shadow-2xl animate-in zoom-in-95 duration-200">
-                        <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+                    <div className="glass-panel border border-white/10 rounded-3xl w-full max-w-lg p-6 space-y-6 shadow-2xl animate-in zoom-in-95 duration-200">
+                        <div className="flex items-center justify-between border-b border-white/10 pb-4">
                             <h3 className="text-lg font-black text-white flex items-center gap-2">
                                 <Video size={20} className="text-rose-400" />
                                 {editingVideoIndex !== null ? 'Sunting Video TikTok' : 'Tambah Video TikTok Baharu'}
@@ -832,7 +832,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                                         });
                                     }}
                                     placeholder="Contoh: https://www.youtube.com/watch?v=ScMzIvxBSi4 atau https://www.youtube.com/shorts/... atau pautan TikTok"
-                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-500 font-mono"
+                                    className="w-full glass-panel-strong border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-500 font-mono"
                                 />
 
                                 {videoForm.videoId ? (
@@ -859,7 +859,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                                     value={videoForm.title}
                                     onChange={(e) => setVideoForm({ ...videoForm, title: e.target.value })}
                                     placeholder="Contoh: Proses Jahitan & Fabrik Kilang Kuala Ketil"
-                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-amber-500"
+                                    className="w-full glass-panel-strong border border-white/10 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-amber-500"
                                 />
                             </div>
 
@@ -870,7 +870,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                                         type="text"
                                         value={videoForm.badge}
                                         onChange={(e) => setVideoForm({ ...videoForm, badge: e.target.value })}
-                                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-amber-500"
+                                        className="w-full glass-panel-strong border border-white/10 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-amber-500"
                                     />
                                 </div>
 
@@ -879,7 +879,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                                     <select
                                         value={videoForm.productId || ''}
                                         onChange={(e) => setVideoForm({ ...videoForm, productId: e.target.value })}
-                                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+                                        className="w-full glass-panel-strong border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
                                     >
                                         <option value="">-- Tiada Produk Dikaitkan --</option>
                                         {productList.map((p) => (
@@ -891,13 +891,13 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                                 </div>
                             </div>
 
-                            <div className="pt-2 flex items-center justify-between border-t border-slate-800">
+                            <div className="pt-2 flex items-center justify-between border-t border-white/10">
                                 <label className="flex items-center gap-2 cursor-pointer">
                                     <input
                                         type="checkbox"
                                         checked={videoForm.active}
                                         onChange={(e) => setVideoForm({ ...videoForm, active: e.target.checked })}
-                                        className="w-4 h-4 rounded text-amber-500 focus:ring-0 bg-slate-950 border-slate-700"
+                                        className="w-4 h-4 rounded text-amber-500 focus:ring-0 glass-subtle border-white/10"
                                     />
                                     <span className="text-xs font-bold text-slate-300">Aktifkan Paparan Video</span>
                                 </label>
@@ -926,8 +926,8 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
             {/* MODAL TAMBAH / SUNTING SLAID */}
             {slideModalOpen && (
                 <div className="fixed inset-0 z-50 glass-panel-strong backdrop-blur-sm flex items-center justify-center p-4">
-                    <div className="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-lg p-6 space-y-6 shadow-2xl animate-in zoom-in-95 duration-200">
-                        <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+                    <div className="glass-panel border border-white/10 rounded-3xl w-full max-w-lg p-6 space-y-6 shadow-2xl animate-in zoom-in-95 duration-200">
+                        <div className="flex items-center justify-between border-b border-white/10 pb-4">
                             <h3 className="text-lg font-black text-white">
                                 {editingSlideIndex !== null ? 'Sunting Slaid Hero' : 'Tambah Slaid Hero Baharu'}
                             </h3>
@@ -947,7 +947,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                                     required
                                     value={slideForm.title}
                                     onChange={(e) => setSlideForm({ ...slideForm, title: e.target.value })}
-                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-amber-500"
+                                    className="w-full glass-panel-strong border border-white/10 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-amber-500"
                                 />
                             </div>
 
@@ -958,7 +958,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                                     required
                                     value={slideForm.subtitle}
                                     onChange={(e) => setSlideForm({ ...slideForm, subtitle: e.target.value })}
-                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-sm text-amber-400 focus:outline-none focus:border-amber-500 font-bold"
+                                    className="w-full glass-panel-strong border border-white/10 rounded-xl px-4 py-2 text-sm text-amber-400 focus:outline-none focus:border-amber-500 font-bold"
                                 />
                             </div>
 
@@ -968,7 +968,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                                     rows="2"
                                     value={slideForm.description}
                                     onChange={(e) => setSlideForm({ ...slideForm, description: e.target.value })}
-                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-amber-500"
+                                    className="w-full glass-panel-strong border border-white/10 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-amber-500"
                                 />
                             </div>
 
@@ -979,7 +979,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                                         type="text"
                                         value={slideForm.badge}
                                         onChange={(e) => setSlideForm({ ...slideForm, badge: e.target.value })}
-                                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-amber-500"
+                                        className="w-full glass-panel-strong border border-white/10 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-amber-500"
                                     />
                                 </div>
                                 <div>
@@ -988,7 +988,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                                         type="text"
                                         value={slideForm.buttonText}
                                         onChange={(e) => setSlideForm({ ...slideForm, buttonText: e.target.value })}
-                                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-amber-500"
+                                        className="w-full glass-panel-strong border border-white/10 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-amber-500"
                                     />
                                 </div>
                             </div>
@@ -1002,7 +1002,7 @@ export function CmsManagerTab({ cmsData, onSaveSuccess, showNotif }) {
                                 required
                             />
 
-                            <div className="pt-4 flex items-center justify-end gap-3 border-t border-slate-800">
+                            <div className="pt-4 flex items-center justify-end gap-3 border-t border-white/10">
                                 <button
                                     type="button"
                                     onClick={() => setSlideModalOpen(false)}

@@ -324,7 +324,7 @@ export function SalesAnalyticsCharts({ analyticsData, trajectoryData, orders = [
         <div className="space-y-6">
             {/* Bahagian 1: Tren Hasil Jualan & Pecahan Status */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div className="lg:col-span-2 bg-slate-900 border border-slate-800 p-6 rounded-3xl space-y-4 shadow-xl">
+                <div className="lg:col-span-2 glass-panel border border-white/10 p-6 rounded-3xl space-y-4 shadow-xl">
                     <div className="flex items-center justify-between">
                         <div>
                             <h3 className="text-base font-black text-white flex items-center gap-2">
@@ -345,7 +345,7 @@ export function SalesAnalyticsCharts({ analyticsData, trajectoryData, orders = [
                     </div>
                 </div>
 
-                <div className="bg-slate-900 border border-slate-800 p-6 rounded-3xl space-y-4 shadow-xl flex flex-col justify-between">
+                <div className="glass-panel border border-white/10 p-6 rounded-3xl space-y-4 shadow-xl flex flex-col justify-between">
                     <div>
                         <h3 className="text-base font-black text-white flex items-center gap-2">
                             <PieChart size={18} className="text-blue-400" />
@@ -364,7 +364,7 @@ export function SalesAnalyticsCharts({ analyticsData, trajectoryData, orders = [
 
             {/* Bahagian 2: Produk Terlaris & Taburan Geografi Pos EasyParcel */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div className="bg-slate-900 border border-slate-800 p-6 rounded-3xl space-y-4 shadow-xl">
+                <div className="glass-panel border border-white/10 p-6 rounded-3xl space-y-4 shadow-xl">
                     <div>
                         <h3 className="text-base font-black text-white flex items-center gap-2">
                             <BarChart3 size={18} className="text-emerald-400" />
@@ -380,7 +380,7 @@ export function SalesAnalyticsCharts({ analyticsData, trajectoryData, orders = [
                     </div>
                 </div>
 
-                <div className="bg-slate-900 border border-slate-800 p-6 rounded-3xl space-y-4 shadow-xl">
+                <div className="glass-panel border border-white/10 p-6 rounded-3xl space-y-4 shadow-xl">
                     <div>
                         <h3 className="text-base font-black text-white flex items-center gap-2">
                             <MapPin size={18} className="text-sky-400" />
@@ -398,7 +398,7 @@ export function SalesAnalyticsCharts({ analyticsData, trajectoryData, orders = [
             </div>
 
             {/* Bahagian 3: Unjuran Kewangan 30/60/90 Hari vs Sasaran Bulanan */}
-            <div className="bg-slate-900 border border-slate-800 p-6 rounded-3xl space-y-4 shadow-xl">
+            <div className="glass-panel border border-white/10 p-6 rounded-3xl space-y-4 shadow-xl">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
                         <h3 className="text-base font-black text-white flex items-center gap-2">

@@ -33,8 +33,8 @@ export function AnalyticsTab({ data }) {
             </div>
 
             {/* Bahagian 1: Graf Tren Jualan 7 Hari Terkini */}
-            <div className="rounded-3xl border border-slate-800 bg-slate-900 p-6 md:p-8 space-y-6">
-                <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+            <div className="rounded-3xl border border-white/10 bg-slate-900 p-6 md:p-8 space-y-6">
+                <div className="flex items-center justify-between border-b border-white/10 pb-4">
                     <div>
                         <h2 className="text-lg font-black text-white">Tren Jualan Harian (7 Hari Terkini)</h2>
                         <p className="text-xs text-slate-400 mt-0.5">Hasil transaksi disahkan dalam tempoh seminggu</p>
@@ -76,8 +76,8 @@ export function AnalyticsTab({ data }) {
             {/* Bahagian 2: Taburan Geografi & Top SKU */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {/* Taburan Zon Geografi */}
-                <div className="rounded-3xl border border-slate-800 bg-slate-900 p-6 md:p-8 space-y-6">
-                    <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+                <div className="rounded-3xl border border-white/10 bg-slate-900 p-6 md:p-8 space-y-6">
+                    <div className="flex items-center justify-between border-b border-white/10 pb-4">
                         <h2 className="text-lg font-black text-white flex items-center gap-2">
                             <MapPin size={20} className="text-emerald-400" />
                             Taburan Pesanan Mengikut Zon Geografi
@@ -86,7 +86,7 @@ export function AnalyticsTab({ data }) {
 
                     <div className="space-y-4">
                         {geo.map((z, idx) => (
-                            <div key={idx} className="rounded-2xl border border-slate-800 glass-panel p-5 flex items-center justify-between">
+                            <div key={idx} className="rounded-2xl border border-white/10 glass-panel p-5 flex items-center justify-between">
                                 <div>
                                     <h3 className="font-bold text-white text-sm">{z.zon}</h3>
                                     <span className="text-xs text-slate-400 mt-1 inline-block">
@@ -107,8 +107,8 @@ export function AnalyticsTab({ data }) {
                 </div>
 
                 {/* 5 Produk Kilang Terlaris (Top SKU) */}
-                <div className="rounded-3xl border border-slate-800 bg-slate-900 p-6 md:p-8 space-y-6">
-                    <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+                <div className="rounded-3xl border border-white/10 bg-slate-900 p-6 md:p-8 space-y-6">
+                    <div className="flex items-center justify-between border-b border-white/10 pb-4">
                         <h2 className="text-lg font-black text-white flex items-center gap-2">
                             <Flame size={20} className="text-amber-500" />
                             5 Produk Kilang Paling Laris (Top SKU)
@@ -122,7 +122,7 @@ export function AnalyticsTab({ data }) {
                             </div>
                         ) : (
                             topProducts.map((p, idx) => (
-                                <div key={idx} className="rounded-2xl border border-slate-800 glass-panel p-4 flex items-center justify-between">
+                                <div key={idx} className="rounded-2xl border border-white/10 glass-panel p-4 flex items-center justify-between">
                                     <div className="flex items-center gap-3">
                                         <div className="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20 flex items-center justify-center font-black text-xs shrink-0">
                                             #{idx + 1}
@@ -143,7 +143,7 @@ export function AnalyticsTab({ data }) {
             </div>
 
             {/* Bahagian 3: Saluran Status Pesanan */}
-            <div className="rounded-3xl border border-slate-800 bg-slate-900 p-6 md:p-8 space-y-6">
+            <div className="rounded-3xl border border-white/10 bg-slate-900 p-6 md:p-8 space-y-6">
                 <h2 className="text-lg font-black text-white">Status Saluran Pesanan (Order Fulfillment Pipeline)</h2>
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
                     <div className="rounded-2xl border border-amber-500/20 bg-amber-500/5 p-4 text-center">

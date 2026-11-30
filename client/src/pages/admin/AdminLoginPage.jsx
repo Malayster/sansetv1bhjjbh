@@ -255,7 +255,7 @@ export function AdminLoginPage() {
                                                 value={email}
                                                 onChange={(e) => setEmail(e.target.value)}
                                                 required
-                                                className="w-full pl-10 pr-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white placeholder-slate-600 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors text-sm"
+                                                className="w-full pl-10 pr-4 py-3 glass-input rounded-xl text-white placeholder-slate-600 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors text-sm"
                                                 placeholder="admin@dinoempire.my"
                                             />
                                         </div>
@@ -289,7 +289,7 @@ export function AdminLoginPage() {
                                             onChange={(e) => setOtpCode(e.target.value.replace(/[^0-9]/g, ''))}
                                             required
                                             autoFocus
-                                            className="w-full text-center tracking-[0.5em] text-2xl font-mono py-3.5 bg-slate-950 border border-amber-500/50 rounded-xl text-amber-400 font-black placeholder-slate-700 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all"
+                                            className="w-full text-center tracking-[0.5em] text-2xl font-mono py-3.5 glass-input border-amber-500/50 rounded-xl text-amber-400 font-black placeholder-slate-700 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all"
                                             placeholder="••••••"
                                         />
                                         <p className="text-[11px] text-slate-400 mt-2 text-center">
@@ -342,7 +342,7 @@ export function AdminLoginPage() {
                                         value={email}
                                         onChange={(e) => setEmail(e.target.value)}
                                         required
-                                        className="w-full pl-10 pr-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white placeholder-slate-600 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors text-sm"
+                                        className="w-full pl-10 pr-4 py-3 glass-input rounded-xl text-white placeholder-slate-600 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors text-sm"
                                         placeholder="admin@dinoempire.my"
                                     />
                                 </div>
@@ -358,7 +358,7 @@ export function AdminLoginPage() {
                                         value={pin}
                                         onChange={(e) => setPin(e.target.value)}
                                         required
-                                        className="w-full pl-4 pr-12 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white placeholder-slate-600 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors text-sm"
+                                        className="w-full pl-4 pr-12 py-3 glass-input rounded-xl text-white placeholder-slate-600 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors text-sm"
                                         placeholder="••••"
                                     />
                                     <button

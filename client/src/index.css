@@ -1730,3 +1730,59 @@ html[data-dino-mode="light"] .from-white\/\[0\.05\],
 @media (prefers-reduced-motion: reduce) {
     .v5kk-hero__photo > img, .v5kk-ticker__track { animation: none; }
 }
+
+
+/* ============================================================================
+   GLASSMORPHISM MAKSIMA — butang kaca, jadual kaca, orb ketiga, fallback
+   ============================================================================ */
+.glass-btn {
+    background: rgba(255, 255, 255, 0.06);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+.glass-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(245, 158, 11, 0.45);
+}
+.glass-btn:active { transform: scale(0.97); }
+
+/* Baris jadual kaca */
+.glass-table tbody tr { transition: background 0.15s ease; }
+.glass-table tbody tr:hover { background: rgba(255, 255, 255, 0.05); }
+.glass-table tbody { --tw-divide-opacity: 1; }
+.glass-table tbody tr + tr { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+
+/* Orb ketiga (teal) + animasi float perlahan — transform sahaja (perf) */
+.glass-backdrop-orbs .orb-3 {
+    content: "";
+    position: absolute;
+    width: 560px; height: 560px;
+    top: 38%; left: 38%;
+    border-radius: 9999px;
+    filter: blur(120px);
+    opacity: 0.10;
+    background: radial-gradient(circle, #14b8a6, transparent 70%);
+}
+@keyframes glassFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(30px, -24px) scale(1.05); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .glass-backdrop-orbs::before { animation: glassFloat 14s ease-in-out infinite; }
+    .glass-backdrop-orbs::after { animation: glassFloat 18s ease-in-out infinite reverse; }
+    .glass-backdrop-orbs .orb-3 { animation: glassFloat 22s ease-in-out infinite; }
+}
+
+/* Scrollbar nipis gelap */
+.admin-glass-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.admin-glass-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.14); border-radius: 8px; }
+.admin-glass-scroll::-webkit-scrollbar-track { background: transparent; }
+
+/* Fallback browser tanpa backdrop-filter — kekal terbaca */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass-panel, .glass-panel-strong, .glass-subtle, .glass-input, .glass-btn {
+        background: rgba(15, 23, 42, 0.94);
+    }
+}

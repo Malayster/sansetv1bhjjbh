@@ -189,7 +189,7 @@ export function BioSettingsTab({ cmsData, onSaveSuccess, showNotif }) {
     return (
         <div className="space-y-8 animate-in fade-in duration-300">
             {/* Header Ruangan */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-slate-800 gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-white/10 gap-4">
                 <div>
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-500/10 border border-pink-500/30 text-pink-400 text-xs font-mono font-bold uppercase tracking-wider mb-2">
                         <Share2 size={13} />
@@ -208,7 +208,7 @@ export function BioSettingsTab({ cmsData, onSaveSuccess, showNotif }) {
                         href="https://dinoempire.my/tt"
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition border border-slate-700 cursor-pointer shadow-sm"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-white/10 text-white text-xs font-bold transition border border-white/10 cursor-pointer shadow-sm"
                     >
                         <Eye size={15} className="text-pink-400" />
                         <span>Pratonton Laman /tt</span>
@@ -232,8 +232,8 @@ export function BioSettingsTab({ cmsData, onSaveSuccess, showNotif }) {
                 {/* Ruangan Borang Kiri (7 Kolum) */}
                 <div className="lg:col-span-7 space-y-6">
                     {/* 1. Imej Avatar & Profil Jenama */}
-                    <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl space-y-4">
-                        <h3 className="font-bold text-sm text-white flex items-center gap-2 border-b border-slate-800 pb-3">
+                    <div className="p-6 rounded-2xl glass-panel border border-white/10 shadow-xl space-y-4">
+                        <h3 className="font-bold text-sm text-white flex items-center gap-2 border-b border-white/10 pb-3">
                             <span className="w-2 h-2 rounded-full bg-pink-500" />
                             Gambar Avatar & Identiti Profil
                         </h3>
@@ -258,7 +258,7 @@ export function BioSettingsTab({ cmsData, onSaveSuccess, showNotif }) {
                                     type="text"
                                     value={bioData.profileTitle}
                                     onChange={(e) => setBioData(prev => ({ ...prev, profileTitle: e.target.value }))}
-                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
+                                    className="w-full glass-panel-strong border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
                                     placeholder="cth: DIN'O EMPIRE"
                                 />
                             </div>
@@ -271,7 +271,7 @@ export function BioSettingsTab({ cmsData, onSaveSuccess, showNotif }) {
                                     type="text"
                                     value={bioData.factoryBadgeText}
                                     onChange={(e) => setBioData(prev => ({ ...prev, factoryBadgeText: e.target.value }))}
-                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-amber-500 font-mono"
+                                    className="w-full glass-panel-strong border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-amber-500 font-mono"
                                     placeholder="cth: KILANG KEDAH"
                                 />
                             </div>
@@ -285,7 +285,7 @@ export function BioSettingsTab({ cmsData, onSaveSuccess, showNotif }) {
                                 rows={2}
                                 value={bioData.profileTagline}
                                 onChange={(e) => setBioData(prev => ({ ...prev, profileTagline: e.target.value }))}
-                                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-amber-500 resize-none leading-relaxed"
+                                className="w-full glass-panel-strong border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-amber-500 resize-none leading-relaxed"
                                 placeholder="cth: Terus Dari Kilang Kuala Ketil • Harga Borong Tanpa Orang Tengah"
                             />
                         </div>
@@ -298,15 +298,15 @@ export function BioSettingsTab({ cmsData, onSaveSuccess, showNotif }) {
                                 type="text"
                                 value={bioData.socialProofText}
                                 onChange={(e) => setBioData(prev => ({ ...prev, socialProofText: e.target.value }))}
-                                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
+                                className="w-full glass-panel-strong border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
                                 placeholder="cth: 🔥 5,000+ Bungkusan Berjaya Dihantar Seluruh Malaysia"
                             />
                         </div>
                     </div>
 
                     {/* 2. Baucar Kupon Diskaun Eksklusif */}
-                    <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl space-y-4">
-                        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <div className="p-6 rounded-2xl glass-panel border border-white/10 shadow-xl space-y-4">
+                        <div className="flex items-center justify-between border-b border-white/10 pb-3">
                             <h3 className="font-bold text-sm text-white flex items-center gap-2">
                                 <span className="w-2 h-2 rounded-full bg-amber-500" />
                                 Kotak Kupon TikTok Segera
@@ -316,7 +316,7 @@ export function BioSettingsTab({ cmsData, onSaveSuccess, showNotif }) {
                                     type="checkbox"
                                     checked={bioData.voucherActive !== false}
                                     onChange={(e) => setBioData(prev => ({ ...prev, voucherActive: e.target.checked }))}
-                                    className="w-4 h-4 rounded text-amber-500 bg-slate-950 border-slate-700"
+                                    className="w-4 h-4 rounded text-amber-500 glass-subtle border-white/10"
                                 />
                                 <span>Pamerkan Kupon</span>
                             </label>
@@ -331,7 +331,7 @@ export function BioSettingsTab({ cmsData, onSaveSuccess, showNotif }) {
                                     type="text"
                                     value={bioData.voucherCode}
                                     onChange={(e) => setBioData(prev => ({ ...prev, voucherCode: e.target.value.toUpperCase() }))}
-                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-amber-400 font-mono font-bold focus:outline-none focus:border-amber-500 uppercase"
+                                    className="w-full glass-panel-strong border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-amber-400 font-mono font-bold focus:outline-none focus:border-amber-500 uppercase"
                                     placeholder="cth: TIKTOK10"
                                 />
                             </div>
@@ -344,7 +344,7 @@ export function BioSettingsTab({ cmsData, onSaveSuccess, showNotif }) {
                                     type="text"
                                     value={bioData.voucherDiscountText}
                                     onChange={(e) => setBioData(prev => ({ ...prev, voucherDiscountText: e.target.value }))}
-                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
+                                    className="w-full glass-panel-strong border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
                                     placeholder="cth: Diskaun 10% Pesanan Pertama"
                                 />
                             </div>
@@ -352,8 +352,8 @@ export function BioSettingsTab({ cmsData, onSaveSuccess, showNotif }) {
                     </div>
 
                     {/* 3. Pengurusan Butang Pautan Pintas (Custom Link Buttons) */}
-                    <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl space-y-4">
-                        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <div className="p-6 rounded-2xl glass-panel border border-white/10 shadow-xl space-y-4">
+                        <div className="flex items-center justify-between border-b border-white/10 pb-3">
                             <div>
                                 <h3 className="font-bold text-sm text-white flex items-center gap-2">
                                     <span className="w-2 h-2 rounded-full bg-emerald-500" />
@@ -377,10 +377,10 @@ export function BioSettingsTab({ cmsData, onSaveSuccess, showNotif }) {
                             {bioData.customLinks.map((item, index) => (
                                 <div
                                     key={item.id || index}
-                                    className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 flex items-center justify-between gap-3 transition"
+                                    className="p-3.5 rounded-xl glass-panel-strong border border-white/10 hover:border-white/10 flex items-center justify-between gap-3 transition"
                                 >
                                     <div className="flex items-center gap-3 min-w-0">
-                                        <div className="w-9 h-9 rounded-xl bg-slate-900 flex items-center justify-center text-amber-400 shrink-0 border border-slate-800">
+                                        <div className="w-9 h-9 rounded-xl bg-slate-900 flex items-center justify-center text-amber-400 shrink-0 border border-white/10">
                                             {renderIconPreview(item.icon)}
                                         </div>
                                         <div className="min-w-0">
@@ -402,7 +402,7 @@ export function BioSettingsTab({ cmsData, onSaveSuccess, showNotif }) {
                                         <button
                                             type="button"
                                             onClick={() => handleOpenEditLink(index)}
-                                            className="p-1.5 text-slate-400 hover:text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition cursor-pointer"
+                                            className="p-1.5 text-slate-400 hover:text-white bg-slate-900 hover:bg-white/10 rounded-lg transition cursor-pointer"
                                             title="Sunting Butang"
                                         >
                                             <Edit2 size={13} />
@@ -430,8 +430,8 @@ export function BioSettingsTab({ cmsData, onSaveSuccess, showNotif }) {
 
                 {/* Ruangan Kanan: Live Mobile Mockup Preview (5 Kolum) */}
                 <div className="lg:col-span-5 sticky top-6">
-                    <div className="p-4 rounded-3xl bg-slate-900 border border-slate-800 shadow-2xl">
-                        <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-3 px-2">
+                    <div className="p-4 rounded-3xl glass-panel border border-white/10 shadow-2xl">
+                        <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-3 px-2">
                             <span className="text-xs font-bold text-slate-300 flex items-center gap-1.5 font-mono">
                                 <span className="w-2 h-2 rounded-full bg-emerald-400" />
                                 Pratonton Skrin Telefon Pintar
@@ -440,10 +440,10 @@ export function BioSettingsTab({ cmsData, onSaveSuccess, showNotif }) {
                         </div>
 
                         {/* Rangka Telefon Mudah Alih */}
-                        <div className="mx-auto w-full max-w-[340px] rounded-3xl bg-slate-950 border-4 border-slate-800 p-4 space-y-4 shadow-inner text-slate-100 overflow-hidden font-sans">
+                        <div className="mx-auto w-full max-w-[340px] rounded-3xl bg-slate-950 border-4 border-white/10 p-4 space-y-4 shadow-inner text-slate-100 overflow-hidden font-sans">
                             {/* Bar Atas Telefon */}
                             <div className="flex items-center justify-between text-[10px] text-slate-400 pt-1">
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-900 border border-slate-800 text-[9px]">
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full glass-panel border border-white/10 text-[9px]">
                                     <Store size={10} /> Kedai
                                 </span>
                                 <span className="font-mono text-[9px] text-slate-500">dinoempire.my/tt</span>
@@ -453,7 +453,7 @@ export function BioSettingsTab({ cmsData, onSaveSuccess, showNotif }) {
                             <div className="text-center pt-2">
                                 <div className="relative inline-block mb-2">
                                     <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-amber-500 via-amber-600 to-amber-400 p-0.5 shadow-lg mx-auto">
-                                        <div className="w-full h-full rounded-full bg-slate-900 overflow-hidden flex items-center justify-center p-1 border border-slate-800">
+                                        <div className="w-full h-full rounded-full bg-slate-900 overflow-hidden flex items-center justify-center p-1 border border-white/10">
                                             <img
                                                 src={bioData.profileAvatarUrl || '/favicon.svg'}
                                                 alt={bioData.profileTitle}
@@ -476,7 +476,7 @@ export function BioSettingsTab({ cmsData, onSaveSuccess, showNotif }) {
                                 <p className="text-[10px] text-slate-400 max-w-[240px] mx-auto line-clamp-2 leading-tight">
                                     {bioData.profileTagline || "Terus Dari Kilang Kuala Ketil"}
                                 </p>
-                                <div className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-[9px] text-slate-300">
+                                <div className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full glass-panel border border-white/10 text-[9px] text-slate-300">
                                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                                     <span className="truncate max-w-[190px]">{bioData.socialProofText}</span>
                                 </div>
@@ -507,8 +507,8 @@ export function BioSettingsTab({ cmsData, onSaveSuccess, showNotif }) {
                                             btn.style === 'gold'
                                                 ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 border-amber-400 font-black'
                                                 : btn.style === 'emerald'
-                                                ? 'bg-slate-900 border-emerald-500/30 text-white'
-                                                : 'bg-slate-900 border-slate-800 text-white'
+                                                ? 'glass-panel border-emerald-500/30 text-white'
+                                                : 'glass-panel border-white/10 text-white'
                                         }`}
                                     >
                                         <div className="flex items-center gap-2 min-w-0">
@@ -542,7 +542,7 @@ export function BioSettingsTab({ cmsData, onSaveSuccess, showNotif }) {
             {/* Modal Tambah / Sunting Butang Pautan */}
             {linkModalOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-xs p-4 animate-in fade-in">
-                    <div className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl relative">
+                    <div className="w-full max-w-md glass-panel border border-white/10 rounded-2xl p-6 shadow-2xl relative">
                         <button
                             type="button"
                             onClick={() => setLinkModalOpen(false)}
@@ -565,7 +565,7 @@ export function BioSettingsTab({ cmsData, onSaveSuccess, showNotif }) {
                                     value={linkForm.title}
                                     onChange={(e) => setLinkForm({ ...linkForm, title: e.target.value })}
                                     placeholder="cth: Katalog Jualan Kilang Kuala Ketil"
-                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+                                    className="w-full glass-panel-strong border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
                                 />
                             </div>
 
@@ -576,7 +576,7 @@ export function BioSettingsTab({ cmsData, onSaveSuccess, showNotif }) {
                                     value={linkForm.subtitle}
                                     onChange={(e) => setLinkForm({ ...linkForm, subtitle: e.target.value })}
                                     placeholder="cth: Lihat semua koleksi dan jersi promosi"
-                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+                                    className="w-full glass-panel-strong border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
                                 />
                             </div>
 
@@ -588,7 +588,7 @@ export function BioSettingsTab({ cmsData, onSaveSuccess, showNotif }) {
                                     value={linkForm.url}
                                     onChange={(e) => setLinkForm({ ...linkForm, url: e.target.value })}
                                     placeholder="cth: /kedai atau https://wa.me/60132359647"
-                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-amber-500 font-mono"
+                                    className="w-full glass-panel-strong border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-amber-500 font-mono"
                                 />
                             </div>
 
@@ -598,7 +598,7 @@ export function BioSettingsTab({ cmsData, onSaveSuccess, showNotif }) {
                                     <select
                                         value={linkForm.icon}
                                         onChange={(e) => setLinkForm({ ...linkForm, icon: e.target.value })}
-                                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+                                        className="w-full glass-panel-strong border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
                                     >
                                         {AVAILABLE_ICONS.map(i => (
                                             <option key={i.id} value={i.id}>{i.label}</option>
@@ -613,7 +613,7 @@ export function BioSettingsTab({ cmsData, onSaveSuccess, showNotif }) {
                                         value={linkForm.badge}
                                         onChange={(e) => setLinkForm({ ...linkForm, badge: e.target.value.toUpperCase() })}
                                         placeholder="cth: HOT / JIMAT"
-                                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500 uppercase font-mono"
+                                        className="w-full glass-panel-strong border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500 uppercase font-mono"
                                     />
                                 </div>
                             </div>
@@ -633,7 +633,7 @@ export function BioSettingsTab({ cmsData, onSaveSuccess, showNotif }) {
                                             className={`py-2 px-3 rounded-xl text-xs font-bold border transition ${
                                                 linkForm.style === style.id
                                                     ? 'border-amber-400 bg-amber-500/20 text-amber-300'
-                                                    : 'border-slate-800 bg-slate-950 text-slate-400 hover:text-white'
+                                                    : 'border-white/10 bg-slate-950 text-slate-400 hover:text-white'
                                             }`}
                                         >
                                             {style.label}
@@ -642,7 +642,7 @@ export function BioSettingsTab({ cmsData, onSaveSuccess, showNotif }) {
                                 </div>
                             </div>
 
-                            <div className="pt-2 flex justify-end gap-2 border-t border-slate-800">
+                            <div className="pt-2 flex justify-end gap-2 border-t border-white/10">
                                 <button
                                     type="button"
                                     onClick={() => setLinkModalOpen(false)}

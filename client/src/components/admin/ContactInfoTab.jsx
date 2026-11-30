@@ -131,7 +131,7 @@ export function ContactInfoTab({ settingsData, cmsData, onSaveSuccess, showNotif
     return (
         <div className="space-y-8 animate-in fade-in duration-300">
             {/* Header Ruangan */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-slate-800 gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-white/10 gap-4">
                 <div>
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-bold uppercase tracking-wider mb-2">
                         <PhoneCall size={13} />
@@ -189,8 +189,8 @@ export function ContactInfoTab({ settingsData, cmsData, onSaveSuccess, showNotif
                 {/* Borang Utama (2 Lajur Kiri) */}
                 <div className="lg:col-span-2 space-y-6">
                     {/* Seksyen 1: Talian Komunikasi Pelanggan */}
-                    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5">
-                        <div className="flex items-center gap-2.5 pb-4 border-b border-slate-800">
+                    <div className="glass-panel border border-white/10 rounded-2xl p-6 space-y-5">
+                        <div className="flex items-center gap-2.5 pb-4 border-b border-white/10">
                             <div className="p-2 bg-emerald-500/10 text-emerald-400 rounded-lg">
                                 <MessageCircle size={18} />
                             </div>
@@ -215,7 +215,7 @@ export function ContactInfoTab({ settingsData, cmsData, onSaveSuccess, showNotif
                                         placeholder="013-2359647 atau 60132359647"
                                         value={contact.whatsappNumarasi}
                                         onChange={(e) => setContact({ ...contact, whatsappNumarasi: e.target.value })}
-                                        className="w-full pl-10 pr-4 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white font-mono text-sm focus:border-emerald-500 focus:outline-none transition"
+                                        className="w-full pl-10 pr-4 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white font-mono text-sm focus:border-emerald-500 focus:outline-none transition"
                                     />
                                 </div>
                                 <p className="text-[11px] text-slate-500 mt-1.5">
@@ -237,7 +237,7 @@ export function ContactInfoTab({ settingsData, cmsData, onSaveSuccess, showNotif
                                         placeholder="016-6911020"
                                         value={contact.telefon}
                                         onChange={(e) => setContact({ ...contact, telefon: e.target.value })}
-                                        className="w-full pl-10 pr-4 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white font-mono text-sm focus:border-blue-500 focus:outline-none transition"
+                                        className="w-full pl-10 pr-4 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white font-mono text-sm focus:border-blue-500 focus:outline-none transition"
                                     />
                                 </div>
                                 <p className="text-[11px] text-slate-500 mt-1.5">
@@ -260,7 +260,7 @@ export function ContactInfoTab({ settingsData, cmsData, onSaveSuccess, showNotif
                                     placeholder="dinoempireenterprise@gmail.com"
                                     value={contact.iletisimEmail}
                                     onChange={(e) => setContact({ ...contact, iletisimEmail: e.target.value })}
-                                    className="w-full pl-10 pr-4 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white text-sm focus:border-amber-500 focus:outline-none transition"
+                                    className="w-full pl-10 pr-4 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white text-sm focus:border-amber-500 focus:outline-none transition"
                                 />
                             </div>
                             <p className="text-[11px] text-slate-500 mt-1.5">
@@ -270,8 +270,8 @@ export function ContactInfoTab({ settingsData, cmsData, onSaveSuccess, showNotif
                     </div>
 
                     {/* Seksyen 2: Alamat & Waktu Operasi */}
-                    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5">
-                        <div className="flex items-center gap-2.5 pb-4 border-b border-slate-800">
+                    <div className="glass-panel border border-white/10 rounded-2xl p-6 space-y-5">
+                        <div className="flex items-center gap-2.5 pb-4 border-b border-white/10">
                             <div className="p-2 bg-amber-500/10 text-amber-400 rounded-lg">
                                 <MapPin size={18} />
                             </div>
@@ -294,7 +294,7 @@ export function ContactInfoTab({ settingsData, cmsData, onSaveSuccess, showNotif
                                     placeholder="Kawasan Perusahaan Kuala Ketil, 09300 Kuala Ketil, Kedah"
                                     value={contact.adres}
                                     onChange={(e) => setContact({ ...contact, adres: e.target.value })}
-                                    className="w-full pl-10 pr-4 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white text-sm focus:border-amber-500 focus:outline-none transition leading-relaxed resize-none"
+                                    className="w-full pl-10 pr-4 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white text-sm focus:border-amber-500 focus:outline-none transition leading-relaxed resize-none"
                                 />
                             </div>
                         </div>
@@ -312,15 +312,15 @@ export function ContactInfoTab({ settingsData, cmsData, onSaveSuccess, showNotif
                                     placeholder="Setiap Hari: 9:00 Pagi - 6:00 Petang"
                                     value={contact.waktuOperasi}
                                     onChange={(e) => setContact({ ...contact, waktuOperasi: e.target.value })}
-                                    className="w-full pl-10 pr-4 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white text-sm focus:border-amber-500 focus:outline-none transition"
+                                    className="w-full pl-10 pr-4 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white text-sm focus:border-amber-500 focus:outline-none transition"
                                 />
                             </div>
                         </div>
                     </div>
 
                     {/* Seksyen 3: Bar Pengumuman & Media Sosial */}
-                    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5">
-                        <div className="flex items-center gap-2.5 pb-4 border-b border-slate-800">
+                    <div className="glass-panel border border-white/10 rounded-2xl p-6 space-y-5">
+                        <div className="flex items-center gap-2.5 pb-4 border-b border-white/10">
                             <div className="p-2 bg-indigo-500/10 text-indigo-400 rounded-lg">
                                 <Globe size={18} />
                             </div>
@@ -339,7 +339,7 @@ export function ContactInfoTab({ settingsData, cmsData, onSaveSuccess, showNotif
                                 placeholder="PENGHANTARAN PERCUMA ke seluruh Semenanjung untuk pesanan atas RM100 • 100% Halal Kilang Kuala Ketil"
                                 value={contact.announcementText}
                                 onChange={(e) => setContact({ ...contact, announcementText: e.target.value })}
-                                className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white text-sm focus:border-indigo-500 focus:outline-none transition font-medium"
+                                className="w-full px-3.5 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white text-sm focus:border-indigo-500 focus:outline-none transition font-medium"
                             />
                         </div>
 
@@ -353,7 +353,7 @@ export function ContactInfoTab({ settingsData, cmsData, onSaveSuccess, showNotif
                                     placeholder="https://www.instagram.com/lemunilaziz/"
                                     value={contact.instagramUrl}
                                     onChange={(e) => setContact({ ...contact, instagramUrl: e.target.value })}
-                                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white text-xs font-mono focus:border-pink-500 focus:outline-none transition"
+                                    className="w-full px-3.5 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white text-xs font-mono focus:border-pink-500 focus:outline-none transition"
                                 />
                             </div>
 
@@ -366,7 +366,7 @@ export function ContactInfoTab({ settingsData, cmsData, onSaveSuccess, showNotif
                                     placeholder="https://www.facebook.com/"
                                     value={contact.facebookUrl}
                                     onChange={(e) => setContact({ ...contact, facebookUrl: e.target.value })}
-                                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white text-xs font-mono focus:border-blue-500 focus:outline-none transition"
+                                    className="w-full px-3.5 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white text-xs font-mono focus:border-blue-500 focus:outline-none transition"
                                 />
                             </div>
 
@@ -379,7 +379,7 @@ export function ContactInfoTab({ settingsData, cmsData, onSaveSuccess, showNotif
                                     placeholder="https://www.youtube.com/"
                                     value={contact.youtubeUrl}
                                     onChange={(e) => setContact({ ...contact, youtubeUrl: e.target.value })}
-                                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white text-xs font-mono focus:border-red-500 focus:outline-none transition"
+                                    className="w-full px-3.5 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white text-xs font-mono focus:border-red-500 focus:outline-none transition"
                                 />
                             </div>
 
@@ -392,7 +392,7 @@ export function ContactInfoTab({ settingsData, cmsData, onSaveSuccess, showNotif
                                     placeholder="https://www.tiktok.com/@dinoempire"
                                     value={contact.tiktokUrl}
                                     onChange={(e) => setContact({ ...contact, tiktokUrl: e.target.value })}
-                                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white text-xs font-mono focus:border-amber-500 focus:outline-none transition"
+                                    className="w-full px-3.5 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white text-xs font-mono focus:border-amber-500 focus:outline-none transition"
                                 />
                             </div>
                         </div>
@@ -401,8 +401,8 @@ export function ContactInfoTab({ settingsData, cmsData, onSaveSuccess, showNotif
 
                 {/* Pratonton Langsung (1 Lajur Kanan) */}
                 <div className="space-y-6">
-                    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4 sticky top-24 shadow-xl">
-                        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <div className="glass-panel border border-white/10 rounded-2xl p-5 space-y-4 sticky top-24 shadow-xl">
+                        <div className="flex items-center justify-between border-b border-white/10 pb-3">
                             <span className="text-xs font-black uppercase tracking-wider text-slate-400">
                                 Pratonton Langsung Storefront
                             </span>
@@ -425,7 +425,7 @@ export function ContactInfoTab({ settingsData, cmsData, onSaveSuccess, showNotif
                             <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1.5">
                                 B. Butang WhatsApp Terapung (Bawah Kanan):
                             </span>
-                            <div className="p-3 bg-slate-950 border border-slate-800 rounded-xl flex items-center justify-between">
+                            <div className="p-3 glass-panel-strong border border-white/10 rounded-xl flex items-center justify-between">
                                 <div className="flex items-center gap-2.5">
                                     <div className="w-9 h-9 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-lg shadow-emerald-500/20">
                                         <MessageCircle size={18} />
@@ -439,7 +439,7 @@ export function ContactInfoTab({ settingsData, cmsData, onSaveSuccess, showNotif
                                     href={`https://wa.me/${cleanWhatsapp}?text=Ujian%20hubungi%20kedai`}
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="p-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg transition"
+                                    className="p-1.5 bg-slate-800 hover:bg-white/10 text-slate-300 rounded-lg transition"
                                     title="Uji Pautan WhatsApp"
                                 >
                                     <ExternalLink size={13} />
@@ -452,7 +452,7 @@ export function ContactInfoTab({ settingsData, cmsData, onSaveSuccess, showNotif
                             <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1.5">
                                 C. Hotline Telefon Rasmi:
                             </span>
-                            <div className="p-3 bg-slate-950 border border-slate-800 rounded-xl flex items-center gap-2.5">
+                            <div className="p-3 glass-panel-strong border border-white/10 rounded-xl flex items-center gap-2.5">
                                 <div className="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-400 border border-blue-500/20 flex items-center justify-center">
                                     <Phone size={15} />
                                 </div>
@@ -468,7 +468,7 @@ export function ContactInfoTab({ settingsData, cmsData, onSaveSuccess, showNotif
                             <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1.5">
                                 D. Info Footer Awam:
                             </span>
-                            <div className="p-3 bg-slate-950 border border-slate-800 rounded-xl text-xs space-y-1.5 text-slate-400">
+                            <div className="p-3 glass-panel-strong border border-white/10 rounded-xl text-xs space-y-1.5 text-slate-400">
                                 <div><strong className="text-slate-200">Emel:</strong> {contact.iletisimEmail}</div>
                                 <div><strong className="text-slate-200">Waktu:</strong> {contact.waktuOperasi}</div>
                                 <div><strong className="text-slate-200">Alamat:</strong> {contact.adres}</div>

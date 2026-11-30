@@ -54,7 +54,7 @@ export function InventoryHealthTab({ data, onRefresh, showNotif, isLoading }) {
                 <button
                     onClick={onRefresh}
                     disabled={isLoading}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass-subtle hover:bg-slate-800 text-xs font-bold text-slate-200 border border-slate-700 transition cursor-pointer self-start sm:self-auto"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass-subtle hover:bg-white/10 text-xs font-bold text-slate-200 border border-white/10 transition cursor-pointer self-start sm:self-auto"
                 >
                     <RefreshCw size={14} className={isLoading ? 'animate-spin' : ''} />
                     <span>Segarkan Baki Stok</span>
@@ -164,8 +164,8 @@ export function InventoryHealthTab({ data, onRefresh, showNotif, isLoading }) {
             )}
 
             {/* SEKSYEN 2: JADUAL PENGURUSAN STOK PANTAS (QUICK STOCK MANAGEMENT) */}
-            <div className="rounded-3xl border border-slate-800 bg-slate-900 p-6 md:p-8 space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+            <div className="rounded-3xl border border-white/10 bg-slate-900 p-6 md:p-8 space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
                     <div>
                         <h2 className="text-lg font-black text-white flex items-center gap-2">
                             <Package size={20} className="text-emerald-400" />
@@ -183,7 +183,7 @@ export function InventoryHealthTab({ data, onRefresh, showNotif, isLoading }) {
                             placeholder="Cari barangan..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-4 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+                            className="w-full glass-panel-strong border border-white/10 rounded-xl pl-10 pr-4 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
                         />
                     </div>
                 </div>
@@ -191,7 +191,7 @@ export function InventoryHealthTab({ data, onRefresh, showNotif, isLoading }) {
                 <div className="overflow-x-auto">
                     <table className="w-full text-left text-sm">
                         <thead>
-                            <tr className="border-b border-slate-800 text-xs font-bold text-slate-400 uppercase tracking-wider">
+                            <tr className="border-b border-white/10 text-xs font-bold text-slate-400 uppercase tracking-wider">
                                 <th className="pb-3 px-3">Produk</th>
                                 <th className="pb-3 px-3">Harga Seunit</th>
                                 <th className="pb-3 px-3">Status Kesihatan</th>
@@ -237,7 +237,7 @@ export function InventoryHealthTab({ data, onRefresh, showNotif, isLoading }) {
                                                 <button
                                                     onClick={() => handleQuickStock(prod.id, -1)}
                                                     disabled={updatingId === prod.id || stock <= 0}
-                                                    className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 disabled:opacity-40 transition cursor-pointer"
+                                                    className="p-1.5 rounded-lg bg-slate-800 hover:bg-white/10 text-slate-300 disabled:opacity-40 transition cursor-pointer"
                                                     title="Tolak 1 Unit"
                                                 >
                                                     <Minus size={13} />
@@ -245,7 +245,7 @@ export function InventoryHealthTab({ data, onRefresh, showNotif, isLoading }) {
                                                 <button
                                                     onClick={() => handleQuickStock(prod.id, 1)}
                                                     disabled={updatingId === prod.id}
-                                                    className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer"
+                                                    className="p-1.5 rounded-lg bg-slate-800 hover:bg-white/10 text-slate-300 transition cursor-pointer"
                                                     title="Tambah 1 Unit"
                                                 >
                                                     <Plus size={13} />

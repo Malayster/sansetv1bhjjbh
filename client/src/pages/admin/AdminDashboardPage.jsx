@@ -1224,7 +1224,7 @@ export function AdminDashboardPage() {
                     <button
                         onClick={loadAllData}
                         disabled={isLoadingData}
-                        className="p-2 glass-subtle hover:bg-white/10 text-slate-300 rounded-xl transition border border-slate-700/60 active:scale-95 cursor-pointer"
+                        className="p-2 glass-subtle hover:bg-white/10 text-slate-300 rounded-xl transition border border-white/10/60 active:scale-95 cursor-pointer"
                         title="Segarkan Data API"
                     >
                         <RefreshCw size={16} className={isLoadingData ? 'animate-spin text-amber-400' : ''} />
@@ -1233,7 +1233,7 @@ export function AdminDashboardPage() {
                         href="https://dinoempire.my"
                         target="_blank"
                         rel="noreferrer"
-                        className="p-2 glass-subtle hover:bg-white/10 text-slate-300 rounded-xl transition border border-slate-700/60 active:scale-95"
+                        className="p-2 glass-subtle hover:bg-white/10 text-slate-300 rounded-xl transition border border-white/10/60 active:scale-95"
                         title="Lihat Kedai Rasmi"
                     >
                         <Store size={16} />
@@ -1252,12 +1252,12 @@ export function AdminDashboardPage() {
             {isMobileDrawerOpen && (
                 <div className="fixed inset-0 z-50 md:hidden flex animate-in fade-in duration-200">
                     <div
-                        className="fixed inset-0 bg-black/80 backdrop-blur-xs transition-opacity"
+                        className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity"
                         onClick={() => setIsMobileDrawerOpen(false)}
                     />
-                    <div className="relative w-5/6 max-w-sm h-full bg-slate-900 border-r border-slate-800 flex flex-col justify-between p-5 z-10 overflow-y-auto animate-in slide-in-from-left duration-300 shadow-2xl">
+                    <div className="relative w-5/6 max-w-sm h-full glass-panel-strong border-r border-white/10 flex flex-col justify-between p-5 z-10 overflow-y-auto animate-in slide-in-from-left duration-300 shadow-2xl">
                         <div>
-                            <div className="flex items-center justify-between pb-4 border-b border-slate-800 mb-4">
+                            <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
                                 <div className="flex items-center gap-2.5">
                                     <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center font-black text-slate-950 shadow-md">
                                         D
@@ -1269,7 +1269,7 @@ export function AdminDashboardPage() {
                                 </div>
                                 <button
                                     onClick={() => setIsMobileDrawerOpen(false)}
-                                    className="p-2 text-slate-400 hover:text-white glass-subtle hover:bg-slate-800 rounded-xl transition cursor-pointer"
+                                    className="p-2 text-slate-400 hover:text-white glass-subtle hover:bg-white/10 rounded-xl transition cursor-pointer"
                                     title="Tutup Menu"
                                 >
                                     <X size={18} />
@@ -1325,7 +1325,7 @@ export function AdminDashboardPage() {
                             </nav>
                         </div>
 
-                        <div className="pt-4 border-t border-slate-800 space-y-2 mt-4">
+                        <div className="pt-4 border-t border-white/10 space-y-2 mt-4">
                             <button
                                 onClick={() => {
                                     setIsGuideModalOpen(true);
@@ -1342,7 +1342,7 @@ export function AdminDashboardPage() {
                                     setIsMobileDrawerOpen(false);
                                 }}
                                 disabled={isLoadingData}
-                                className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs font-bold text-slate-300 glass-subtle hover:bg-slate-800 transition-colors cursor-pointer"
+                                className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs font-bold text-slate-300 glass-subtle hover:bg-white/10 transition-colors cursor-pointer"
                             >
                                 <RefreshCw size={14} className={isLoadingData ? 'animate-spin' : ''} />
                                 <span>Segarkan Data API</span>
@@ -1351,7 +1351,7 @@ export function AdminDashboardPage() {
                                 href="https://dinoempire.my"
                                 target="_blank"
                                 rel="noreferrer"
-                                className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs font-bold text-slate-300 glass-subtle hover:bg-slate-800 transition-colors"
+                                className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs font-bold text-slate-300 glass-subtle hover:bg-white/10 transition-colors"
                             >
                                 <Store size={14} />
                                 <span>Lihat Kedai Rasmi</span>
@@ -1369,8 +1369,8 @@ export function AdminDashboardPage() {
             )}
 
             {/* 3. Desktop Static Sidebar */}
-            <aside className="hidden md:flex md:w-64 glass-panel border-r border-slate-800 flex-col shrink-0">
-                <div className="p-6 border-b border-slate-800 flex items-center justify-between">
+            <aside className="hidden md:flex md:w-64 glass-panel border-r border-white/10 flex-col shrink-0">
+                <div className="p-6 border-b border-white/10 flex items-center justify-between">
                     <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center font-black text-slate-950 shadow-md shadow-amber-500/20">
                             D
@@ -1430,7 +1430,7 @@ export function AdminDashboardPage() {
                     })}
                 </nav>
 
-                <div className="p-4 border-t border-slate-800 space-y-2">
+                <div className="p-4 border-t border-white/10 space-y-2">
                     <button
                         onClick={() => setIsGuideModalOpen(true)}
                         className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold text-blue-300 bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/30 transition-colors cursor-pointer"
@@ -1442,7 +1442,7 @@ export function AdminDashboardPage() {
                     <button
                         onClick={loadAllData}
                         disabled={isLoadingData}
-                        className="w-full flex items-center justify-center gap-2 py-2 px-4 rounded-xl text-xs font-bold text-slate-400 hover:text-white glass-subtle hover:bg-slate-800 transition-colors cursor-pointer"
+                        className="w-full flex items-center justify-center gap-2 py-2 px-4 rounded-xl text-xs font-bold text-slate-400 hover:text-white glass-subtle hover:bg-white/10 transition-colors cursor-pointer"
                         title="Muat semula data daripada server"
                     >
                         <RefreshCw size={14} className={isLoadingData ? 'animate-spin' : ''} />
@@ -1452,7 +1452,7 @@ export function AdminDashboardPage() {
                         href="https://dinoempire.my"
                         target="_blank"
                         rel="noreferrer"
-                        className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold text-slate-300 glass-subtle hover:bg-slate-800 transition-colors"
+                        className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold text-slate-300 glass-subtle hover:bg-white/10 transition-colors"
                     >
                         <Store size={16} />
                         <span>Lihat Kedai Rasmi</span>
@@ -1477,7 +1477,7 @@ export function AdminDashboardPage() {
                 ) : null}
 
                 {/* Executive Topbar: Status + 3 Butang Pintasan (Yahoo Mail, EasyParcel, ToyyibPay) + Edit Links */}
-                <header className="mb-8 pb-6 border-b border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <header className="mb-8 pb-6 border-b border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
                         <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></div>
                         <div>
@@ -1558,7 +1558,7 @@ export function AdminDashboardPage() {
                         <button
                             type="button"
                             onClick={openQuickLinksModal}
-                            className="inline-flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 rounded-xl text-xs font-bold transition cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 rounded-xl text-xs font-bold transition cursor-pointer"
                             title="Sunting pautan URL Yahoo Mail, EasyParcel, ToyyibPay"
                         >
                             <Settings size={14} />
@@ -1594,7 +1594,7 @@ export function AdminDashboardPage() {
                         </div>
 
                         {/* KAD EKSEKUTIF GAYA TIKTOK SELLER CENTER: GAMBARAN KESELURUHAN DATA */}
-                        <div className="bg-slate-900 border border-slate-800 rounded-3xl p-5 md:p-6 shadow-xl space-y-4">
+                        <div className="glass-panel rounded-3xl p-5 md:p-6 shadow-xl space-y-4">
                             <div
                                 onClick={() => setActiveTab('trajectory')}
                                 className="flex items-center justify-between cursor-pointer group"
@@ -1616,7 +1616,7 @@ export function AdminDashboardPage() {
                             </div>
 
                             {/* 3 Lajur Metrik: Hasil | Pesanan | Pelawat */}
-                            <div className="grid grid-cols-3 divide-x divide-slate-800 glass-panel rounded-2xl p-4 border border-slate-800/80 shadow-inner">
+                            <div className="grid grid-cols-3 divide-x divide-slate-800 glass-panel rounded-2xl p-4 border border-white/10 shadow-inner">
                                 <div className="text-center px-1 sm:px-3">
                                     <div className="text-base sm:text-2xl font-black text-white font-mono truncate">
                                         RM {totalSales.toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
@@ -1639,7 +1639,7 @@ export function AdminDashboardPage() {
                         </div>
 
                         {/* KAD TUGAS GAYA TIKTOK SELLER CENTER: PENGHANTARAN PESANAN 24 JAM */}
-                        <div className="bg-slate-900 border border-slate-800 rounded-3xl p-5 md:p-6 shadow-xl space-y-4">
+                        <div className="glass-panel rounded-3xl p-5 md:p-6 shadow-xl space-y-4">
                             <div className="flex items-center gap-2.5">
                                 <div className="p-2 bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 rounded-xl">
                                     <Clipboard size={18} />
@@ -1657,7 +1657,7 @@ export function AdminDashboardPage() {
                                         setOrderStatusFilter('PREPARING');
                                         handleSelectTab('orders');
                                     }}
-                                    className="flex items-center justify-between p-3.5 glass-panel hover:glass-subtle rounded-2xl border border-slate-800 hover:border-slate-700 transition cursor-pointer group"
+                                    className="flex items-center justify-between p-3.5 glass-panel hover:glass-subtle rounded-2xl border border-white/10 hover:border-white/10 transition cursor-pointer group"
                                 >
                                     <div className="flex items-center gap-3">
                                         <Clock3 size={18} className="text-amber-400 shrink-0" />
@@ -1679,7 +1679,7 @@ export function AdminDashboardPage() {
                                         setOrderStatusFilter('PREPARING');
                                         handleSelectTab('orders');
                                     }}
-                                    className="flex items-center justify-between p-3.5 glass-panel hover:glass-subtle rounded-2xl border border-slate-800 hover:border-slate-700 transition cursor-pointer group"
+                                    className="flex items-center justify-between p-3.5 glass-panel hover:glass-subtle rounded-2xl border border-white/10 hover:border-white/10 transition cursor-pointer group"
                                 >
                                     <div className="flex items-center gap-3">
                                         <Truck size={18} className="text-emerald-400 shrink-0" />
@@ -1725,7 +1725,7 @@ export function AdminDashboardPage() {
                         </div>
 
                         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
-                            <div className="bg-slate-900 border border-slate-800 p-4 sm:p-6 rounded-2xl shadow-sm hover:border-slate-700 transition">
+                            <div className="glass-panel border border-white/10 p-4 sm:p-6 rounded-2xl shadow-sm hover:border-white/10 transition">
                                 <div className="flex items-center justify-between mb-3">
                                     <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-400">Hasil Jualan</span>
                                     <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center shrink-0">
@@ -1738,7 +1738,7 @@ export function AdminDashboardPage() {
                                 </span>
                             </div>
 
-                            <div className="bg-slate-900 border border-slate-800 p-4 sm:p-6 rounded-2xl shadow-sm hover:border-slate-700 transition">
+                            <div className="glass-panel border border-white/10 p-4 sm:p-6 rounded-2xl shadow-sm hover:border-white/10 transition">
                                 <div className="flex items-center justify-between mb-3">
                                     <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-400">Pesanan</span>
                                     <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center shrink-0">
@@ -1751,7 +1751,7 @@ export function AdminDashboardPage() {
                                 </span>
                             </div>
 
-                            <div className="bg-slate-900 border border-slate-800 p-4 sm:p-6 rounded-2xl shadow-sm hover:border-slate-700 transition">
+                            <div className="glass-panel border border-white/10 p-4 sm:p-6 rounded-2xl shadow-sm hover:border-white/10 transition">
                                 <div className="flex items-center justify-between mb-3">
                                     <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-400">Produk Aktif</span>
                                     <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
@@ -1764,7 +1764,7 @@ export function AdminDashboardPage() {
                                 </span>
                             </div>
 
-                            <div className="bg-slate-900 border border-slate-800 p-4 sm:p-6 rounded-2xl shadow-sm hover:border-slate-700 transition">
+                            <div className="glass-panel border border-white/10 p-4 sm:p-6 rounded-2xl shadow-sm hover:border-white/10 transition">
                                 <div className="flex items-center justify-between mb-3">
                                     <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-400">Pemulangan</span>
                                     <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 flex items-center justify-center shrink-0">
@@ -1830,8 +1830,8 @@ export function AdminDashboardPage() {
                         </div>
 
                         {/* Suite Visual Carta Analitik Eksekutif */}
-                        <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-8 space-y-6">
-                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                        <div className="glass-panel rounded-3xl p-6 md:p-8 space-y-6">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
                                 <div>
                                     <h2 className="text-xl font-black text-white flex items-center gap-2.5">
                                         <BarChart3 className="text-amber-500" size={22} />
@@ -1857,7 +1857,7 @@ export function AdminDashboardPage() {
                             />
                         </div>
 
-                        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                        <div className="glass-panel rounded-2xl p-6">
                             <div className="flex items-center justify-between mb-6">
                                 <h3 className="text-lg font-bold text-white flex items-center gap-2">
                                     <Clock size={18} className="text-amber-500" /> Pesanan Terkini Pelanggan
@@ -1873,7 +1873,7 @@ export function AdminDashboardPage() {
                             <div className="overflow-x-auto">
                                 <table className="w-full text-left text-sm">
                                     <thead>
-                                        <tr className="border-b border-slate-800 text-xs font-bold text-slate-400 uppercase tracking-wider">
+                                        <tr className="border-b border-white/10 text-xs font-bold text-slate-400 uppercase tracking-wider">
                                             <th className="pb-3">No. Pesanan</th>
                                             <th className="pb-3">Pelanggan</th>
                                             <th className="pb-3">Kawasan</th>
@@ -1925,7 +1925,7 @@ export function AdminDashboardPage() {
                                                                 setCourierName(order.kargoFirmasi || 'J&T Express');
                                                                 setActiveTab('orders');
                                                             }}
-                                                            className="px-3 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-bold transition-colors cursor-pointer"
+                                                            className="px-3 py-1 bg-slate-800 hover:bg-white/10 text-slate-200 rounded-lg text-xs font-bold transition-colors cursor-pointer"
                                                         >
                                                             Urus
                                                         </button>
@@ -2051,7 +2051,7 @@ export function AdminDashboardPage() {
                                     value={searchProduct}
                                     onChange={(e) => setSearchProduct(e.target.value)}
                                     placeholder="Cari nama, SKU, atau kategori..."
-                                    className="w-full pl-10 pr-4 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-white placeholder-slate-500 text-xs focus:outline-none focus:border-amber-500"
+                                    className="w-full pl-10 pr-4 py-2.5 glass-panel rounded-xl text-white placeholder-slate-500 text-xs focus:outline-none focus:border-amber-500"
                                 />
                             </div>
 
@@ -2059,7 +2059,7 @@ export function AdminDashboardPage() {
                                 <select
                                     value={productCategoryFilter}
                                     onChange={(e) => setProductCategoryFilter(e.target.value)}
-                                    className="w-full px-3 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-slate-300 text-xs focus:outline-none focus:border-amber-500 cursor-pointer"
+                                    className="w-full px-3 py-2.5 glass-panel rounded-xl text-slate-300 text-xs focus:outline-none focus:border-amber-500 cursor-pointer"
                                 >
                                     <option value="ALL">Semua Kategori ({products.length})</option>
                                     {categories.map((c) => (
@@ -2072,7 +2072,7 @@ export function AdminDashboardPage() {
                                 <select
                                     value={productStockFilter}
                                     onChange={(e) => setProductStockFilter(e.target.value)}
-                                    className="w-full px-3 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-slate-300 text-xs focus:outline-none focus:border-amber-500 cursor-pointer"
+                                    className="w-full px-3 py-2.5 glass-panel rounded-xl text-slate-300 text-xs focus:outline-none focus:border-amber-500 cursor-pointer"
                                 >
                                     <option value="ALL">Semua Status Stok & Paparan</option>
                                     <option value="ACTIVE">Produk Aktif Sahaja</option>
@@ -2085,11 +2085,11 @@ export function AdminDashboardPage() {
                         </div>
 
                         {/* Paparan Jadual Desktop (hidden md:block) */}
-                        <div className="hidden md:block bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+                        <div className="hidden md:block glass-panel rounded-2xl overflow-hidden shadow-sm">
                             <div className="overflow-x-auto">
                                 <table className="w-full text-left text-sm">
                                     <thead>
-                                        <tr className="border-b border-slate-800 text-xs font-bold text-slate-400 uppercase tracking-wider glass-subtle">
+                                        <tr className="border-b border-white/10 text-xs font-bold text-slate-400 uppercase tracking-wider glass-subtle">
                                             <th className="p-4">Produk & Ciri</th>
                                             <th className="p-4">Kategori & Berat</th>
                                             <th className="p-4">Harga Jualan (RM)</th>
@@ -2112,7 +2112,7 @@ export function AdminDashboardPage() {
                                                         <img
                                                             src={prod.resimUrl || 'https://via.placeholder.com/80'}
                                                             alt={prod.ad}
-                                                            className="w-12 h-12 object-cover rounded-xl bg-slate-800 shrink-0 border border-slate-700/80"
+                                                            className="w-12 h-12 object-cover rounded-xl bg-slate-800 shrink-0 border border-white/10"
                                                         />
                                                         <div>
                                                             <div className="font-bold text-white leading-snug line-clamp-1">{prod.ad}</div>
@@ -2123,7 +2123,7 @@ export function AdminDashboardPage() {
                                                                     className={`text-[10px] font-bold px-2 py-0.5 rounded transition cursor-pointer flex items-center gap-1 ${
                                                                         prod.oneCikan
                                                                             ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
-                                                                            : 'glass-subtle text-slate-400 hover:text-amber-300 hover:bg-slate-800'
+                                                                            : 'glass-subtle text-slate-400 hover:text-amber-300 hover:bg-white/10'
                                                                     }`}
                                                                     title="Klik untuk togol Pilihan Ramai (Featured)"
                                                                 >
@@ -2155,7 +2155,7 @@ export function AdminDashboardPage() {
                                                         <button
                                                             type="button"
                                                             onClick={() => handleQuickStock(prod, -1)}
-                                                            className="w-7 h-7 flex items-center justify-center rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition cursor-pointer"
+                                                            className="w-7 h-7 flex items-center justify-center rounded-lg bg-slate-800 hover:bg-white/10 text-slate-300 hover:text-white transition cursor-pointer"
                                                             title="Kurangkan 1 unit stok"
                                                         >
                                                             <Minus size={12} />
@@ -2172,7 +2172,7 @@ export function AdminDashboardPage() {
                                                         <button
                                                             type="button"
                                                             onClick={() => handleQuickStock(prod, 1)}
-                                                            className="w-7 h-7 flex items-center justify-center rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition cursor-pointer"
+                                                            className="w-7 h-7 flex items-center justify-center rounded-lg bg-slate-800 hover:bg-white/10 text-slate-300 hover:text-white transition cursor-pointer"
                                                             title="Tambah 1 unit stok"
                                                         >
                                                             <Plus size={12} />
@@ -2186,7 +2186,7 @@ export function AdminDashboardPage() {
                                                         className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                                                             prod.aktif !== false
                                                                 ? 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30'
-                                                                : 'bg-slate-800 hover:bg-slate-700 text-slate-400 border border-slate-700'
+                                                                : 'bg-slate-800 hover:bg-white/10 text-slate-400 border border-white/10'
                                                         }`}
                                                         title={prod.aktif !== false ? 'Klik untuk Nyahaktifkan (Sembunyikan)' : 'Klik untuk Aktifkan (Pamer di kedai)'}
                                                     >
@@ -2207,7 +2207,7 @@ export function AdminDashboardPage() {
                                                         <button
                                                             type="button"
                                                             onClick={() => openEditProductModal(prod)}
-                                                            className="p-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg transition-colors cursor-pointer"
+                                                            className="p-2 bg-slate-800 hover:bg-white/10 text-slate-200 rounded-lg transition-colors cursor-pointer"
                                                             title="Sunting Produk Penuh"
                                                         >
                                                             <Edit2 size={15} />
@@ -2232,22 +2232,22 @@ export function AdminDashboardPage() {
                         {/* Paparan Kad Mobile Khusus Telefon (md:hidden) */}
                         <div className="md:hidden space-y-3">
                             {filteredProducts.length === 0 ? (
-                                <div className="bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center text-slate-500 text-xs">
+                                <div className="glass-panel rounded-2xl p-8 text-center text-slate-500 text-xs">
                                     Tiada produk dijumpai untuk carian/penapis ini.
                                 </div>
                             ) : filteredProducts.map(prod => (
-                                <div key={prod.id} className="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3 shadow-md">
+                                <div key={prod.id} className="glass-panel rounded-2xl p-4 space-y-3 shadow-md">
                                     {/* Bahagian Atas: Gambar + Tajuk + Kategori + Star */}
                                     <div className="flex items-start gap-3">
                                         <img
                                             src={prod.resimUrl || 'https://via.placeholder.com/80'}
                                             alt={prod.ad}
-                                            className="w-14 h-14 object-cover rounded-xl bg-slate-800 shrink-0 border border-slate-700/80"
+                                            className="w-14 h-14 object-cover rounded-xl bg-slate-800 shrink-0 border border-white/10"
                                         />
                                         <div className="flex-1 min-w-0">
                                             <div className="font-bold text-white text-sm leading-snug line-clamp-1">{prod.ad}</div>
                                             <div className="flex items-center gap-2 mt-1">
-                                                <span className="text-[10px] font-bold text-slate-300 px-2 py-0.5 rounded bg-slate-800 border border-slate-700">
+                                                <span className="text-[10px] font-bold text-slate-300 px-2 py-0.5 rounded bg-slate-800 border border-white/10">
                                                     {prod.kategoriAd || 'Umum'}
                                                 </span>
                                                 <span className="text-[10px] font-mono font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
@@ -2270,7 +2270,7 @@ export function AdminDashboardPage() {
                                     </div>
 
                                     {/* Bahagian Tengah: Harga & Status */}
-                                    <div className="flex items-center justify-between pt-2 border-t border-slate-800/80">
+                                    <div className="flex items-center justify-between pt-2 border-t border-white/10">
                                         <div>
                                             <div className="text-[10px] uppercase font-bold text-slate-500">Harga Jualan</div>
                                             <div className="flex items-baseline gap-1.5">
@@ -2292,7 +2292,7 @@ export function AdminDashboardPage() {
                                             className={`px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
                                                 prod.aktif !== false
                                                     ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
-                                                    : 'bg-slate-800 text-slate-400 border border-slate-700'
+                                                    : 'bg-slate-800 text-slate-400 border border-white/10'
                                             }`}
                                         >
                                             <span className={`w-2 h-2 rounded-full ${prod.aktif !== false ? 'bg-emerald-400 animate-pulse' : 'bg-slate-500'}`} />
@@ -2301,13 +2301,13 @@ export function AdminDashboardPage() {
                                     </div>
 
                                     {/* Bahagian Bawah: Baki Stok Pantas & Tindakan CRUD */}
-                                    <div className="flex items-center justify-between pt-2 border-t border-slate-800/80 gap-2">
+                                    <div className="flex items-center justify-between pt-2 border-t border-white/10 gap-2">
                                         {/* Stepper Stok Pantas */}
-                                        <div className="flex items-center gap-1.5 glass-panel-strong p-1 rounded-xl border border-slate-800">
+                                        <div className="flex items-center gap-1.5 glass-panel-strong p-1 rounded-xl border border-white/10">
                                             <button
                                                 type="button"
                                                 onClick={() => handleQuickStock(prod, -1)}
-                                                className="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 active:scale-95 transition cursor-pointer"
+                                                className="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-800 hover:bg-white/10 text-slate-200 active:scale-95 transition cursor-pointer"
                                                 title="Tolak 1 unit"
                                             >
                                                 <Minus size={14} />
@@ -2318,7 +2318,7 @@ export function AdminDashboardPage() {
                                             <button
                                                 type="button"
                                                 onClick={() => handleQuickStock(prod, 1)}
-                                                className="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 active:scale-95 transition cursor-pointer"
+                                                className="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-800 hover:bg-white/10 text-slate-200 active:scale-95 transition cursor-pointer"
                                                 title="Tambah 1 unit"
                                             >
                                                 <Plus size={14} />
@@ -2330,7 +2330,7 @@ export function AdminDashboardPage() {
                                             <button
                                                 type="button"
                                                 onClick={() => handleDuplicateProduct(prod)}
-                                                className="p-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl transition cursor-pointer"
+                                                className="p-2.5 bg-slate-800 hover:bg-white/10 text-slate-300 rounded-xl transition cursor-pointer"
                                                 title="Klon / Salin"
                                             >
                                                 <Copy size={15} />
@@ -2381,7 +2381,7 @@ export function AdminDashboardPage() {
                                     className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition border cursor-pointer ${
                                         showSalesChartsInOrders
                                             ? 'bg-amber-500/10 text-amber-400 border-amber-500/30'
-                                            : 'bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-700'
+                                            : 'bg-slate-900 text-slate-300 border-white/10 hover:border-white/10'
                                     }`}
                                 >
                                     <BarChart3 size={16} />
@@ -2402,7 +2402,7 @@ export function AdminDashboardPage() {
 
                         {/* Metrik Rumusan Jualan (KPI Summary Cards) */}
                         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                            <div className="glass-panel border border-slate-800 p-4 rounded-2xl">
+                            <div className="glass-panel border border-white/10 p-4 rounded-2xl">
                                 <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Hasil Jualan Bersih</div>
                                 <div className="text-2xl font-black text-amber-400 font-mono mt-1">
                                     RM {totalSales.toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
@@ -2412,7 +2412,7 @@ export function AdminDashboardPage() {
                                 </div>
                             </div>
 
-                            <div className="glass-panel border border-slate-800 p-4 rounded-2xl">
+                            <div className="glass-panel border border-white/10 p-4 rounded-2xl">
                                 <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Purata Nilai Pesanan (AOV)</div>
                                 <div className="text-2xl font-black text-white font-mono mt-1">
                                     RM {averageOrderValue.toFixed(2)}
@@ -2422,7 +2422,7 @@ export function AdminDashboardPage() {
                                 </div>
                             </div>
 
-                            <div className="glass-panel border border-slate-800 p-4 rounded-2xl">
+                            <div className="glass-panel border border-white/10 p-4 rounded-2xl">
                                 <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Perlu Dipos (EasyParcel)</div>
                                 <div className="text-2xl font-black text-amber-500 font-mono mt-1">
                                     {pendingOrdersCount}
@@ -2432,7 +2432,7 @@ export function AdminDashboardPage() {
                                 </div>
                             </div>
 
-                            <div className="glass-panel border border-slate-800 p-4 rounded-2xl">
+                            <div className="glass-panel border border-white/10 p-4 rounded-2xl">
                                 <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Telah Dipos / Selesai</div>
                                 <div className="text-2xl font-black text-emerald-400 font-mono mt-1">
                                     {ordersShippedCount}
@@ -2445,8 +2445,8 @@ export function AdminDashboardPage() {
 
                         {/* Carta Visual Interaktif Chart.js jika dibuka */}
                         {showSalesChartsInOrders && (
-                            <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-4">
-                                <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+                            <div className="glass-panel rounded-3xl p-6 space-y-4">
+                                <div className="flex items-center justify-between border-b border-white/10 pb-3">
                                     <h3 className="text-base font-bold text-white flex items-center gap-2">
                                         <TrendingUp size={18} className="text-amber-500" />
                                         Visualisasi Analitik Jualan Langsung
@@ -2472,7 +2472,7 @@ export function AdminDashboardPage() {
                                     value={searchOrder}
                                     onChange={(e) => setSearchOrder(e.target.value)}
                                     placeholder="Cari nombor pesanan (#DINO...), nama pembeli, no telefon..."
-                                    className="w-full pl-10 pr-4 py-3 bg-slate-900 border border-slate-800 rounded-xl text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-500"
+                                    className="w-full pl-10 pr-4 py-3 glass-panel rounded-xl text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-500"
                                 />
                             </div>
 
@@ -2493,7 +2493,7 @@ export function AdminDashboardPage() {
                                         className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                                             orderStatusFilter === tab.id
                                                 ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20'
-                                                : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
+                                                : 'bg-slate-900 text-slate-400 hover:text-white border border-white/10'
                                         }`}
                                     >
                                         <span>{tab.label}</span>
@@ -2508,11 +2508,11 @@ export function AdminDashboardPage() {
                         </div>
 
                         {/* Jadual Utama Pesanan Desktop (hidden md:block) */}
-                        <div className="hidden md:block bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+                        <div className="hidden md:block glass-panel rounded-2xl overflow-hidden">
                             <div className="overflow-x-auto">
                                 <table className="w-full text-left text-sm">
                                     <thead>
-                                        <tr className="border-b border-slate-800 text-xs font-bold text-slate-400 uppercase tracking-wider bg-slate-950/40">
+                                        <tr className="border-b border-white/10 text-xs font-bold text-slate-400 uppercase tracking-wider glass-subtle">
                                             <th className="p-4">No. Pesanan & Tarikh</th>
                                             <th className="p-4">Pelanggan</th>
                                             <th className="p-4">Alamat Penghantaran</th>
@@ -2602,7 +2602,7 @@ export function AdminDashboardPage() {
                                                             <button
                                                                 type="button"
                                                                 onClick={() => handleCopyOrderInfo(order)}
-                                                                className="inline-flex items-center justify-center p-2 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 rounded-lg text-xs transition cursor-pointer"
+                                                                className="inline-flex items-center justify-center p-2 bg-slate-800 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 rounded-lg text-xs transition cursor-pointer"
                                                                 title="Salin Butiran Pesanan & Alamat"
                                                             >
                                                                 <Clipboard size={14} />
@@ -2666,7 +2666,7 @@ export function AdminDashboardPage() {
                         {/* Paparan Kad Pesanan Mobile Khusus Telefon (md:hidden) */}
                         <div className="md:hidden space-y-3">
                             {filteredOrders.length === 0 ? (
-                                <div className="bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center text-slate-500 text-xs">
+                                <div className="glass-panel rounded-2xl p-8 text-center text-slate-500 text-xs">
                                     Tiada rekod pesanan dijumpai untuk kriteria ini.
                                 </div>
                             ) : filteredOrders.map(order => {
@@ -2681,9 +2681,9 @@ export function AdminDashboardPage() {
                                 const StatusIcon = status.icon || Clock;
 
                                 return (
-                                    <div key={order.id} className="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3 shadow-md">
+                                    <div key={order.id} className="glass-panel rounded-2xl p-4 space-y-3 shadow-md">
                                         {/* Header Kad: No Pesanan, Tarikh, Status */}
-                                        <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-slate-800">
+                                        <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-white/10">
                                             <div>
                                                 <div className="font-mono font-black text-white text-base">#{orderNum}</div>
                                                 <div className="text-[11px] text-slate-400 mt-0.5">
@@ -2762,7 +2762,7 @@ export function AdminDashboardPage() {
                                             <button
                                                 type="button"
                                                 onClick={() => handleCopyOrderInfo(order)}
-                                                className="flex flex-col items-center justify-center gap-1 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-[10px] font-bold cursor-pointer"
+                                                className="flex flex-col items-center justify-center gap-1 py-2 bg-slate-800 hover:bg-white/10 text-slate-300 rounded-xl text-[10px] font-bold cursor-pointer"
                                                 title="Salin Info"
                                             >
                                                 <Clipboard size={14} />
@@ -2832,7 +2832,7 @@ export function AdminDashboardPage() {
                         </div>
 
                         {categories.length === 0 ? (
-                            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-10 text-center text-slate-500">
+                            <div className="glass-panel rounded-2xl p-10 text-center text-slate-500">
                                 <Layers size={36} className="mx-auto text-slate-600 mb-3" />
                                 <p className="text-sm font-bold text-slate-300">Belum ada sebarang kategori dicipta.</p>
                                 <p className="text-xs text-slate-500 mt-1">Klik "+ Tambah Kategori Baharu" untuk mula menyusun produk anda.</p>
@@ -2846,7 +2846,7 @@ export function AdminDashboardPage() {
                                     return (
                                         <div
                                             key={cat.id || idx}
-                                            className="bg-slate-900 border border-slate-800 hover:border-slate-700 transition-all rounded-2xl p-5 flex flex-col justify-between group shadow-sm"
+                                            className="glass-panel border border-white/10 hover:border-white/10 transition-all rounded-2xl p-5 flex flex-col justify-between group shadow-sm"
                                         >
                                             <div>
                                                 <div className="flex items-start justify-between gap-3 mb-3">
@@ -2855,7 +2855,7 @@ export function AdminDashboardPage() {
                                                             <img
                                                                 src={imgSrc}
                                                                 alt={cat.ad}
-                                                                className="w-12 h-12 object-cover rounded-xl bg-slate-800 border border-slate-700 shrink-0"
+                                                                className="w-12 h-12 object-cover rounded-xl bg-slate-800 border border-white/10 shrink-0"
                                                                 onError={(e) => { e.target.style.display = 'none'; }}
                                                             />
                                                         ) : (
@@ -2885,7 +2885,7 @@ export function AdminDashboardPage() {
                                                     </p>
                                                 )}
 
-                                                <div className="flex items-center justify-between text-xs text-slate-400 pt-3 border-t border-slate-800/80 mb-4">
+                                                <div className="flex items-center justify-between text-xs text-slate-400 pt-3 border-t border-white/10 mb-4">
                                                     <span>Jumlah Produk: <strong className="text-white">{productCount} item</strong></span>
                                                     <span>Susunan: #{cat.sira || 1}</span>
                                                 </div>
@@ -2895,7 +2895,7 @@ export function AdminDashboardPage() {
                                                 <button
                                                     type="button"
                                                     onClick={() => openEditCategoryModal(cat)}
-                                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-bold transition cursor-pointer"
+                                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 hover:bg-white/10 text-slate-200 rounded-lg text-xs font-bold transition cursor-pointer"
                                                     title="Sunting Kategori"
                                                 >
                                                     <Edit2 size={14} />
@@ -2930,7 +2930,7 @@ export function AdminDashboardPage() {
                             <button
                                 type="button"
                                 onClick={loadAllData}
-                                className="inline-flex items-center gap-2 px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 rounded-xl text-xs font-bold transition cursor-pointer self-start"
+                                className="inline-flex items-center gap-2 px-4 py-2.5 bg-slate-900 hover:bg-white/10 text-slate-200 border border-white/10 rounded-xl text-xs font-bold transition cursor-pointer self-start"
                             >
                                 <RefreshCw size={14} className={isLoadingData ? 'animate-spin' : ''} />
                                 <span>Muat Semula Senarai</span>
@@ -2938,17 +2938,17 @@ export function AdminDashboardPage() {
                         </div>
 
                         {returnsList.length === 0 ? (
-                            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center text-slate-400">
+                            <div className="glass-panel rounded-2xl p-8 text-center text-slate-400">
                                 <CheckCircle size={40} className="mx-auto text-emerald-500 mb-3" />
                                 <h3 className="text-lg font-bold text-white">Tiada Permohonan Pemulangan Tertunggak</h3>
                                 <p className="text-xs text-slate-500 mt-1">Semua pesanan pelanggan selesai dengan memuaskan.</p>
                             </div>
                         ) : (
-                            <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+                            <div className="glass-panel rounded-2xl overflow-hidden">
                                 <div className="overflow-x-auto">
                                     <table className="w-full text-left text-sm">
                                         <thead>
-                                            <tr className="border-b border-slate-800 text-xs font-bold text-slate-400 uppercase tracking-wider bg-slate-950/40">
+                                            <tr className="border-b border-white/10 text-xs font-bold text-slate-400 uppercase tracking-wider glass-subtle">
                                                 <th className="p-4">No. Pesanan</th>
                                                 <th className="p-4">Jenis & Sebab Pemulangan</th>
                                                 <th className="p-4">Status</th>
@@ -3056,19 +3056,19 @@ export function AdminDashboardPage() {
 
                         {/* Ringkasan KPI Kupon */}
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                            <div className="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
+                            <div className="glass-panel border border-white/10 p-4 rounded-2xl">
                                 <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Jumlah Kupon</span>
                                 <span className="text-2xl font-black text-white font-mono">{couponsList.length}</span>
                                 <span className="text-[10px] text-slate-400 block mt-0.5">Didaftar dalam sistem</span>
                             </div>
-                            <div className="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
+                            <div className="glass-panel border border-white/10 p-4 rounded-2xl">
                                 <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Kupon Aktif</span>
                                 <span className="text-2xl font-black text-emerald-400 font-mono">
                                     {couponsList.filter(c => c.aktif !== false).length}
                                 </span>
                                 <span className="text-[10px] text-emerald-400 block mt-0.5">Boleh ditebus di checkout</span>
                             </div>
-                            <div className="bg-slate-900 border border-slate-800 p-4 rounded-2xl col-span-2 sm:col-span-1">
+                            <div className="glass-panel border border-white/10 p-4 rounded-2xl col-span-2 sm:col-span-1">
                                 <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Diskaun Tertinggi</span>
                                 <span className="text-2xl font-black text-amber-400 font-mono">
                                     {couponsList.length > 0 ? Math.max(...couponsList.map(c => Number(c.percent || 0))) : 0}%
@@ -3079,7 +3079,7 @@ export function AdminDashboardPage() {
 
                         {/* Senarai Kupon & Tindakan Penuh CRUD */}
                         {couponsList.length === 0 ? (
-                            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-10 text-center text-slate-500">
+                            <div className="glass-panel rounded-2xl p-10 text-center text-slate-500">
                                 <Tag size={36} className="mx-auto text-slate-600 mb-3" />
                                 <h3 className="text-base font-bold text-white mb-1">Belum Ada Kupon Promosi</h3>
                                 <p className="text-xs text-slate-400 mb-4">Cipta kupon promosi pertama untuk menarik lebih ramai pembeli di TikTok dan media sosial.</p>
@@ -3097,8 +3097,8 @@ export function AdminDashboardPage() {
                                 {couponsList.map((cp) => (
                                     <div
                                         key={cp.id}
-                                        className={`bg-slate-900 border rounded-2xl p-5 space-y-4 transition-all ${
-                                            cp.aktif !== false ? 'border-slate-800 hover:border-slate-700' : 'border-slate-800/40 opacity-70'
+                                        className={`glass-panel rounded-2xl p-5 space-y-4 transition-all ${
+                                            cp.aktif !== false ? 'border-white/10 hover:border-white/10' : 'border-white/10/40 opacity-70'
                                         }`}
                                     >
                                         <div className="flex items-start justify-between gap-3">
@@ -3128,14 +3128,14 @@ export function AdminDashboardPage() {
                                             </span>
                                         </div>
 
-                                        <div className="space-y-1 text-xs text-slate-300 glass-panel p-3 rounded-xl border border-slate-800/60">
+                                        <div className="space-y-1 text-xs text-slate-300 glass-panel p-3 rounded-xl border border-white/10">
                                             <div className="flex justify-between">
                                                 <span className="text-slate-400">Minima Belanja:</span>
                                                 <span className="font-bold font-mono">
                                                     {Number(cp.minSpend || 0) > 0 ? `RM ${Number(cp.minSpend).toFixed(2)}` : 'Tiada had (RM0)'}
                                                 </span>
                                             </div>
-                                            <div className="flex justify-between items-center pt-1 border-t border-slate-800/40">
+                                            <div className="flex justify-between items-center pt-1 border-t border-white/10/40">
                                                 <span className="text-slate-400">Status Semasa:</span>
                                                 <button
                                                     type="button"
@@ -3143,7 +3143,7 @@ export function AdminDashboardPage() {
                                                     className={`px-2 py-0.5 rounded-full text-[10px] font-bold transition cursor-pointer ${
                                                         cp.aktif !== false
                                                             ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/30'
-                                                            : 'bg-slate-800 text-slate-400 hover:bg-slate-700'
+                                                            : 'bg-slate-800 text-slate-400 hover:bg-white/10'
                                                     }`}
                                                 >
                                                     {cp.aktif !== false ? '✓ Aktif' : '✕ Tidak Aktif'}
@@ -3151,11 +3151,11 @@ export function AdminDashboardPage() {
                                             </div>
                                         </div>
 
-                                        <div className="flex items-center justify-end gap-2 pt-1 border-t border-slate-800/60">
+                                        <div className="flex items-center justify-end gap-2 pt-1 border-t border-white/10">
                                             <button
                                                 type="button"
                                                 onClick={() => handleOpenEditCoupon(cp)}
-                                                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-bold transition cursor-pointer"
+                                                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 hover:bg-white/10 text-slate-200 rounded-lg text-xs font-bold transition cursor-pointer"
                                                 title="Sunting Kupon"
                                             >
                                                 <Edit2 size={13} />
@@ -3188,8 +3188,8 @@ export function AdminDashboardPage() {
 
                         {/* 1. SEKSYEN KESELAMATAN & LOG MASUK PENTADBIR */}
                         {/* 2. SEKSYEN IDENTITI VISUAL (LOGO HOMEPAGE & FAVICON) */}
-                        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 space-y-6 shadow-xl">
-                            <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
+                        <div className="glass-panel rounded-2xl p-6 md:p-8 space-y-6 shadow-xl">
+                            <div className="flex items-center gap-3 border-b border-white/10 pb-4">
                                 <div className="p-2.5 bg-amber-500/10 border border-amber-500/20 text-amber-400 rounded-xl">
                                     <ImageIcon size={22} />
                                 </div>
@@ -3204,7 +3204,7 @@ export function AdminDashboardPage() {
                                 <div className="space-y-4">
                                     <div className="flex items-center justify-between">
                                         <label className="text-xs font-bold text-slate-300">Pilihan Mod Paparan Logo</label>
-                                        <div className="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-800">
+                                        <div className="flex items-center bg-slate-950 p-1 rounded-xl border border-white/10">
                                             <button
                                                 type="button"
                                                 onClick={() => setSettings({ ...settings, logoMode: 'image' })}
@@ -3231,7 +3231,7 @@ export function AdminDashboardPage() {
                                     />
 
                                     {/* Live Preview Logo Header */}
-                                    <div className="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2">
+                                    <div className="glass-panel-strong border border-white/10 rounded-xl p-4 space-y-2">
                                         <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Pratonton Langsung di Homepage (Header & Footer):</span>
                                         <div className="p-4 bg-white rounded-lg border border-slate-200 flex items-center justify-center min-h-[70px]">
                                             {settings.logoUrl && settings.logoMode !== 'text' ? (
@@ -3246,7 +3246,7 @@ export function AdminDashboardPage() {
                                                 </span>
                                             )}
                                         </div>
-                                        <div className="p-4 bg-slate-900 rounded-lg border border-slate-800 flex items-center justify-center min-h-[70px]">
+                                        <div className="p-4 bg-slate-900 rounded-lg border border-white/10 flex items-center justify-center min-h-[70px]">
                                             {settings.logoUrl && settings.logoMode !== 'text' ? (
                                                 <img
                                                     src={settings.logoUrl}
@@ -3274,15 +3274,15 @@ export function AdminDashboardPage() {
                                     />
 
                                     {/* Live Preview Favicon Tab */}
-                                    <div className="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2">
+                                    <div className="glass-panel-strong border border-white/10 rounded-xl p-4 space-y-2">
                                         <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Pratonton Tab Pelayar Web (Browser Tab Simulation):</span>
-                                        <div className="glass-subtle rounded-t-lg p-2.5 flex items-center gap-2 border-b border-slate-700">
+                                        <div className="glass-subtle rounded-t-lg p-2.5 flex items-center gap-2 border-b border-white/10">
                                             <div className="flex gap-1.5 mr-2">
                                                 <div className="w-2.5 h-2.5 rounded-full bg-red-500/80"></div>
                                                 <div className="w-2.5 h-2.5 rounded-full bg-amber-500/80"></div>
                                                 <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></div>
                                             </div>
-                                            <div className="flex items-center gap-2 bg-slate-900 px-3 py-1.5 rounded-md text-xs font-semibold text-slate-200 border border-slate-700/60 max-w-xs shadow-sm">
+                                            <div className="flex items-center gap-2 bg-slate-900 px-3 py-1.5 rounded-md text-xs font-semibold text-slate-200 border border-white/10/60 max-w-xs shadow-sm">
                                                 {settings.faviconUrl ? (
                                                     <img src={settings.faviconUrl} alt="Favicon" className="w-4 h-4 rounded-xs object-contain" />
                                                 ) : (
@@ -3300,8 +3300,8 @@ export function AdminDashboardPage() {
                         </div>
 
                         {/* 3. SEKSYEN TALIAN BANTUAN & PERHUBUNGAN HOMEPAGE */}
-                        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 space-y-6 shadow-xl">
-                            <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
+                        <div className="glass-panel rounded-2xl p-6 md:p-8 space-y-6 shadow-xl">
+                            <div className="flex items-center gap-3 border-b border-white/10 pb-4">
                                 <div className="p-2.5 bg-blue-500/10 border border-blue-500/20 text-blue-400 rounded-xl">
                                     <Phone size={22} />
                                 </div>
@@ -3318,7 +3318,7 @@ export function AdminDashboardPage() {
                                         type="text"
                                         value={settings.siteAdi}
                                         onChange={(e) => setSettings({ ...settings, siteAdi: e.target.value })}
-                                        className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white font-bold"
+                                        className="w-full px-3.5 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white font-bold"
                                     />
                                 </div>
                                 <div>
@@ -3328,7 +3328,7 @@ export function AdminDashboardPage() {
                                         placeholder="016-6911020"
                                         value={settings.telefon}
                                         onChange={(e) => setSettings({ ...settings, telefon: e.target.value })}
-                                        className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white font-mono"
+                                        className="w-full px-3.5 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white font-mono"
                                     />
                                 </div>
                                 <div>
@@ -3338,7 +3338,7 @@ export function AdminDashboardPage() {
                                         placeholder="013-2359647"
                                         value={settings.whatsapp}
                                         onChange={(e) => setSettings({ ...settings, whatsapp: e.target.value })}
-                                        className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white font-mono"
+                                        className="w-full px-3.5 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white font-mono"
                                     />
                                 </div>
                                 <div>
@@ -3348,15 +3348,15 @@ export function AdminDashboardPage() {
                                         placeholder="Kawasan Perusahaan Kuala Ketil, Kedah"
                                         value={settings.alamat}
                                         onChange={(e) => setSettings({ ...settings, alamat: e.target.value })}
-                                        className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white"
+                                        className="w-full px-3.5 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white"
                                     />
                                 </div>
                             </div>
                         </div>
 
                         {/* 4. SEKSYEN KADAR KOS PENGHANTARAN POS (3 CARA PENGURUSAN POS) */}
-                        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 space-y-6 shadow-xl">
-                            <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+                        <div className="glass-panel rounded-2xl p-6 md:p-8 space-y-6 shadow-xl">
+                            <div className="flex items-center justify-between border-b border-white/10 pb-4">
                                 <div className="flex items-center gap-3">
                                     <div className="p-2.5 bg-amber-500/10 border border-amber-500/20 text-amber-400 rounded-xl">
                                         <Truck size={22} />
@@ -3381,7 +3381,7 @@ export function AdminDashboardPage() {
                                         className={`p-5 rounded-2xl border-2 transition-all cursor-pointer relative ${
                                             settings.shippingModel === 'OWNER_TANGGUNG'
                                                 ? 'bg-emerald-950/30 border-emerald-500 shadow-lg shadow-emerald-500/10'
-                                                : 'glass-panel border-slate-800 hover:border-slate-700'
+                                                : 'glass-panel border-white/10 hover:border-white/10'
                                         }`}
                                     >
                                         <div className="flex items-center justify-between mb-3">
@@ -3404,7 +3404,7 @@ export function AdminDashboardPage() {
                                         className={`p-5 rounded-2xl border-2 transition-all cursor-pointer relative ${
                                             settings.shippingModel === 'BUYER_TANGGUNG'
                                                 ? 'bg-amber-950/30 border-amber-500 shadow-lg shadow-amber-500/10'
-                                                : 'glass-panel border-slate-800 hover:border-slate-700'
+                                                : 'glass-panel border-white/10 hover:border-white/10'
                                         }`}
                                     >
                                         <div className="flex items-center justify-between mb-3">
@@ -3427,7 +3427,7 @@ export function AdminDashboardPage() {
                                         className={`p-5 rounded-2xl border-2 transition-all cursor-pointer relative ${
                                             settings.shippingModel === 'KONGSI_SUBSIDI'
                                                 ? 'bg-blue-950/30 border-blue-500 shadow-lg shadow-blue-500/10'
-                                                : 'glass-panel border-slate-800 hover:border-slate-700'
+                                                : 'glass-panel border-white/10 hover:border-white/10'
                                         }`}
                                     >
                                         <div className="flex items-center justify-between mb-3">
@@ -3459,7 +3459,7 @@ export function AdminDashboardPage() {
                                                 step="0.50"
                                                 value={settings.posKedah}
                                                 onChange={(e) => setSettings({ ...settings, posKedah: Number(e.target.value) })}
-                                                className="w-full pl-10 pr-3 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white font-bold"
+                                                className="w-full pl-10 pr-3 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white font-bold"
                                             />
                                         </div>
                                     </div>
@@ -3473,7 +3473,7 @@ export function AdminDashboardPage() {
                                                 step="0.50"
                                                 value={settings.posSemenanjung}
                                                 onChange={(e) => setSettings({ ...settings, posSemenanjung: Number(e.target.value) })}
-                                                className="w-full pl-10 pr-3 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white font-bold"
+                                                className="w-full pl-10 pr-3 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white font-bold"
                                             />
                                         </div>
                                     </div>
@@ -3487,7 +3487,7 @@ export function AdminDashboardPage() {
                                                 step="0.50"
                                                 value={settings.posBorneo}
                                                 onChange={(e) => setSettings({ ...settings, posBorneo: Number(e.target.value) })}
-                                                className="w-full pl-10 pr-3 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white font-bold"
+                                                className="w-full pl-10 pr-3 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white font-bold"
                                             />
                                         </div>
                                     </div>
@@ -3514,7 +3514,7 @@ export function AdminDashboardPage() {
                                                     step="0.50"
                                                     value={settings.kongsiKadarKedah}
                                                     onChange={(e) => setSettings({ ...settings, kongsiKadarKedah: Number(e.target.value) })}
-                                                    className="w-full pl-10 pr-3 py-2 bg-slate-950 border border-blue-500/40 rounded-xl text-white font-bold"
+                                                    className="w-full pl-10 pr-3 py-2 glass-input border-blue-500/40 rounded-xl text-white font-bold"
                                                 />
                                             </div>
                                             <div className="text-[11px] text-emerald-400 mt-1">
@@ -3531,7 +3531,7 @@ export function AdminDashboardPage() {
                                                     step="0.50"
                                                     value={settings.kongsiKadarSemenanjung}
                                                     onChange={(e) => setSettings({ ...settings, kongsiKadarSemenanjung: Number(e.target.value) })}
-                                                    className="w-full pl-10 pr-3 py-2 bg-slate-950 border border-blue-500/40 rounded-xl text-white font-bold"
+                                                    className="w-full pl-10 pr-3 py-2 glass-input border-blue-500/40 rounded-xl text-white font-bold"
                                                 />
                                             </div>
                                             <div className="text-[11px] text-emerald-400 mt-1">
@@ -3548,7 +3548,7 @@ export function AdminDashboardPage() {
                                                     step="0.50"
                                                     value={settings.kongsiKadarBorneo}
                                                     onChange={(e) => setSettings({ ...settings, kongsiKadarBorneo: Number(e.target.value) })}
-                                                    className="w-full pl-10 pr-3 py-2 bg-slate-950 border border-blue-500/40 rounded-xl text-white font-bold"
+                                                    className="w-full pl-10 pr-3 py-2 glass-input border-blue-500/40 rounded-xl text-white font-bold"
                                                 />
                                             </div>
                                             <div className="text-[11px] text-emerald-400 mt-1">
@@ -3567,7 +3567,7 @@ export function AdminDashboardPage() {
                                         type="number"
                                         value={settings.freeShippingMin}
                                         onChange={(e) => setSettings({ ...settings, freeShippingMin: Number(e.target.value) })}
-                                        className="w-full pl-10 pr-3 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white font-bold"
+                                        className="w-full pl-10 pr-3 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white font-bold"
                                     />
                                 </div>
                                 <p className="text-[11px] text-slate-400 mt-1">
@@ -3575,7 +3575,7 @@ export function AdminDashboardPage() {
                                 </p>
                             </div>
 
-                            <div className="flex justify-end pt-4 border-t border-slate-800">
+                            <div className="flex justify-end pt-4 border-t border-white/10">
                                 <button
                                     onClick={handleSaveSettings}
                                     className="px-6 py-3 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black rounded-xl shadow-lg flex items-center gap-2 text-sm cursor-pointer transition transform active:scale-95"
@@ -3587,8 +3587,8 @@ export function AdminDashboardPage() {
                         </div>
 
                         {/* 5. SEKSYEN MOD CUTI OPERASI (HOLIDAY MODE - GAYA TIKTOK SELLER CENTER) */}
-                        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 space-y-6 shadow-xl">
-                            <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+                        <div className="glass-panel rounded-2xl p-6 md:p-8 space-y-6 shadow-xl">
+                            <div className="flex items-center justify-between border-b border-white/10 pb-4">
                                 <div className="flex items-center gap-3">
                                     <div className="p-2.5 bg-amber-500/10 border border-amber-500/20 text-amber-400 rounded-xl">
                                         <Palmtree size={22} />
@@ -3598,13 +3598,13 @@ export function AdminDashboardPage() {
                                         <p className="text-xs text-slate-400">Rehatkan pemprosesan pesanan atau operasi kilang sempena cuti perayaan tanpa menutup katalog kedai.</p>
                                     </div>
                                 </div>
-                                <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${holidayMode.active ? 'bg-amber-500/20 border-amber-500/40 text-amber-400 animate-pulse' : 'bg-slate-800 border-slate-700 text-slate-400'}`}>
+                                <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${holidayMode.active ? 'bg-amber-500/20 border-amber-500/40 text-amber-400 animate-pulse' : 'bg-slate-800 border-white/10 text-slate-400'}`}>
                                     <span className={`w-2 h-2 rounded-full ${holidayMode.active ? 'bg-amber-400' : 'bg-slate-500'}`}></span>
                                     {holidayMode.active ? 'Mod Cuti Aktif' : 'Operasi Normal'}
                                 </span>
                             </div>
 
-                            <div className="glass-panel border border-slate-800 rounded-2xl p-5 space-y-4">
+                            <div className="glass-panel border border-white/10 rounded-2xl p-5 space-y-4">
                                 <div className="flex items-center justify-between">
                                     <div>
                                         <h3 className="text-sm font-bold text-white">Status Mod Cuti Kedai</h3>
@@ -3632,7 +3632,7 @@ export function AdminDashboardPage() {
                                         value={holidayMode.notice}
                                         onChange={(e) => setHolidayMode({ ...holidayMode, notice: e.target.value })}
                                         placeholder="Contoh: Kilang DIN'O EMPIRE sedang bercuti sempena cuti perayaan. Pesanan masih diterima & penghantaran akan diproses sejurus operasi bersambung semula."
-                                        className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-white text-sm focus:border-amber-500 focus:outline-none"
+                                        className="w-full px-3.5 py-2.5 glass-panel rounded-xl text-white text-sm focus:border-amber-500 focus:outline-none"
                                     />
                                 </div>
 
@@ -3669,8 +3669,8 @@ export function AdminDashboardPage() {
                         </div>
 
                         {/* 6. SEKSYEN ALAMAT GUDANG & PREMIS KILANG (PENGAMBILAN KURIR EASYPARCEL) */}
-                        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 space-y-6 shadow-xl">
-                            <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+                        <div className="glass-panel rounded-2xl p-6 md:p-8 space-y-6 shadow-xl">
+                            <div className="flex items-center justify-between border-b border-white/10 pb-4">
                                 <div className="flex items-center gap-3">
                                     <div className="p-2.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-xl">
                                         <MapPin size={22} />
@@ -3685,7 +3685,7 @@ export function AdminDashboardPage() {
                                 </span>
                             </div>
 
-                            <div className="glass-panel border border-slate-800 rounded-2xl p-5 space-y-4">
+                            <div className="glass-panel border border-white/10 rounded-2xl p-5 space-y-4">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div>
                                         <label className="block text-xs font-bold text-slate-300 mb-1.5">Nama Gudang / Premis Kilang</label>
@@ -3693,7 +3693,7 @@ export function AdminDashboardPage() {
                                             type="text"
                                             disabled
                                             value="Gudang Utama DIN'O EMPIRE (Kuala Ketil)"
-                                            className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-white font-bold text-sm cursor-not-allowed opacity-80"
+                                            className="w-full px-3.5 py-2.5 glass-panel rounded-xl text-white font-bold text-sm cursor-not-allowed opacity-80"
                                         />
                                     </div>
                                     <div>
@@ -3702,7 +3702,7 @@ export function AdminDashboardPage() {
                                             type="text"
                                             disabled
                                             value="09300 Kuala Ketil, Kedah Darul Aman"
-                                            className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-emerald-400 font-mono font-bold text-sm cursor-not-allowed opacity-80"
+                                            className="w-full px-3.5 py-2.5 glass-panel rounded-xl text-emerald-400 font-mono font-bold text-sm cursor-not-allowed opacity-80"
                                         />
                                     </div>
                                 </div>
@@ -3713,7 +3713,7 @@ export function AdminDashboardPage() {
                                         value={settings.alamat}
                                         onChange={(e) => setSettings({ ...settings, alamat: e.target.value })}
                                         placeholder="Kawasan Perusahaan Kuala Ketil, 09300 Kuala Ketil, Kedah"
-                                        className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-white text-sm focus:border-amber-500 focus:outline-none"
+                                        className="w-full px-3.5 py-2.5 glass-panel rounded-xl text-white text-sm focus:border-amber-500 focus:outline-none"
                                     />
                                 </div>
                                 <p className="text-[11px] text-slate-400">
@@ -3726,7 +3726,7 @@ export function AdminDashboardPage() {
             </main>
 
             {/* 4. Mobile Bottom Quick Icon Rail (Sentuhan Pantas Navigasi Ikon Mobile Gaya TikTok Seller Center) */}
-            <div className="fixed bottom-0 left-0 right-0 z-30 glass-panel-strong border-t border-slate-800 backdrop-blur-md px-1 py-1.5 flex items-center justify-around shadow-2xl md:hidden">
+            <div className="fixed bottom-0 left-0 right-0 z-30 glass-panel-strong border-t border-white/10 backdrop-blur-md px-1 py-1.5 flex items-center justify-around shadow-2xl md:hidden">
                 <button
                     onClick={() => handleSelectTab('dashboard')}
                     className={`flex flex-col items-center gap-0.5 py-1 px-1.5 rounded-xl transition cursor-pointer ${activeTab === 'dashboard' ? 'text-emerald-400 font-bold' : 'text-slate-400 hover:text-white'}`}
@@ -3790,8 +3790,8 @@ export function AdminDashboardPage() {
 
             {/* Modal Tambah/Sunting Produk */}
             {isProductModalOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-xs">
-                    <div className="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-xl max-h-[92vh] flex flex-col animate-in zoom-in-95 shadow-2xl overflow-hidden">
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm">
+                    <div className="glass-panel rounded-3xl w-full max-w-xl max-h-[92vh] flex flex-col animate-in zoom-in-95 shadow-2xl overflow-hidden">
                         {/* Header Sticky dengan Butang Simpan Terus (Sangat Mesra Mobile) */}
                         <div className="flex items-center justify-between px-5 py-4 border-b border-white/10 glass-panel-strong shrink-0">
                             <div>
@@ -3818,7 +3818,7 @@ export function AdminDashboardPage() {
                                 <button
                                     type="button"
                                     onClick={() => setIsProductModalOpen(false)}
-                                    className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 cursor-pointer transition"
+                                    className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-white/10 cursor-pointer transition"
                                 >
                                     <X size={18} />
                                 </button>
@@ -3834,7 +3834,7 @@ export function AdminDashboardPage() {
                                         required
                                         value={productForm.ad}
                                         onChange={(e) => setProductForm({ ...productForm, ad: e.target.value })}
-                                        className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-amber-500"
+                                        className="w-full px-3.5 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white focus:outline-none focus:border-amber-500"
                                     />
                                 </div>
 
@@ -3847,7 +3847,7 @@ export function AdminDashboardPage() {
                                             required
                                             value={productForm.fiyat}
                                             onChange={(e) => setProductForm({ ...productForm, fiyat: e.target.value })}
-                                            className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-amber-500 font-bold"
+                                            className="w-full px-3.5 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white focus:outline-none focus:border-amber-500 font-bold"
                                         />
                                     </div>
                                     <div>
@@ -3857,7 +3857,7 @@ export function AdminDashboardPage() {
                                             step="0.01"
                                             value={productForm.indirimliFiyat}
                                             onChange={(e) => setProductForm({ ...productForm, indirimliFiyat: e.target.value })}
-                                            className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-amber-500 font-bold text-amber-400"
+                                            className="w-full px-3.5 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white focus:outline-none focus:border-amber-500 font-bold text-amber-400"
                                         />
                                     </div>
                                 </div>
@@ -3868,7 +3868,7 @@ export function AdminDashboardPage() {
                                         <select
                                             value={productForm.kategoriId}
                                             onChange={(e) => setProductForm({ ...productForm, kategoriId: e.target.value })}
-                                            className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-amber-500"
+                                            className="w-full px-3.5 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white focus:outline-none focus:border-amber-500"
                                         >
                                             {categories.map((c, i) => (
                                                 <option key={c.id || i} value={c.id}>{c.ad}</option>
@@ -3882,13 +3882,13 @@ export function AdminDashboardPage() {
                                             required
                                             value={productForm.stokAdedi}
                                             onChange={(e) => setProductForm({ ...productForm, stokAdedi: Number(e.target.value) })}
-                                            className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-amber-500 font-bold"
+                                            className="w-full px-3.5 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white focus:outline-none focus:border-amber-500 font-bold"
                                         />
                                     </div>
                                     <div>
                                         <div className="flex items-center justify-between mb-1">
                                             <label className="block text-xs font-bold text-slate-300 uppercase">Berat Pos</label>
-                                            <div className="inline-flex rounded-lg bg-slate-950 p-0.5 border border-slate-800">
+                                            <div className="inline-flex rounded-lg bg-slate-950 p-0.5 border border-white/10">
                                                 <button
                                                     type="button"
                                                     onClick={() => handleWeightUnitChange('g')}
@@ -3922,7 +3922,7 @@ export function AdminDashboardPage() {
                                                 value={productForm.weightValue}
                                                 onChange={(e) => handleWeightValueChange(e.target.value)}
                                                 placeholder={productForm.weightUnit === 'g' ? 'Cth: 460' : 'Cth: 0.46'}
-                                                className="w-full pr-10 pl-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-amber-500 font-bold font-mono"
+                                                className="w-full pr-10 pl-3.5 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white focus:outline-none focus:border-amber-500 font-bold font-mono"
                                             />
                                             <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-amber-400 font-mono">
                                                 {productForm.weightUnit}
@@ -3943,7 +3943,7 @@ export function AdminDashboardPage() {
                                         value={productForm.kisaAciklama || ''}
                                         onChange={(e) => setProductForm({ ...productForm, kisaAciklama: e.target.value })}
                                         placeholder="Cth: 100% Microfibre Interlock, Sejuk & Selesa Terus Dari Kilang"
-                                        className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-amber-500 text-xs"
+                                        className="w-full px-3.5 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white focus:outline-none focus:border-amber-500 text-xs"
                                     />
                                 </div>
 
@@ -3969,7 +3969,7 @@ export function AdminDashboardPage() {
                                                 }
                                             }}
                                             placeholder="Taip pilihan warna cth: Hitam, Merah, Navy..."
-                                            className="flex-1 px-3.5 py-2 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-amber-500 text-xs"
+                                            className="flex-1 px-3.5 py-2 glass-panel-strong border border-white/10 rounded-xl text-white focus:outline-none focus:border-amber-500 text-xs"
                                         />
                                         <button
                                             type="button"
@@ -3983,7 +3983,7 @@ export function AdminDashboardPage() {
                                                     });
                                                 }
                                             }}
-                                            className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-bold cursor-pointer"
+                                            className="px-4 py-2 bg-slate-800 hover:bg-white/10 text-white rounded-xl text-xs font-bold cursor-pointer"
                                         >
                                             + Tambah
                                         </button>
@@ -4036,7 +4036,7 @@ export function AdminDashboardPage() {
                                         rows="3"
                                         value={productForm.aciklama}
                                         onChange={(e) => setProductForm({ ...productForm, aciklama: e.target.value })}
-                                        className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-amber-500 text-xs"
+                                        className="w-full px-3.5 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white focus:outline-none focus:border-amber-500 text-xs"
                                         placeholder="Maklumat kualiti fabrik, buatan kilang Kuala Ketil..."
                                     />
                                 </div>
@@ -4069,7 +4069,7 @@ export function AdminDashboardPage() {
                             <button
                                 type="button"
                                 onClick={() => setIsProductModalOpen(false)}
-                                className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl font-bold text-xs cursor-pointer"
+                                className="px-4 py-2 bg-slate-800 hover:bg-white/10 text-slate-300 rounded-xl font-bold text-xs cursor-pointer"
                             >
                                 Batal
                             </button>
@@ -4237,9 +4237,9 @@ export function AdminDashboardPage() {
 
             {/* Modal Sunting 3 Pautan Pantas Pentadbir */}
             {isQuickLinksModalOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs">
-                    <div className="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-md p-6 animate-in zoom-in-95">
-                        <div className="flex items-center justify-between pb-4 border-b border-slate-800 mb-5">
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+                    <div className="glass-panel rounded-3xl w-full max-w-md p-6 animate-in zoom-in-95">
+                        <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-5">
                             <div>
                                 <h3 className="text-lg font-bold text-white flex items-center gap-2">
                                     <Link2 size={18} className="text-amber-400" />
@@ -4268,7 +4268,7 @@ export function AdminDashboardPage() {
                                     value={quickLinksForm.yahooMailUrl}
                                     onChange={(e) => setQuickLinksForm({ ...quickLinksForm, yahooMailUrl: e.target.value })}
                                     placeholder="https://mail.yahoo.com"
-                                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white font-mono text-xs focus:outline-none focus:border-purple-500"
+                                    className="w-full px-3.5 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white font-mono text-xs focus:outline-none focus:border-purple-500"
                                 />
                             </div>
 
@@ -4282,7 +4282,7 @@ export function AdminDashboardPage() {
                                     value={quickLinksForm.easyParcelUrl}
                                     onChange={(e) => setQuickLinksForm({ ...quickLinksForm, easyParcelUrl: e.target.value })}
                                     placeholder="https://easyparcel.com"
-                                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white font-mono text-xs focus:outline-none focus:border-orange-500"
+                                    className="w-full px-3.5 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white font-mono text-xs focus:outline-none focus:border-orange-500"
                                 />
                             </div>
 
@@ -4296,15 +4296,15 @@ export function AdminDashboardPage() {
                                     value={quickLinksForm.toyyibPayUrl}
                                     onChange={(e) => setQuickLinksForm({ ...quickLinksForm, toyyibPayUrl: e.target.value })}
                                     placeholder="https://toyyibpay.com"
-                                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white font-mono text-xs focus:outline-none focus:border-emerald-500"
+                                    className="w-full px-3.5 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white font-mono text-xs focus:outline-none focus:border-emerald-500"
                                 />
                             </div>
 
-                            <div className="flex justify-end gap-3 pt-4 border-t border-slate-800 mt-6">
+                            <div className="flex justify-end gap-3 pt-4 border-t border-white/10 mt-6">
                                 <button
                                     type="button"
                                     onClick={() => setIsQuickLinksModalOpen(false)}
-                                    className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl font-bold cursor-pointer text-xs"
+                                    className="px-4 py-2 bg-slate-800 hover:bg-white/10 text-slate-300 rounded-xl font-bold cursor-pointer text-xs"
                                 >
                                     Batal
                                 </button>
@@ -4324,9 +4324,9 @@ export function AdminDashboardPage() {
 
             {/* Modal Tambah/Sunting Kategori */}
             {isCategoryModalOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs">
-                    <div className="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 md:p-8 animate-in zoom-in-95">
-                        <div className="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+                    <div className="glass-panel rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 md:p-8 animate-in zoom-in-95">
+                        <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
                             <div>
                                 <h3 className="text-xl font-bold text-white flex items-center gap-2">
                                     <Layers size={20} className="text-amber-400" />
@@ -4357,7 +4357,7 @@ export function AdminDashboardPage() {
                                         });
                                     }}
                                     placeholder="Cth: Jersi Kilang, Barangan Rumah, Box Hadiah..."
-                                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-amber-500 font-bold"
+                                    className="w-full px-3.5 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white focus:outline-none focus:border-amber-500 font-bold"
                                 />
                             </div>
 
@@ -4370,7 +4370,7 @@ export function AdminDashboardPage() {
                                         value={categoryForm.slug}
                                         onChange={(e) => setCategoryForm({ ...categoryForm, slug: e.target.value })}
                                         placeholder="cth: jersi-kilang"
-                                        className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white font-mono text-xs focus:outline-none focus:border-amber-500"
+                                        className="w-full px-3.5 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white font-mono text-xs focus:outline-none focus:border-amber-500"
                                     />
                                 </div>
                                 <div>
@@ -4379,7 +4379,7 @@ export function AdminDashboardPage() {
                                         type="number"
                                         value={categoryForm.sira}
                                         onChange={(e) => setCategoryForm({ ...categoryForm, sira: Number(e.target.value) })}
-                                        className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-amber-500 font-bold"
+                                        className="w-full px-3.5 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white focus:outline-none focus:border-amber-500 font-bold"
                                     />
                                 </div>
                             </div>
@@ -4399,7 +4399,7 @@ export function AdminDashboardPage() {
                                     value={categoryForm.aciklama}
                                     onChange={(e) => setCategoryForm({ ...categoryForm, aciklama: e.target.value })}
                                     placeholder="Penerangan ringkas mengenai barangan dalam kategori ini..."
-                                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-amber-500 text-xs"
+                                    className="w-full px-3.5 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white focus:outline-none focus:border-amber-500 text-xs"
                                 />
                             </div>
 
@@ -4415,11 +4415,11 @@ export function AdminDashboardPage() {
                                 </label>
                             </div>
 
-                            <div className="flex justify-end gap-3 pt-4 border-t border-slate-800 mt-6">
+                            <div className="flex justify-end gap-3 pt-4 border-t border-white/10 mt-6">
                                 <button
                                     type="button"
                                     onClick={() => setIsCategoryModalOpen(false)}
-                                    className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl font-bold cursor-pointer"
+                                    className="px-4 py-2.5 bg-slate-800 hover:bg-white/10 text-slate-300 rounded-xl font-bold cursor-pointer"
                                 >
                                     Batal
                                 </button>
@@ -4439,9 +4439,9 @@ export function AdminDashboardPage() {
 
             {/* Modal Tambah/Sunting Kupon Promosi */}
             {isCouponModalOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs">
-                    <div className="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-md p-6 md:p-8 animate-in zoom-in-95 shadow-2xl">
-                        <div className="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+                    <div className="glass-panel rounded-3xl w-full max-w-md p-6 md:p-8 animate-in zoom-in-95 shadow-2xl">
+                        <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
                             <div>
                                 <h3 className="text-xl font-bold text-white flex items-center gap-2">
                                     <Tag size={20} className="text-amber-400" />
@@ -4471,7 +4471,7 @@ export function AdminDashboardPage() {
                                     value={couponForm.code}
                                     onChange={(e) => setCouponForm({ ...couponForm, code: e.target.value.toUpperCase().replace(/\s+/g, '') })}
                                     placeholder="Cth: TIKTOK10, MERDEKA15, DINO20"
-                                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-amber-400 font-mono font-bold text-base tracking-wider focus:outline-none focus:border-amber-500 uppercase"
+                                    className="w-full px-3.5 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-amber-400 font-mono font-bold text-base tracking-wider focus:outline-none focus:border-amber-500 uppercase"
                                 />
                             </div>
 
@@ -4488,7 +4488,7 @@ export function AdminDashboardPage() {
                                             required
                                             value={couponForm.percent}
                                             onChange={(e) => setCouponForm({ ...couponForm, percent: Number(e.target.value) })}
-                                            className="w-full pr-8 pl-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white font-bold focus:outline-none focus:border-amber-500 font-mono"
+                                            className="w-full pr-8 pl-3.5 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white font-bold focus:outline-none focus:border-amber-500 font-mono"
                                         />
                                         <span className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-xs">%</span>
                                     </div>
@@ -4506,7 +4506,7 @@ export function AdminDashboardPage() {
                                             step="1"
                                             value={couponForm.minSpend}
                                             onChange={(e) => setCouponForm({ ...couponForm, minSpend: Number(e.target.value) })}
-                                            className="w-full pl-9 pr-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white font-bold focus:outline-none focus:border-amber-500 font-mono"
+                                            className="w-full pl-9 pr-3.5 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white font-bold focus:outline-none focus:border-amber-500 font-mono"
                                         />
                                     </div>
                                 </div>
@@ -4521,12 +4521,12 @@ export function AdminDashboardPage() {
                                     value={couponForm.note}
                                     onChange={(e) => setCouponForm({ ...couponForm, note: e.target.value })}
                                     placeholder="Cth: Promosi Pelanggan TikTok Live"
-                                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-amber-500 text-xs"
+                                    className="w-full px-3.5 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white focus:outline-none focus:border-amber-500 text-xs"
                                 />
                             </div>
 
                             <div className="pt-2">
-                                <label className="flex items-center gap-2.5 cursor-pointer p-2.5 rounded-xl glass-panel border border-slate-800">
+                                <label className="flex items-center gap-2.5 cursor-pointer p-2.5 rounded-xl glass-panel border border-white/10">
                                     <input
                                         type="checkbox"
                                         checked={couponForm.aktif}
@@ -4540,11 +4540,11 @@ export function AdminDashboardPage() {
                                 </label>
                             </div>
 
-                            <div className="flex justify-end gap-3 pt-4 border-t border-slate-800 mt-6">
+                            <div className="flex justify-end gap-3 pt-4 border-t border-white/10 mt-6">
                                 <button
                                     type="button"
                                     onClick={() => setIsCouponModalOpen(false)}
-                                    className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl font-bold cursor-pointer text-xs"
+                                    className="px-4 py-2.5 bg-slate-800 hover:bg-white/10 text-slate-300 rounded-xl font-bold cursor-pointer text-xs"
                                 >
                                     Batal
                                 </button>

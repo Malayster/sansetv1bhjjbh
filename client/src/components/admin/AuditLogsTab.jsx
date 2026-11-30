@@ -22,7 +22,7 @@ export function AuditLogsTab({ logs, onRefresh, isLoading }) {
             case 'KEMAS_KINI_TETAPAN':
                 return { label: 'Tetapan Kedai', cls: 'bg-purple-500/10 text-purple-400 border-purple-500/20' };
             default:
-                return { label: action || 'Aktiviti', cls: 'bg-slate-800 text-slate-300 border-slate-700' };
+                return { label: action || 'Aktiviti', cls: 'bg-slate-800 text-slate-300 border-white/10' };
         }
     };
 
@@ -43,7 +43,7 @@ export function AuditLogsTab({ logs, onRefresh, isLoading }) {
                 <button
                     onClick={onRefresh}
                     disabled={isLoading}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass-subtle hover:bg-slate-800 text-xs font-bold text-slate-200 border border-slate-700 transition cursor-pointer self-start sm:self-auto"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass-subtle hover:bg-white/10 text-xs font-bold text-slate-200 border border-white/10 transition cursor-pointer self-start sm:self-auto"
                 >
                     <RefreshCw size={14} className={isLoading ? 'animate-spin' : ''} />
                     <span>Segarkan Log Audit</span>
@@ -51,11 +51,11 @@ export function AuditLogsTab({ logs, onRefresh, isLoading }) {
             </div>
 
             {/* Jadual Log Audit */}
-            <div className="rounded-3xl border border-slate-800 bg-slate-900 p-6 md:p-8 space-y-6">
+            <div className="rounded-3xl border border-white/10 bg-slate-900 p-6 md:p-8 space-y-6">
                 <div className="overflow-x-auto">
                     <table className="w-full text-left text-sm">
                         <thead>
-                            <tr className="border-b border-slate-800 text-xs font-bold text-slate-400 uppercase tracking-wider">
+                            <tr className="border-b border-white/10 text-xs font-bold text-slate-400 uppercase tracking-wider">
                                 <th className="pb-3 px-3">Masa & Tarikh</th>
                                 <th className="pb-3 px-3">Kategori Tindakan</th>
                                 <th className="pb-3 px-3">Keterangan Aktiviti</th>
