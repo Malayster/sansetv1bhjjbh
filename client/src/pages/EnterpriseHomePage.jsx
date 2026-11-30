@@ -111,9 +111,11 @@ export function EnterpriseHomePage() {
 
     return (
         <div
-            className="min-h-screen font-sans overflow-x-hidden transition-colors duration-300"
+            className="min-h-screen font-sans overflow-x-hidden transition-colors duration-300 relative"
             style={homeStyle}
         >
+            {/* Orb cahaya latar (glassmorphism) */}
+            <div className="home-orbs" aria-hidden="true"><span className="orb-3"></span></div>
             <SEO
                 title="DIN'O EMPIRE | Barangan Premium Terus Dari Kilang Kuala Ketil"
                 description="Beli pek makanan & barangan eksklusif berkualiti tinggi terus dari barisan pengeluaran Kilang Kuala Ketil. Jimat harga tanpa orang tengah, 100% Halal, pos pantas seluruh Malaysia."
@@ -189,6 +191,21 @@ export function EnterpriseHomePage() {
                 </div>
             </section>
 
+            {/* ── 2.5 GALERI GAMBAR KACA (produk sebenar dari CDN) ── */}
+            <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 mb-4">
+                <div className="hero-gallery">
+                    {[featured3DProduct, pekKilang, pekKeluarga, tshirt].filter(Boolean).map((p, i) => (
+                        <figure key={i} className="glass-photo aspect-[4/3] cursor-pointer group" onClick={() => handleTabAddToCart(p, 1)} title={`Tambah ${p.ad} ke troli`}>
+                            <img src={p.resimUrl} alt={p.ad} loading="lazy" />
+                            <figcaption className="absolute bottom-0 left-0 right-0 z-10 p-3 flex items-center justify-between gap-2">
+                                <span className="text-xs font-bold text-white truncate">{p.ad}</span>
+                                <span className="text-xs font-black text-amber-400 font-mono shrink-0">RM {Number(p.indirimliFiyat || p.fiyat || 0).toFixed(2)}</span>
+                            </figcaption>
+                        </figure>
+                    ))}
+                </div>
+            </section>
+
             {/* ── 3. INFINITE CUSTOMER TRUST & FACTORY MARQUEE ── */}
             <section className="py-8 border-y border-white/10 bg-black/40 relative overflow-hidden">
                 <div className="flex overflow-x-hidden space-x-10 py-2 [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]">
@@ -233,7 +250,7 @@ export function EnterpriseHomePage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
                     {/* Card 1: 35% Savings */}
-                    <div className="md:col-span-7 p-8 rounded-3xl bg-gradient-to-br from-white/[0.05] to-transparent border border-white/10 hover:border-emerald-500/40 transition duration-300 relative overflow-hidden group">
+                    <div className="md:col-span-7 p-8 rounded-3xl glass-panel hover:border-emerald-500/40 transition duration-300 relative overflow-hidden group">
                         <div className="flex items-center gap-3 mb-6">
                             <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
                                 <Sparkles className="w-6 h-6" />
@@ -260,7 +277,7 @@ export function EnterpriseHomePage() {
                     </div>
 
                     {/* Card 2: Fresh Daily */}
-                    <div className="md:col-span-5 p-8 rounded-3xl bg-gradient-to-br from-white/[0.05] to-transparent border border-white/10 hover:border-emerald-500/40 transition duration-300 relative overflow-hidden group">
+                    <div className="md:col-span-5 p-8 rounded-3xl glass-panel hover:border-emerald-500/40 transition duration-300 relative overflow-hidden group">
                         <div className="flex items-center gap-3 mb-6">
                             <div className="p-3 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
                                 <Clock className="w-6 h-6" />
@@ -282,7 +299,7 @@ export function EnterpriseHomePage() {
                     </div>
 
                     {/* Card 3: Fast Packing */}
-                    <div className="md:col-span-5 p-8 rounded-3xl bg-gradient-to-br from-white/[0.05] to-transparent border border-white/10 hover:border-emerald-500/40 transition duration-300 relative overflow-hidden group">
+                    <div className="md:col-span-5 p-8 rounded-3xl glass-panel hover:border-emerald-500/40 transition duration-300 relative overflow-hidden group">
                         <div className="flex items-center gap-3 mb-6">
                             <div className="p-3 rounded-2xl bg-white/10 border border-white/20 text-white">
                                 <PackageCheck className="w-6 h-6" />
@@ -304,7 +321,7 @@ export function EnterpriseHomePage() {
                     </div>
 
                     {/* Card 4: Halal & Family Favorite */}
-                    <div className="md:col-span-7 p-8 rounded-3xl bg-gradient-to-br from-white/[0.05] to-transparent border border-white/10 hover:border-emerald-500/40 transition duration-300 relative overflow-hidden group">
+                    <div className="md:col-span-7 p-8 rounded-3xl glass-panel hover:border-emerald-500/40 transition duration-300 relative overflow-hidden group">
                         <div className="flex items-center gap-3 mb-6">
                             <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400">
                                 <ThumbsUp className="w-6 h-6" />
@@ -342,7 +359,7 @@ export function EnterpriseHomePage() {
             <TikTokVideoShowcase products={products} />
 
             {/* ── 6. MODULAR PRODUCT SWITCHER ("PILIH MENGIKUT KEPERLUAN ANDA") ── */}
-            <section className="py-24 border-t border-white/10 bg-[#03080a] relative">
+            <section className="py-24 border-t border-white/10 relative">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center max-w-3xl mx-auto mb-12">
                         <span className="text-xs font-mono uppercase tracking-widest text-emerald-400 block mb-2">
@@ -396,7 +413,7 @@ export function EnterpriseHomePage() {
                     </div>
 
                     {/* Tab Card Body */}
-                    <div className="max-w-4xl mx-auto rounded-3xl bg-[#060c0f] border border-white/15 p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+                    <div className="max-w-4xl mx-auto rounded-3xl glass-panel-strong p-6 sm:p-10 relative overflow-hidden">
                         {/* Tab 1: Pek Kilang Special */}
                         {activeTab === 'pek-kilang' && (
                             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center animate-fade-in">

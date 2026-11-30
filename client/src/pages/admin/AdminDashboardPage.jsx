@@ -34,20 +34,15 @@ import {
     Download,
     Link2,
     CheckCircle2,
-    Key,
-    Lock,
     Image as ImageIcon,
     Images,
     Phone,
-    Send,
-    Check,
     Menu,
     MessageCircle,
     Clock3,
     Boxes,
     Sparkles,
     ChevronRight,
-    SlidersHorizontal,
     Share2,
     PhoneCall,
     Palette,
@@ -56,7 +51,6 @@ import {
     Star,
     Tag,
     Minus,
-    Gift,
     Clipboard,
     Palmtree,
     MapPin,
@@ -188,19 +182,6 @@ export function AdminDashboardPage() {
         aktif: true,
         note: ''
     });
-
-    // State Keselamatan Pentadbir: Tukar PIN
-    const [pinForm, setPinForm] = useState({ currentPin: '', newPin: '', confirmPin: '' });
-    const [isChangingPin, setIsChangingPin] = useState(false);
-    const [pinFeedback, setPinFeedback] = useState({ type: '', message: '' });
-
-    // State Keselamatan Pentadbir: Tukar E-mel dengan Verifikasi OTP
-    const [emailStep, setEmailStep] = useState(1);
-    const [newEmailInput, setNewEmailInput] = useState('');
-    const [emailOtpInput, setEmailOtpInput] = useState('');
-    const [isRequestingOtp, setIsRequestingOtp] = useState(false);
-    const [isVerifyingEmail, setIsVerifyingEmail] = useState(false);
-    const [emailFeedback, setEmailFeedback] = useState({ type: '', message: '' });
 
     // State Modul Lanjutan Baharu
     const [trajectoryData, setTrajectoryData] = useState(null);
@@ -712,18 +693,7 @@ export function AdminDashboardPage() {
         }
     };
 
-    // Pengendali Pesanan Pantas
-    const handleQuickUpdateOrderStatus = async (orderId, newStatus) => {
-        try {
-            await api.put(`/api/v1/admin/orders/${orderId}`, { durum: newStatus });
-            showNotif('Status pesanan berjaya dikemas kini!');
-            loadAllData();
-        } catch (err) {
-            console.error('Ralat kemas kini status pesanan:', err);
-            alert(err.response?.data?.errorMessage || 'Gagal mengemas kini status pesanan.');
-        }
-    };
-
+    // Pengendali Padam Pesanan
     const handleDeleteOrder = async (orderId, orderNum) => {
         if (window.confirm(`Adakah anda pasti ingin memadam pesanan #${orderNum}? Tindakan ini kekal.`)) {
             try {
@@ -945,82 +915,6 @@ export function AdminDashboardPage() {
         } catch (error) {
             console.error('Ralat simpan tetapan:', error);
             alert(error.response?.data?.errorMessage || 'Gagal menyimpan tetapan kedai.');
-        }
-    };
-
-    // Pengendali Tukar PIN Pentadbir
-    const handleChangePin = async (e) => {
-        e.preventDefault();
-        setPinFeedback({ type: '', message: '' });
-        if (!pinForm.newPin || pinForm.newPin.length < 6) {
-            setPinFeedback({ type: 'error', message: 'PIN baharu mesti sekurang-kurangnya 6 angka/aksara.' });
-            return;
-        }
-        if (pinForm.newPin !== pinForm.confirmPin) {
-            setPinFeedback({ type: 'error', message: 'Sahkan PIN tidak sepadan dengan PIN baharu.' });
-            return;
-        }
-        try {
-            setIsChangingPin(true);
-            const res = await api.post('/api/v1/admin/change-pin', {
-                currentPin: pinForm.currentPin,
-                newPin: pinForm.newPin
-            });
-            setPinFeedback({ type: 'success', message: res.data.message || 'PIN keselamatan berjaya dikemas kini!' });
-            setPinForm({ currentPin: '', newPin: '', confirmPin: '' });
-            showNotif('PIN keselamatan pentadbir berjaya dikemas kini!');
-        } catch (err) {
-            setPinFeedback({ type: 'error', message: err.response?.data?.errorMessage || 'Gagal mengemas kini PIN. Sila semak PIN semasa.' });
-        } finally {
-            setIsChangingPin(false);
-        }
-    };
-
-    // Pengendali Permohonan Tukar E-mel Pentadbir (OTP)
-    const handleRequestEmailOtp = async (e) => {
-        e?.preventDefault();
-        setEmailFeedback({ type: '', message: '' });
-        if (!newEmailInput || !newEmailInput.includes('@')) {
-            setEmailFeedback({ type: 'error', message: 'Sila masukkan format alamat e-mel yang sah.' });
-            return;
-        }
-        try {
-            setIsRequestingOtp(true);
-            const res = await api.post('/api/v1/admin/request-email-change', { newEmail: newEmailInput });
-            setEmailFeedback({ type: 'success', message: res.data.message || `Kod OTP 6-digit dihantar ke ${newEmailInput}.` });
-            setEmailStep(2);
-        } catch (err) {
-            setEmailFeedback({ type: 'error', message: err.response?.data?.errorMessage || 'Gagal menghantar kod pengesahan e-mel.' });
-        } finally {
-            setIsRequestingOtp(false);
-        }
-    };
-
-    // Pengendali Sahkan & Selesai Tukar E-mel Pentadbir
-    const handleVerifyEmailChange = async (e) => {
-        e?.preventDefault();
-        setEmailFeedback({ type: '', message: '' });
-        if (!emailOtpInput || emailOtpInput.length !== 6) {
-            setEmailFeedback({ type: 'error', message: 'Sila masukkan kod OTP 6-digit yang lengkap.' });
-            return;
-        }
-        try {
-            setIsVerifyingEmail(true);
-            const res = await api.post('/api/v1/admin/verify-email-change', {
-                newEmail: newEmailInput,
-                otp: emailOtpInput
-            });
-            setEmailFeedback({ type: 'success', message: res.data.message || 'E-mel rasmi pentadbir berjaya disahkan & dikemas kini!' });
-            setSettings(prev => ({ ...prev, email: newEmailInput }));
-            showNotif(`E-mel rasmi pentadbir berjaya ditukar ke ${newEmailInput}!`);
-            setEmailStep(1);
-            setNewEmailInput('');
-            setEmailOtpInput('');
-            loadAllData();
-        } catch (err) {
-            setEmailFeedback({ type: 'error', message: err.response?.data?.errorMessage || 'Kod OTP salah atau telah tamat tempoh.' });
-        } finally {
-            setIsVerifyingEmail(false);
         }
     };
 
@@ -2693,19 +2587,6 @@ export function AdminDashboardPage() {
                                                                 </span>
                                                             );
                                                         })()}
-                                                        <select
-                                                            value={order.durum || 'BEKLEMEDE'}
-                                                            onChange={(e) => handleQuickUpdateOrderStatus(order.id, e.target.value)}
-                                                            className="mt-1.5 text-[11px] bg-slate-950 border border-slate-800 hover:border-slate-700 text-slate-300 rounded-lg px-2 py-1 block w-full focus:outline-none focus:border-amber-500 cursor-pointer font-medium"
-                                                            title="Tukar Status Pesanan Pantas"
-                                                        >
-                                                            <option value="BEKLEMEDE">⏳ Menunggu Bayaran</option>
-                                                            <option value="ODENDI">✓ Dibayar (Proses)</option>
-                                                            <option value="HAZIRLANIYOR">📦 Sedang Bungkus</option>
-                                                            <option value="KARGOLANDI">🚚 Telah Dipos</option>
-                                                            <option value="TESLIM_EDILDI">🎉 Selesai</option>
-                                                            <option value="IPTAL_EDILDI">❌ Dibatalkan</option>
-                                                        </select>
                                                     </td>
                                                     <td className="p-4 text-right">
                                                         <div className="flex items-center justify-end gap-1.5">
@@ -2852,25 +2733,23 @@ export function AdminDashboardPage() {
                                             </div>
                                         </div>
 
-                                        {/* Dropdown Tukar Status Pantas (Full-Width Mobile) */}
-                                        <div>
-                                            <label className="text-[10px] font-bold text-slate-400 uppercase block mb-1">Kemas Kini Status:</label>
-                                            <select
-                                                value={order.durum || 'BEKLEMEDE'}
-                                                onChange={(e) => handleQuickUpdateOrderStatus(order.id, e.target.value)}
-                                                className="w-full text-xs bg-slate-950 border border-slate-800 text-slate-200 rounded-xl px-3 py-2 font-bold focus:outline-none focus:border-amber-500 cursor-pointer"
-                                            >
-                                                <option value="BEKLEMEDE">⏳ Menunggu Bayaran</option>
-                                                <option value="ODENDI">✓ Dibayar (Proses)</option>
-                                                <option value="HAZIRLANIYOR">📦 Sedang Bungkus</option>
-                                                <option value="KARGOLANDI">🚚 Telah Dipos</option>
-                                                <option value="TESLIM_EDILDI">🎉 Selesai Dihantar</option>
-                                                <option value="IPTAL_EDILDI">❌ Dibatalkan</option>
-                                            </select>
-                                        </div>
+                                        {/* Tukar Status — pindah ke drawer Urus */}
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                setSelectedOrder(order);
+                                                setOrderStatus(order.durum || 'BEKLEMEDE');
+                                                setTrackingNumber(order.kargoTakipNo || '');
+                                                setCourierName(order.kargoFirmasi || 'J&T Express');
+                                            }}
+                                            className="w-full py-2.5 glass-input rounded-xl text-xs font-bold text-slate-200 flex items-center justify-center gap-2 cursor-pointer"
+                                        >
+                                            <Edit2 size={13} />
+                                            Urus Status & Tracking
+                                        </button>
 
                                         {/* Butang Tindakan Baris Bawah */}
-                                        <div className="grid grid-cols-4 gap-2 pt-2 border-t border-slate-800">
+                                        <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/10">
                                             <button
                                                 type="button"
                                                 onClick={() => handleCopyOrderInfo(order)}
@@ -3299,178 +3178,6 @@ export function AdminDashboardPage() {
                         </div>
 
                         {/* 1. SEKSYEN KESELAMATAN & LOG MASUK PENTADBIR */}
-                        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 space-y-6 shadow-xl">
-                            <div className="flex items-center justify-between border-b border-slate-800 pb-4">
-                                <div className="flex items-center gap-3">
-                                    <div className="p-2.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-xl">
-                                        <ShieldCheck size={22} />
-                                    </div>
-                                    <div>
-                                        <h2 className="text-lg font-bold text-white">Keselamatan Pentadbir (Cloudflare Ecosystem)</h2>
-                                        <p className="text-xs text-slate-400">Pengurusan PIN sulit dan pengesahan e-mel pentadbir dengan verifikasi OTP.</p>
-                                    </div>
-                                </div>
-                                <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold rounded-full">
-                                    <Check size={12} /> Dilindungi Cloudflare Turnstile
-                                </span>
-                            </div>
-
-                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                                {/* A. Tukar PIN Keselamatan Pentadbir */}
-                                <form onSubmit={handleChangePin} className="glass-panel border border-slate-800 rounded-xl p-5 space-y-4">
-                                    <h3 className="text-sm font-bold text-amber-400 flex items-center gap-2">
-                                        <Key size={16} /> Tukar PIN Keselamatan Pentadbir
-                                    </h3>
-                                    <p className="text-xs text-slate-400">
-                                        PIN ini digunakan sebagai laluan keselamatan sulit sekiranya anda tidak mengakses e-mel OTP.
-                                    </p>
-
-                                    <div>
-                                        <label className="block text-xs font-bold text-slate-300 mb-1.5">PIN Semasa</label>
-                                        <input
-                                            type="password"
-                                            required
-                                            placeholder="••••"
-                                            value={pinForm.currentPin}
-                                            onChange={(e) => setPinForm({ ...pinForm, currentPin: e.target.value })}
-                                            className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-white text-sm focus:border-amber-500 focus:outline-none"
-                                        />
-                                    </div>
-
-                                    <div className="grid grid-cols-2 gap-3">
-                                        <div>
-                                            <label className="block text-xs font-bold text-slate-300 mb-1.5">PIN Baharu</label>
-                                            <input
-                                                type="password"
-                                                required
-                                                placeholder="Minima 4 angka"
-                                                value={pinForm.newPin}
-                                                onChange={(e) => setPinForm({ ...pinForm, newPin: e.target.value })}
-                                                className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-white text-sm focus:border-amber-500 focus:outline-none"
-                                            />
-                                        </div>
-                                        <div>
-                                            <label className="block text-xs font-bold text-slate-300 mb-1.5">Sahkan PIN</label>
-                                            <input
-                                                type="password"
-                                                required
-                                                placeholder="Ulang PIN"
-                                                value={pinForm.confirmPin}
-                                                onChange={(e) => setPinForm({ ...pinForm, confirmPin: e.target.value })}
-                                                className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-white text-sm focus:border-amber-500 focus:outline-none"
-                                            />
-                                        </div>
-                                    </div>
-
-                                    {pinFeedback.message && (
-                                        <div className={`p-3 rounded-xl text-xs font-bold flex items-center gap-2 ${pinFeedback.type === 'success' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-red-500/10 text-red-400 border border-red-500/20'}`}>
-                                            {pinFeedback.type === 'success' ? <CheckCircle2 size={16} /> : <AlertTriangle size={16} />}
-                                            <span>{pinFeedback.message}</span>
-                                        </div>
-                                    )}
-
-                                    <button
-                                        type="submit"
-                                        disabled={isChangingPin}
-                                        className="w-full py-2.5 bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-slate-950 font-bold rounded-xl text-xs flex items-center justify-center gap-2 cursor-pointer transition shadow-md"
-                                    >
-                                        {isChangingPin ? <Loader2 size={14} className="animate-spin" /> : <Lock size={14} />}
-                                        <span>Kemas Kini PIN Pentadbir</span>
-                                    </button>
-                                </form>
-
-                                {/* B. Tukar E-mel Pentadbir dengan Verifikasi E-mel */}
-                                <div className="glass-panel border border-slate-800 rounded-xl p-5 space-y-4">
-                                    <h3 className="text-sm font-bold text-amber-400 flex items-center gap-2">
-                                        <Mail size={16} /> Tukar E-mel Pentadbir (Dengan OTP)
-                                    </h3>
-                                    <p className="text-xs text-slate-400">
-                                        E-mel ini digunakan untuk menerima kod log masuk OTP tanpa kata laluan.
-                                    </p>
-
-                                    <div className="p-3 bg-slate-900 border border-slate-800 rounded-xl">
-                                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">E-mel Pentadbir Semasa:</span>
-                                        <span className="text-sm font-black text-amber-400 font-mono break-all">{settings.email}</span>
-                                    </div>
-
-                                    {emailStep === 1 ? (
-                                        <form onSubmit={handleRequestEmailOtp} className="space-y-3">
-                                            <div>
-                                                <label className="block text-xs font-bold text-slate-300 mb-1.5">Alamat E-mel Baharu</label>
-                                                <input
-                                                    type="email"
-                                                    required
-                                                    placeholder="contoh@gmail.com"
-                                                    value={newEmailInput}
-                                                    onChange={(e) => setNewEmailInput(e.target.value)}
-                                                    className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-white text-sm focus:border-amber-500 focus:outline-none"
-                                                />
-                                            </div>
-
-                                            {emailFeedback.message && (
-                                                <div className={`p-3 rounded-xl text-xs font-bold flex items-center gap-2 ${emailFeedback.type === 'success' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-red-500/10 text-red-400 border border-red-500/20'}`}>
-                                                    {emailFeedback.type === 'success' ? <CheckCircle2 size={16} /> : <AlertTriangle size={16} />}
-                                                    <span>{emailFeedback.message}</span>
-                                                </div>
-                                            )}
-
-                                            <button
-                                                type="submit"
-                                                disabled={isRequestingOtp || !newEmailInput}
-                                                className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-2 cursor-pointer transition shadow-md"
-                                            >
-                                                {isRequestingOtp ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />}
-                                                <span>Hantar Kod Verifikasi (OTP)</span>
-                                            </button>
-                                        </form>
-                                    ) : (
-                                        <form onSubmit={handleVerifyEmailChange} className="space-y-3 animate-in fade-in">
-                                            <div className="p-2.5 bg-blue-500/10 border border-blue-500/20 rounded-xl text-xs text-blue-300">
-                                                Kod OTP telah dihantar ke <strong>{newEmailInput}</strong>. Sila semak peti masuk anda.
-                                            </div>
-                                            <div>
-                                                <label className="block text-xs font-bold text-slate-300 mb-1.5">Kod OTP 6-Digit</label>
-                                                <input
-                                                    type="text"
-                                                    required
-                                                    maxLength={6}
-                                                    placeholder="123456"
-                                                    value={emailOtpInput}
-                                                    onChange={(e) => setEmailOtpInput(e.target.value.replace(/\D/g, ''))}
-                                                    className="w-full text-center tracking-widest text-lg font-mono font-bold px-3.5 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-amber-400 focus:border-amber-500 focus:outline-none"
-                                                />
-                                            </div>
-
-                                            {emailFeedback.message && (
-                                                <div className={`p-3 rounded-xl text-xs font-bold flex items-center gap-2 ${emailFeedback.type === 'success' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-red-500/10 text-red-400 border border-red-500/20'}`}>
-                                                    {emailFeedback.type === 'success' ? <CheckCircle2 size={16} /> : <AlertTriangle size={16} />}
-                                                    <span>{emailFeedback.message}</span>
-                                                </div>
-                                            )}
-
-                                            <div className="flex gap-2">
-                                                <button
-                                                    type="button"
-                                                    onClick={() => setEmailStep(1)}
-                                                    className="px-3 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-xl text-xs cursor-pointer"
-                                                >
-                                                    Batal
-                                                </button>
-                                                <button
-                                                    type="submit"
-                                                    disabled={isVerifyingEmail || emailOtpInput.length !== 6}
-                                                    className="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-2 cursor-pointer transition shadow-md"
-                                                >
-                                                    {isVerifyingEmail ? <Loader2 size={14} className="animate-spin" /> : <CheckCircle2 size={14} />}
-                                                    <span>Sahkan & Kemas Kini E-mel</span>
-                                                </button>
-                                            </div>
-                                        </form>
-                                    )}
-                                </div>
-                            </div>
-                        </div>
-
                         {/* 2. SEKSYEN IDENTITI VISUAL (LOGO HOMEPAGE & FAVICON) */}
                         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 space-y-6 shadow-xl">
                             <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
@@ -4373,18 +4080,38 @@ export function AdminDashboardPage() {
 
             {/* Modal Urus Pesanan */}
             {selectedOrder && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs">
-                    <div className="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-lg p-6 md:p-8 animate-in zoom-in-95">
-                        <div className="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
+                <div className="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-sm" onClick={() => setSelectedOrder(null)}>
+                    <div
+                        className="glass-panel-strong h-full w-full max-w-md p-6 md:p-8 overflow-y-auto animate-in slide-in-from-right duration-300"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div className="flex items-start justify-between pb-4 border-b border-white/10 mb-6">
                             <div>
                                 <h3 className="text-xl font-bold text-white font-mono">Urus Pesanan #{selectedOrder.siparisNumarasi || selectedOrder.siparisNo}</h3>
                                 <p className="text-xs text-slate-400 mt-0.5">
-                                    Pembeli: {selectedOrder.aliciAdSoyad || selectedOrder.misafirBilgi?.ad} ({selectedOrder.aliciTelefon || selectedOrder.misafirBilgi?.telefon})
+                                    {selectedOrder.aliciAdSoyad || selectedOrder.misafirBilgi?.ad || `${selectedOrder.ad || ''} ${selectedOrder.soyad || ''}`.trim()} ({selectedOrder.aliciTelefon || selectedOrder.misafirBilgi?.telefon || selectedOrder.telefon || '-'})
                                 </p>
                             </div>
-                            <button onClick={() => setSelectedOrder(null)} className="text-slate-400 hover:text-white cursor-pointer">
-                                <X size={20} />
+                            <button onClick={() => setSelectedOrder(null)} className="p-2 glass-subtle rounded-xl text-slate-300 hover:text-white cursor-pointer" title="Tutup">
+                                <X size={18} />
                             </button>
+                        </div>
+
+                        {/* Ringkasan Pesanan */}
+                        <div className="glass-panel rounded-2xl p-4 mb-5 space-y-2 text-sm">
+                            <div className="flex items-center justify-between">
+                                <span className="text-xs text-slate-400">Jumlah</span>
+                                <span className="font-black text-amber-400 font-mono text-lg">RM {Number(selectedOrder.toplamTutar || 0).toFixed(2)}</span>
+                            </div>
+                            <div className="flex items-center justify-between text-xs">
+                                <span className="text-slate-400">Status semasa</span>
+                                <span className="font-bold text-white">{(getStatusBadge(selectedOrder.durum) || {}).label || selectedOrder.durum}</span>
+                            </div>
+                            {(selectedOrder.items || selectedOrder.kalemler || []).slice(0, 4).map((it, i) => (
+                                <div key={i} className="text-[11px] text-slate-400 border-t border-white/5 pt-1.5">
+                                    {it.quantity || it.miktar || 1}× {it.name || it.ad || it.urunAdSnapshot || 'Item'}
+                                </div>
+                            ))}
                         </div>
 
                         <div className="space-y-4 text-sm">
@@ -4393,7 +4120,7 @@ export function AdminDashboardPage() {
                                 <select
                                     value={orderStatus}
                                     onChange={(e) => setOrderStatus(e.target.value)}
-                                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white font-bold"
+                                    className="w-full px-3.5 py-2.5 glass-input rounded-xl text-white font-bold cursor-pointer"
                                 >
                                     <option value="BEKLEMEDE">Menunggu Bayaran (Pending)</option>
                                     <option value="HAZIRLANIYOR">Sedang Dibungkus (Preparing)</option>
@@ -4408,7 +4135,7 @@ export function AdminDashboardPage() {
                                 <select
                                     value={courierName}
                                     onChange={(e) => setCourierName(e.target.value)}
-                                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white font-bold"
+                                    className="w-full px-3.5 py-2.5 glass-input rounded-xl text-white font-bold cursor-pointer"
                                 >
                                     <option value="J&T Express">J&T Express</option>
                                     <option value="Pos Laju">Pos Laju Malaysia</option>
@@ -4424,7 +4151,7 @@ export function AdminDashboardPage() {
                                     value={trackingNumber}
                                     onChange={(e) => setTrackingNumber(e.target.value)}
                                     placeholder="Cth: JNT827361928MY"
-                                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white font-mono focus:outline-none focus:border-amber-500"
+                                    className="w-full px-3.5 py-2.5 glass-input rounded-xl text-white font-mono"
                                 />
                                 <p className="text-[11px] text-slate-400 mt-1">
                                     Nombor ini akan dipaparkan serta-merta apabila pelanggan menyemak di halaman Jejak Pesanan.
@@ -4451,11 +4178,36 @@ export function AdminDashboardPage() {
                                 </button>
                             </div>
 
-                            <div className="flex justify-end gap-3 pt-4 border-t border-slate-800 mt-6">
+                            {/* Aksi pantas */}
+                            <div className="grid grid-cols-3 gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => handleCopyOrderInfo(selectedOrder)}
+                                    className="flex flex-col items-center gap-1 py-2.5 glass-subtle hover:bg-white/10 rounded-xl text-[10px] font-bold text-slate-300 cursor-pointer"
+                                >
+                                    <Clipboard size={14} /> Salin Info
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => { setPrintingOrder(selectedOrder); setSelectedOrder(null); }}
+                                    className="flex flex-col items-center gap-1 py-2.5 bg-blue-600/15 hover:bg-blue-600/25 border border-blue-500/25 rounded-xl text-[10px] font-bold text-blue-300 cursor-pointer"
+                                >
+                                    <Printer size={14} /> Slip Pos
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => { handleDeleteOrder(selectedOrder.id, selectedOrder.siparisNumarasi || selectedOrder.siparisNo); setSelectedOrder(null); }}
+                                    className="flex flex-col items-center gap-1 py-2.5 bg-red-600/15 hover:bg-red-600/25 border border-red-500/25 rounded-xl text-[10px] font-bold text-red-400 cursor-pointer"
+                                >
+                                    <Trash2 size={14} /> Padam
+                                </button>
+                            </div>
+
+                            <div className="flex justify-end gap-3 pt-4 border-t border-white/10 mt-6">
                                 <button
                                     type="button"
                                     onClick={() => setSelectedOrder(null)}
-                                    className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl font-bold cursor-pointer"
+                                    className="px-4 py-2.5 glass-subtle hover:bg-white/10 text-slate-300 rounded-xl font-bold cursor-pointer"
                                 >
                                     Batal
                                 </button>

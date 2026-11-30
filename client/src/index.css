@@ -1404,3 +1404,77 @@ html[data-dino-mode="light"] .from-white\/\[0\.05\],
         background: rgba(15, 23, 42, 0.92);
     }
 }
+
+/* ============================================================================
+   HOMEPAGE GLASSMORPHISM — berorientasikan gambar (gaya workbench editorial)
+   ============================================================================ */
+.home-orbs {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+.home-orbs::before,
+.home-orbs::after,
+.home-orbs .orb-3 {
+    content: "";
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(130px);
+    opacity: 0.16;
+}
+.home-orbs::before {
+    width: 640px; height: 640px;
+    top: -180px; left: -160px;
+    background: radial-gradient(circle, #10b981, transparent 70%);
+}
+.home-orbs::after {
+    width: 560px; height: 560px;
+    top: 30%; right: -200px;
+    background: radial-gradient(circle, #f59e0b, transparent 70%);
+}
+.home-orbs .orb-3 {
+    width: 700px; height: 700px;
+    bottom: -240px; left: 25%;
+    background: radial-gradient(circle, #3b82f6, transparent 70%);
+}
+
+/* Panel gambar kaca (galeri & bento berimej) */
+.glass-photo {
+    position: relative;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    background: rgba(255, 255, 255, 0.04);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+}
+.glass-photo img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+.glass-photo:hover img { transform: scale(1.05); }
+.glass-photo::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(2, 6, 12, 0.65), transparent 55%);
+    pointer-events: none;
+}
+
+/* Strip galeri hero */
+.hero-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.9rem;
+}
+@media (max-width: 640px) {
+    .hero-gallery { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-orbs::before, .home-orbs::after, .home-orbs .orb-3 { display: none; }
+    .glass-photo img { transition: none; }
+}
