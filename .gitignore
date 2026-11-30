@@ -117,3 +117,4 @@ PayTR Direkt API/
 
 # Generated Prisma client (npm run generate)
 api/src/generated/
+.tmp-ref/
