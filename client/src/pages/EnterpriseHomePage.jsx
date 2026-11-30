@@ -142,98 +142,75 @@ export function EnterpriseHomePage() {
             />
 
 
-            {/* ── 2. HERO PARALLAX BERIMEJ (gaya Kasihku) — fullscreen, teks + item overlay ── */}
-            <section className="relative min-h-[92svh] sm:min-h-[88vh] flex items-center overflow-hidden">
-                {/* Latar imej parallax berlapis */}
-                <div className="hero-parallax-wrap">
-                    <img
-                        src={v2.heroImage || featured3DProduct.resimUrl}
-                        alt=""
-                        aria-hidden="true"
-                        className="hero-parallax-img"
-                        loading="eager"
-                    />
-                    {/* Vignette gelap untuk keterbacaan teks (lebih gelap bawah) */}
-                    <div className="hero-parallax-shade"></div>
-                </div>
-
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-16 pb-10 md:pt-28 md:pb-20">
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                        {/* Left Column: Editorial Headline & Value Proposition */}
-                        <div className="lg:col-span-7 text-left space-y-6">
-                            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/15 text-xs font-mono text-white/80 backdrop-blur-md">
-                                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                                <span className="text-emerald-400 font-semibold">{heroBadge}</span>
-                            </div>
-
-                            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.12]">
-                                {heroHeadline}
-                            </h1>
-
-                            <p className="text-base sm:text-lg text-white/70 max-w-xl font-normal leading-relaxed">
-                                {heroSubtitle}
-                            </p>
-
-                            <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
-                                <button
-                                    onClick={() => handleTabAddToCart(featured3DProduct, 1)}
-                                    className="px-8 py-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-sm tracking-wide flex items-center justify-center gap-2.5 transition duration-200 shadow-[0_0_35px_rgba(16,185,129,0.4)] sm:hover:scale-105 cursor-pointer"
-                                >
-                                    <ShoppingBag className="w-4 h-4 fill-black" />
-                                    <span>{ctaPrimary || `Beli ${featured3DProduct.ad} (RM ${(featured3DProduct.indirimliFiyat || featured3DProduct.fiyat)?.toFixed(2)})`}</span>
-                                </button>
-
-                                <button
-                                    onClick={() => navigate('/kedai')}
-                                    className="px-8 py-4 rounded-full bg-white/[0.05] hover:bg-white/10 text-white font-semibold text-sm border border-white/15 hover:border-white/30 backdrop-blur-md flex items-center justify-center gap-2 transition duration-200 cursor-pointer"
-                                >
-                                    <span>Lihat Semua Produk</span>
-                                    <ArrowRight className="w-4 h-4 text-emerald-400" />
-                                </button>
-                            </div>
-
-                            {/* Trust Badges Bar */}
-                            <div className="pt-6 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4 text-xs font-mono text-white/70">
-                                <div className="flex items-center gap-2">
-                                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                                    <span>100% Halal Diperakui</span>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                    <Truck className="w-4 h-4 text-emerald-400 shrink-0" />
-                                    <span>Pos 24-48 Jam Kurier</span>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                    <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-                                    <span>Jaminan Wang Dikembalikan</span>
-                                </div>
-                            </div>
-                        </div>
+            {/* ── 2. HERO GAYA KASIHU — latar cerah, teks tengah besar, gambar produk bawah ── */}
+            <section className="v5kk-hero">
+                <div className="v5kk-hero__copy">
+                    <div className="v5kk-kicker v5kk-rise">
+                        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span>{heroBadge}</span>
                     </div>
 
-                    {/* ITEM KAD DALAM HERO — produk featured terapung (gaya Kasihku) */}
-                    <div className="mt-10 md:mt-14 max-w-md ml-0 lg:ml-auto">
-                        <div className="glass-panel-strong rounded-3xl p-4 sm:p-5 flex items-center gap-4">
-                            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden shrink-0 bg-black/40 border border-white/10">
-                                <img src={featured3DProduct.resimUrl} alt={featured3DProduct.ad} className="w-full h-full object-cover" loading="eager" />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                                <span className="text-[9px] font-mono font-black uppercase tracking-widest text-amber-400 block">
-                                    {discountText} • Pilihan Pembeli
-                                </span>
-                                <h3 className="text-sm sm:text-base font-extrabold text-white truncate mt-0.5">{featured3DProduct.ad}</h3>
-                                <div className="flex items-baseline gap-2 mt-0.5">
-                                    <span className="text-lg sm:text-xl font-black text-emerald-400 font-mono">RM {Number(featured3DProduct.indirimliFiyat || featured3DProduct.fiyat || 0).toFixed(2)}</span>
-                                    <span className="text-xs text-white/40 line-through font-mono">RM {Number(featured3DProduct.fiyat || 0).toFixed(2)}</span>
-                                </div>
-                            </div>
-                            <button
-                                onClick={() => handleTabAddToCart(featured3DProduct, 1)}
-                                className="p-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black transition active:scale-95 shrink-0 cursor-pointer"
-                                title="Tambah ke troli"
-                            >
-                                <ShoppingBag className="w-5 h-5 fill-black" />
-                            </button>
+                    <h1 className="v5kk-hero__title v5kk-rise v5kk-d1">
+                        {heroHeadline.split(' ').map((w, i) =>
+                            i === heroHeadline.split(' ').length - 1
+                                ? <span key={i} className="v5kk-script">{w}</span>
+                                : `${w} `
+                        )}
+                    </h1>
+
+                    <p className="v5kk-hero__sub v5kk-rise v5kk-d2">{heroSubtitle}</p>
+
+                    <div className="v5kk-btns v5kk-rise v5kk-d3">
+                        <button
+                            onClick={() => handleTabAddToCart(featured3DProduct, 1)}
+                            className="v5kk-btn v5kk-btn--primary cursor-pointer"
+                        >
+                            <ShoppingBag className="w-4 h-4" />
+                            <span>{ctaPrimary || `Beli ${featured3DProduct.ad}`}</span>
+                        </button>
+                        <button
+                            onClick={() => navigate('/kedai')}
+                            className="v5kk-btn v5kk-btn--ghost cursor-pointer"
+                        >
+                            <span>Lihat Semua Produk</span>
+                            <ArrowRight className="w-4 h-4" />
+                        </button>
+                        <button
+                            onClick={() => navigate('/tentang')}
+                            className="v5kk-btn v5kk-btn--ghost cursor-pointer"
+                        >
+                            <span>Lawatan 3D: Dari kilang ke meja</span>
+                        </button>
+                    </div>
+                </div>
+
+                {/* Gambar produk besar — melimpah sedikit, animasi settle + drift kekal */}
+                <div className="v5kk-hero__photo">
+                    <img
+                        src={v2.heroImage || featured3DProduct.resimUrl}
+                        alt={featured3DProduct.ad}
+                        loading="eager"
+                    />
+                    {/* Kad item terapung atas gambar (gaya Kasihku) */}
+                    <div className="v5kk-floatcard">
+                        <div className="v5kk-floatcard__img">
+                            <img src={featured3DProduct.resimUrl} alt="" loading="lazy" />
                         </div>
+                        <div className="flex-1 min-w-0 text-left">
+                            <span className="text-[9px] font-mono font-black uppercase tracking-widest text-amber-600 block">{discountText} • Pilihan Pembeli</span>
+                            <h3 className="text-sm sm:text-base font-extrabold text-slate-900 truncate">{featured3DProduct.ad}</h3>
+                            <div className="flex items-baseline gap-2">
+                                <span className="text-lg font-black text-emerald-600 font-mono">RM {Number(featured3DProduct.indirimliFiyat || featured3DProduct.fiyat || 0).toFixed(2)}</span>
+                                <span className="text-xs text-slate-400 line-through font-mono">RM {Number(featured3DProduct.fiyat || 0).toFixed(2)}</span>
+                            </div>
+                        </div>
+                        <button
+                            onClick={() => handleTabAddToCart(featured3DProduct, 1)}
+                            className="p-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white transition active:scale-95 shrink-0 cursor-pointer"
+                            title="Tambah ke troli"
+                        >
+                            <ShoppingBag className="w-5 h-5" />
+                        </button>
                     </div>
                 </div>
             </section>
@@ -253,73 +230,57 @@ export function EnterpriseHomePage() {
                 </div>
             </section>
 
-            {/* ── 3. MARQUEE TAGLINE (gaya Kasihku) — besar, tebal, berulang ── */}
-            <section className="py-5 sm:py-7 border-y border-white/10 bg-black/40 relative overflow-hidden">
-                <div className="flex overflow-x-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
-                    {[0, 1].map((copy) => (
-                        <div key={copy} aria-hidden={copy === 1} className="flex items-center space-x-6 sm:space-x-10 animate-[marquee_28s_linear_infinite] shrink-0 font-black text-lg sm:text-2xl md:text-3xl uppercase tracking-tight text-white/90 pr-6 sm:pr-10">
-                            {(v2.marquee || ['100% Halal Jakim', 'Terus Dari Kilang', 'Rangup Dimasak', 'Pos 24-48 Jam', 'Sejak 2020', 'Sentiasa Jadi']).map((t, i) => (
-                                <span key={i} className="flex items-center gap-6 sm:gap-10">
-                                    <span className={i % 3 === 0 ? 'text-emerald-400' : i % 3 === 2 ? 'text-amber-400' : 'text-white/90'}>{t}</span>
-                                    <span className="w-2 h-2 rounded-full bg-emerald-400/60 shrink-0"></span>
-                                </span>
+            {/* ── 3. TICKER BAR (gaya Kasihku — 52px, aksen, teks putih) ── */}
+            <section className="v5kk-ticker">
+                <div className="v5kk-ticker__track">
+                    {[0, 1, 2, 3].map((copy) => (
+                        <div key={copy} aria-hidden={copy > 0} className="v5kk-ticker__seg">
+                            {(v2.marquee || ['Sentiasa Bersamamu', 'Sentiasa Jadi', '100% Halal Jakim', 'Terus Dari Kilang', 'Pos 24-48 Jam', 'Sejak 2020']).map((t, i) => (
+                                <span key={i} className="v5kk-ticker__item">{t} <span className="v5kk-ticker__dot">●</span></span>
                             ))}
                         </div>
                     ))}
                 </div>
             </section>
 
-            {/* ── 3.5 KEPERCAYAAN KAMI (gaya "Our belief" Kasihku) ── */}
-            <section className="relative z-10 py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <span className="text-xs font-mono uppercase tracking-widest text-emerald-400 block mb-4">Kepercayaan Kami</span>
-                <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.15] max-w-4xl mx-auto">
+            {/* ── 3.5 KEPERCAYAAN KAMI (gaya v5-belief Kasihku — latar aksen penuh) ── */}
+            <section className="v5kk-belief">
+                <span className="v5kk-lbl">Kepercayaan Kami</span>
+                <h2 className="v5kk-belief__title">
                     Sentiasa Jadi dengan Mudah. dengan Segar. dengan Halal. dengan Cepat.
-                    <span className="text-emerald-400"> & Sentiasa Juara.</span>
+                    <span className="v5kk-script"> & Sentiasa Juara.</span>
                 </h2>
-                <p className="mt-6 text-base sm:text-lg text-white/60 max-w-2xl mx-auto">
+                <p className="v5kk-belief__lede">
                     {v2.beliefText || "Tiada siapa lahir sebagai pakar. Kami buang teka-teki pembelian berkualiti — anda ambil pujian sahaja."}
                 </p>
             </section>
 
-            {/* ── 3.8 TIGA KATEGORI PRODUK BERGAMBAR (gaya Krispiku/Quicku/Essence Kasihku) ── */}
-            <section className="relative z-10 py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="max-w-2xl mb-12">
-                    <span className="text-xs font-mono uppercase tracking-widest text-amber-400 block mb-2">Pilihan Utama</span>
-                    <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white">Cari Kegemaran Anda</h2>
+            {/* ── 3.8 KATEGORI (gaya v5-cat Kasihku — kad cerah border-left aksen) ── */}
+            <section className="v5kk-cats">
+                <div className="max-w-2xl mb-10">
+                    <span className="v5kk-lbl">Pilihan Utama</span>
+                    <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900">Cari Kegemaran Anda</h2>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    {/* Kategori 1: Pek Kilang */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
                     {(() => {
                         const kats = kategoriV2 || [
-                            {
-                                nama: 'Pek Kilang', tagline: 'Jimat Jadi.', desc: 'Harga terus kilang tanpa orang tengah. Jimat sehingga 35% setiap belian.',
-                                img: pekKilang.resimUrl, slug: '/kedai?filter=featured', aksen: 'emerald'
-                            },
-                            {
-                                nama: 'Pek Keluarga', tagline: 'Bersama Jadi.', desc: 'Saiz besar seisi keluarga — jimat lebih, kongsi lebih.',
-                                img: pekKeluarga.resimUrl, slug: '/kedai', aksen: 'cyan'
-                            },
-                            {
-                                nama: 'Merch Rasmi', tagline: 'Gaya Jadi.', desc: 'T-Shirt cotton sulaman kemas — identiti sebenar DIN\'O.',
-                                img: tshirt.resimUrl, slug: '/kedai', aksen: 'amber'
-                            }
+                            { nama: 'Pek Kilang', tagline: 'Jimat Jadi.', desc: 'Harga terus kilang tanpa orang tengah', img: pekKilang.resimUrl, slug: '/kedai?filter=featured', aksen: 'emerald' },
+                            { nama: 'Pek Keluarga', tagline: 'Bersama Jadi.', desc: 'Saiz besar seisi keluarga, jimat lebih', img: pekKeluarga.resimUrl, slug: '/kedai', aksen: 'cyan' },
+                            { nama: 'Merch Rasmi', tagline: 'Gaya Jadi.', desc: 'T-Shirt cotton sulaman logo DIN\'O', img: tshirt.resimUrl, slug: '/kedai', aksen: 'amber' },
+                            { nama: 'Semua Produk', tagline: 'Semua Jadi.', desc: 'Terokai koleksi penuh kilang', img: featured3DProduct.resimUrl, slug: '/kedai', aksen: 'emerald' }
                         ];
                         return kats.map((k, i) => (
-                            <div key={i} className="glass-photo aspect-[4/5] cursor-pointer group" onClick={() => navigate(k.slug)}>
-                                <img src={k.img} alt={k.nama} loading="lazy" />
-                                <figcaption className="absolute inset-x-0 bottom-0 z-10 p-6 text-left">
-                                    <span className={`text-[10px] font-mono font-black uppercase tracking-widest block mb-1 ${
-                                        k.aksen === 'emerald' ? 'text-emerald-400' : k.aksen === 'cyan' ? 'text-cyan-400' : 'text-amber-400'
-                                    }`}>
-                                        {k.nama} · {k.tagline}
-                                    </span>
-                                    <h3 className="text-xl font-black text-white leading-tight">{k.desc}</h3>
-                                    <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-black text-white/90 group-hover:text-amber-400 transition">
-                                        Terokai <ArrowRight size={13} className="group-hover:translate-x-1 transition" />
-                                    </span>
-                                </figcaption>
-                            </div>
+                            <button key={i} onClick={() => navigate(k.slug)} className={`v5kk-cat v5kk-cat--${k.aksen} cursor-pointer group`}>
+                                <div className="v5kk-cat__img">
+                                    <img src={k.img} alt={k.nama} loading="lazy" />
+                                </div>
+                                <span className="v5kk-cat__txt">
+                                    <b>{k.nama} <em className="v5kk-script">{k.tagline}</em></b>
+                                    <small>{k.desc}</small>
+                                </span>
+                                <span className="v5kk-cat__go">Terokai <ArrowRight size={14} className="group-hover:translate-x-1 transition" /></span>
+                            </button>
                         ));
                     })()}
                 </div>
