@@ -133,8 +133,6 @@ export function EnterpriseHomePage() {
             className="min-h-screen font-sans overflow-x-hidden transition-colors duration-300 relative"
             style={homeStyle}
         >
-            {/* Orb cahaya latar (glassmorphism) */}
-            <div className="home-orbs" aria-hidden="true"><span className="orb-3"></span></div>
             <SEO
                 title="DIN'O EMPIRE | Barangan Premium Terus Dari Kilang Kuala Ketil"
                 description="Beli pek makanan & barangan eksklusif berkualiti tinggi terus dari barisan pengeluaran Kilang Kuala Ketil. Jimat harga tanpa orang tengah, 100% Halal, pos pantas seluruh Malaysia."
@@ -230,59 +228,63 @@ export function EnterpriseHomePage() {
                 </div>
             </section>
 
-            {/* ── 3. TICKER BAR (gaya Kasihku — 52px, aksen, teks putih) ── */}
-            <section className="v5kk-ticker">
-                <div className="v5kk-ticker__track">
+            {/* ── 3. TICKER 52px (klon .v5-ticker Kasihku) ── */}
+            <section className="kk2-ticker">
+                <div className="kk2-ticker__track">
                     {[0, 1, 2, 3].map((copy) => (
-                        <div key={copy} aria-hidden={copy > 0} className="v5kk-ticker__seg">
+                        <div key={copy} aria-hidden={copy > 0} className="kk2-ticker__seg">
                             {(v2.marquee || ['Sentiasa Bersamamu', 'Sentiasa Jadi', '100% Halal Jakim', 'Terus Dari Kilang', 'Pos 24-48 Jam', 'Sejak 2020']).map((t, i) => (
-                                <span key={i} className="v5kk-ticker__item">{t} <span className="v5kk-ticker__dot">●</span></span>
+                                <span key={i} className="kk2-ticker__item">{t} <span className="kk2-ticker__dot">●</span></span>
                             ))}
                         </div>
                     ))}
                 </div>
             </section>
 
-            {/* ── 3.5 KEPERCAYAAN KAMI (gaya v5-belief Kasihku — latar aksen penuh) ── */}
-            <section className="v5kk-belief">
-                <span className="v5kk-lbl">Kepercayaan Kami</span>
-                <h2 className="v5kk-belief__title">
-                    Sentiasa Jadi dengan Mudah. dengan Segar. dengan Halal. dengan Cepat.
-                    <span className="v5kk-script"> & Sentiasa Juara.</span>
-                </h2>
-                <p className="v5kk-belief__lede">
-                    {v2.beliefText || "Tiada siapa lahir sebagai pakar. Kami buang teka-teki pembelian berkualiti — anda ambil pujian sahaja."}
-                </p>
+            {/* ── 4. KEPERCAYAAN KAMI (klon .v5-belief — latar aksen + ayat berputar) ── */}
+            <section className="kk2-belief">
+                <div className="kk2-in">
+                    <span className="kk2-lbl">Kepercayaan Kami</span>
+                    <h2 className="kk2-belief__title">Sentiasa Jadi</h2>
+                    <div className="kk2-rot">
+                        <span>dengan Mudah.</span>
+                        <span>dengan Segar.</span>
+                        <span>dengan Halal.</span>
+                        <span>dengan Cepat.</span>
+                        <span>& Sentiasa Juara.</span>
+                    </div>
+                    <p className="kk2-belief__lede">
+                        {v2.beliefText || "Tiada siapa lahir sebagai pakar. Kami buang teka-teki pembelian berkualiti — anda ambil pujian sahaja."}
+                    </p>
+                </div>
             </section>
 
-            {/* ── 3.8 KATEGORI (gaya v5-cat Kasihku — kad cerah border-left aksen) ── */}
-            <section className="v5kk-cats">
-                <div className="max-w-2xl mb-10">
-                    <span className="v5kk-lbl">Pilihan Utama</span>
-                    <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900">Cari Kegemaran Anda</h2>
-                </div>
+            {/* ── 5. HEROES GRID (klon .v5-heroes — 3 kad besar fanned) ── */}
+            <section className="kk2-sec kk2-sec--white">
+                <div className="kk2-in">
+                    <p className="kk2-lbl">Pilihan Utama</p>
+                    <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 mt-2 mb-8 text-center">Cari Kegemaran Anda</h2>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-                    {(() => {
-                        const kats = kategoriV2 || [
-                            { nama: 'Pek Kilang', tagline: 'Jimat Jadi.', desc: 'Harga terus kilang tanpa orang tengah', img: pekKilang.resimUrl, slug: '/kedai?filter=featured', aksen: 'emerald' },
-                            { nama: 'Pek Keluarga', tagline: 'Bersama Jadi.', desc: 'Saiz besar seisi keluarga, jimat lebih', img: pekKeluarga.resimUrl, slug: '/kedai', aksen: 'cyan' },
-                            { nama: 'Merch Rasmi', tagline: 'Gaya Jadi.', desc: 'T-Shirt cotton sulaman logo DIN\'O', img: tshirt.resimUrl, slug: '/kedai', aksen: 'amber' },
-                            { nama: 'Semua Produk', tagline: 'Semua Jadi.', desc: 'Terokai koleksi penuh kilang', img: featured3DProduct.resimUrl, slug: '/kedai', aksen: 'emerald' }
-                        ];
-                        return kats.map((k, i) => (
-                            <button key={i} onClick={() => navigate(k.slug)} className={`v5kk-cat v5kk-cat--${k.aksen} cursor-pointer group`}>
-                                <div className="v5kk-cat__img">
+                    <div className="kk2-heroes__grid kk2-fan">
+                        {(() => {
+                            const kats = kategoriV2 || [
+                                { nama: 'Pek Kilang', badge: 'Terus Kilang', title: 'Jimat', script: 'Jadi.', line: 'Harga pengeluar tanpa orang tengah — jimat sehingga 35% setiap belian.', img: pekKilang.resimUrl, slug: '/kedai?filter=featured' },
+                                { nama: 'Pek Keluarga', badge: 'Saiz Besar', title: 'Bersama', script: 'Jadi.', line: 'Saiz besar seisi keluarga — kongsi lebih, jimat lebih.', img: pekKeluarga.resimUrl, slug: '/kedai' },
+                                { nama: 'Merch Rasmi', badge: 'Edisi Kilang', title: 'Gaya', script: 'Jadi.', line: "T-Shirt cotton sulaman kemas — identiti sebenar DIN'O.", img: tshirt.resimUrl, slug: '/kedai' }
+                            ];
+                            return kats.map((k, i) => (
+                                <a key={i} href={k.slug} onClick={(e) => { e.preventDefault(); navigate(k.slug); }} className="kk2-hcard kk2-reveal">
                                     <img src={k.img} alt={k.nama} loading="lazy" />
-                                </div>
-                                <span className="v5kk-cat__txt">
-                                    <b>{k.nama} <em className="v5kk-script">{k.tagline}</em></b>
-                                    <small>{k.desc}</small>
-                                </span>
-                                <span className="v5kk-cat__go">Terokai <ArrowRight size={14} className="group-hover:translate-x-1 transition" /></span>
-                            </button>
-                        ));
-                    })()}
+                                    <span className="kk2-hcard__body">
+                                        <span className="kk2-hcard__badge">{k.badge}</span>
+                                        <span className="kk2-hcard__title">{k.title} <span className="kk2-script">{k.script}</span></span>
+                                        <span className="kk2-hcard__line">{k.line}</span>
+                                        <span className="kk2-hcard__more">Terokai <ArrowRight size={14} /></span>
+                                    </span>
+                                </a>
+                            ));
+                        })()}
+                    </div>
                 </div>
             </section>
 
@@ -292,17 +294,17 @@ export function EnterpriseHomePage() {
                     <span className="text-xs font-mono uppercase tracking-widest text-emerald-400 block mb-2">
                         KELEBIHAN BELIAN DIRECT KILANG
                     </span>
-                    <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+                    <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
                         Jimat lebih banyak. Rasa lebih puas.
                     </h2>
-                    <p className="mt-4 text-base text-white/60">
+                    <p className="mt-4 text-base text-slate-600">
                         Kami memotong rantai orang tengah agar anda menikmati produk segar gred premium pada harga pengeluar yang sebenar.
                     </p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
                     {/* Card 1: 35% Savings */}
-                    <div className="md:col-span-7 p-5 sm:p-8 rounded-3xl glass-panel hover:border-emerald-500/40 transition duration-300 relative overflow-hidden group">
+                    <div className="md:col-span-7 p-6 sm:p-8 rounded-3xl bg-white border border-[#e2e8f0] hover:border-emerald-500/40 transition duration-300 relative overflow-hidden group text-left">
                         <div className="flex items-center gap-3 mb-6">
                             <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
                                 <Sparkles className="w-6 h-6" />
@@ -312,24 +314,24 @@ export function EnterpriseHomePage() {
                             </span>
                         </div>
 
-                        <div className="text-4xl sm:text-5xl lg:text-6xl font-black text-white font-mono tracking-tight mb-3">
+                        <div className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 font-mono tracking-tight mb-3">
                             Jimat 35%
                         </div>
-                        <h3 className="text-xl font-bold text-white mb-2">
+                        <h3 className="text-xl font-bold text-slate-900 mb-2">
                             Harga Terus Dari Pengeluar di Kuala Ketil
                         </h3>
-                        <p className="text-sm text-white/60 leading-relaxed mb-6">
+                        <p className="text-sm text-slate-600 leading-relaxed mb-6">
                             Tanpa caj sewa rak pasar raya, tanpa komisen ejen bertingkat. Setiap ringgit yang anda bayar pergi terus kepada kualiti bahan dan pembungkusan terbaik.
                         </p>
 
                         <div className="p-4 rounded-2xl glass-subtle flex items-center justify-between text-xs font-mono">
-                            <span className="text-white/60">Harga Rak Pasaran Luar: RM 35 - RM 42</span>
+                            <span className="text-slate-500">Harga Rak Pasaran Luar: RM 35 - RM 42</span>
                             <span className="text-emerald-400 font-bold">Harga Terus Kilang: RM 28.00 Sahaja</span>
                         </div>
                     </div>
 
                     {/* Card 2: Fresh Daily */}
-                    <div className="md:col-span-5 p-5 sm:p-8 rounded-3xl glass-panel hover:border-emerald-500/40 transition duration-300 relative overflow-hidden group">
+                    <div className="md:col-span-5 p-6 sm:p-8 rounded-3xl bg-white border border-[#e2e8f0] hover:border-emerald-500/40 transition duration-300 relative overflow-hidden group text-left">
                         <div className="flex items-center gap-3 mb-6">
                             <div className="p-3 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
                                 <Clock className="w-6 h-6" />
@@ -339,41 +341,41 @@ export function EnterpriseHomePage() {
                             </span>
                         </div>
 
-                        <div className="text-4xl sm:text-5xl lg:text-6xl font-black text-cyan-300 font-mono tracking-tight mb-3">
+                        <div className="text-4xl sm:text-5xl lg:text-6xl font-black text-cyan-600 font-mono tracking-tight mb-3">
                             Segar
                         </div>
-                        <h3 className="text-xl font-bold text-white mb-2">
+                        <h3 className="text-xl font-bold text-slate-900 mb-2">
                             Diproses Setiap Hari
                         </h3>
-                        <p className="text-sm text-white/60 leading-relaxed">
+                        <p className="text-sm text-slate-600 leading-relaxed">
                             Bukan stok lama yang tersimpan berbulan di gudang pengedar. Barangan anda dibungkus segar sebaik pesanan disahkan.
                         </p>
                     </div>
 
                     {/* Card 3: Fast Packing */}
-                    <div className="md:col-span-5 p-5 sm:p-8 rounded-3xl glass-panel hover:border-emerald-500/40 transition duration-300 relative overflow-hidden group">
+                    <div className="md:col-span-5 p-6 sm:p-8 rounded-3xl bg-white border border-[#e2e8f0] hover:border-emerald-500/40 transition duration-300 relative overflow-hidden group text-left">
                         <div className="flex items-center gap-3 mb-6">
-                            <div className="p-3 rounded-2xl bg-white/10 border border-white/20 text-white">
+                            <div className="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700">
                                 <PackageCheck className="w-6 h-6" />
                             </div>
-                            <span className="text-xs font-mono text-white/70 uppercase tracking-widest font-bold">
+                            <span className="text-xs font-mono text-slate-600 uppercase tracking-widest font-bold">
                                 Bungkusan Rapi
                             </span>
                         </div>
 
-                        <div className="text-4xl sm:text-5xl lg:text-6xl font-black text-white font-mono tracking-tight mb-3">
+                        <div className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 font-mono tracking-tight mb-3">
                             24 Jam
                         </div>
-                        <h3 className="text-xl font-bold text-white mb-2">
+                        <h3 className="text-xl font-bold text-slate-900 mb-2">
                             Pengeposan Pantas Kurier
                         </h3>
-                        <p className="text-sm text-white/60 leading-relaxed">
+                        <p className="text-sm text-slate-600 leading-relaxed">
                             Bungkusan selamat menggunakan kotak tebal dan lapisan pelindung rapi. Nombor penjejakan EasyParcel dihantar terus ke SMS/Emel anda.
                         </p>
                     </div>
 
                     {/* Card 4: Halal & Family Favorite */}
-                    <div className="md:col-span-7 p-5 sm:p-8 rounded-3xl glass-panel hover:border-emerald-500/40 transition duration-300 relative overflow-hidden group">
+                    <div className="md:col-span-7 p-6 sm:p-8 rounded-3xl bg-white border border-[#e2e8f0] hover:border-emerald-500/40 transition duration-300 relative overflow-hidden group text-left">
                         <div className="flex items-center gap-3 mb-6">
                             <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400">
                                 <ThumbsUp className="w-6 h-6" />
@@ -383,17 +385,17 @@ export function EnterpriseHomePage() {
                             </span>
                         </div>
 
-                        <div className="text-4xl sm:text-5xl lg:text-6xl font-black text-amber-300 font-mono tracking-tight mb-3">
+                        <div className="text-4xl sm:text-5xl lg:text-6xl font-black text-amber-600 font-mono tracking-tight mb-3">
                             100% Halal
                         </div>
-                        <h3 className="text-xl font-bold text-white mb-2">
+                        <h3 className="text-xl font-bold text-slate-900 mb-2">
                             Pilihan No. 1 Suri Rumah & Peniaga
                         </h3>
-                        <p className="text-sm text-white/60 leading-relaxed mb-6">
+                        <p className="text-sm text-slate-600 leading-relaxed mb-6">
                             Sesuai dijadikan sajian harian sekeluarga, bekalan asrama, jamuan kenduri, ataupun dijual semula oleh pengusaha katering tempatan.
                         </p>
 
-                        <div className="flex items-center gap-4 text-xs font-mono text-white/70">
+                        <div className="flex items-center gap-4 text-xs font-mono text-slate-600">
                             <div className="flex items-center gap-2">
                                 <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                                 <span>Pek Mudah Simpan</span>
@@ -414,8 +416,8 @@ export function EnterpriseHomePage() {
             <section className="relative z-10 py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center max-w-2xl mx-auto mb-12">
                     <span className="text-xs font-mono uppercase tracking-widest text-emerald-400 block mb-2">Untuk Masa Yang Berharga</span>
-                    <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white">Apa anda masak hari ini?</h2>
-                    <p className="mt-3 text-base text-white/60">Setiap momen berbaloi dengan bahan gred kilang. Pilih momen anda.</p>
+                    <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900">Apa anda masak hari ini?</h2>
+                    <p className="mt-3 text-base text-slate-600">Setiap momen berbaloi dengan bahan gred kilang. Pilih momen anda.</p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -461,10 +463,10 @@ export function EnterpriseHomePage() {
                         <span className="text-xs font-mono uppercase tracking-widest text-emerald-400 block mb-2">
                             KOLEKSI UTAMA KILANG KUALA KETIL
                         </span>
-                        <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+                        <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
                             Pilih pek yang tepat untuk anda.
                         </h2>
-                        <p className="mt-4 text-base text-white/60">
+                        <p className="mt-4 text-base text-slate-600">
                             Sama ada untuk hidangan peribadi, sekeluarga, atau pakej borong berniaga — kami ada tawaran terbaik untuk anda.
                         </p>
                     </div>
@@ -476,7 +478,7 @@ export function EnterpriseHomePage() {
                             className={`px-5 sm:px-6 py-3 rounded-2xl text-xs font-mono uppercase font-bold tracking-wider transition duration-200 cursor-pointer flex items-center gap-2 whitespace-nowrap shrink-0 ${
                                 activeTab === 'pek-kilang'
                                     ? 'bg-emerald-500 text-black shadow-[0_0_20px_rgba(16,185,129,0.4)]'
-                                    : 'bg-white/5 hover:bg-white/10 text-white/70 border border-white/10'
+                                    : 'bg-white hover:bg-slate-50 text-slate-600 border border-[#e2e8f0]'
                             }`}
                         >
                             <Sparkles className="w-4 h-4" />
@@ -488,7 +490,7 @@ export function EnterpriseHomePage() {
                             className={`px-5 sm:px-6 py-3 rounded-2xl text-xs font-mono uppercase font-bold tracking-wider transition duration-200 cursor-pointer flex items-center gap-2 whitespace-nowrap shrink-0 ${
                                 activeTab === 'pek-keluarga'
                                     ? 'bg-emerald-500 text-black shadow-[0_0_20px_rgba(16,185,129,0.4)]'
-                                    : 'bg-white/5 hover:bg-white/10 text-white/70 border border-white/10'
+                                    : 'bg-white hover:bg-slate-50 text-slate-600 border border-[#e2e8f0]'
                             }`}
                         >
                             <Box className="w-4 h-4" />
@@ -500,7 +502,7 @@ export function EnterpriseHomePage() {
                             className={`px-5 sm:px-6 py-3 rounded-2xl text-xs font-mono uppercase font-bold tracking-wider transition duration-200 cursor-pointer flex items-center gap-2 whitespace-nowrap shrink-0 ${
                                 activeTab === 'merch'
                                     ? 'bg-emerald-500 text-black shadow-[0_0_20px_rgba(16,185,129,0.4)]'
-                                    : 'bg-white/5 hover:bg-white/10 text-white/70 border border-white/10'
+                                    : 'bg-white hover:bg-slate-50 text-slate-600 border border-[#e2e8f0]'
                             }`}
                         >
                             <Flame className="w-4 h-4" />
@@ -520,13 +522,13 @@ export function EnterpriseHomePage() {
                                     <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-mono font-bold border border-emerald-500/30">
                                         PILIHAN NO. 1 TERLARIS
                                     </span>
-                                    <h3 className="text-2xl sm:text-3xl font-extrabold text-white">{pekKilang.ad}</h3>
-                                    <p className="text-sm text-white/70 leading-relaxed">
+                                    <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">{pekKilang.ad}</h3>
+                                    <p className="text-sm text-slate-600 leading-relaxed">
                                         Pek eksklusif direct terus dari Kilang Kuala Ketil. Produk terjamin berkualiti tinggi, diproses bersih dan berstatus Halal rasmi.
                                     </p>
                                     <div className="flex items-baseline gap-3">
                                         <span className="text-3xl font-black text-emerald-400 font-mono">RM {pekKilang.indirimliFiyat.toFixed(2)}</span>
-                                        <span className="text-sm text-white/40 line-through font-mono">RM {pekKilang.fiyat.toFixed(2)}</span>
+                                        <span className="text-sm text-slate-400 line-through font-mono">RM {pekKilang.fiyat.toFixed(2)}</span>
                                     </div>
                                     <div className="pt-2 flex items-center gap-4">
                                         <button
@@ -538,7 +540,7 @@ export function EnterpriseHomePage() {
                                         </button>
                                         <button
                                             onClick={() => navigate(`/produk/${pekKilang.slug}`)}
-                                            className="text-xs font-mono text-white/60 hover:text-white underline"
+                                            className="text-xs font-mono text-slate-500 hover:text-emerald-600 underline"
                                         >
                                             Butiran Penuh Produk
                                         </button>
@@ -557,13 +559,13 @@ export function EnterpriseHomePage() {
                                     <span className="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-400 text-xs font-mono font-bold border border-cyan-500/30">
                                         SAIZ BESAR SEISI KELUARGA
                                     </span>
-                                    <h3 className="text-2xl sm:text-3xl font-extrabold text-white">{pekKeluarga.ad}</h3>
-                                    <p className="text-sm text-white/70 leading-relaxed">
+                                    <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">{pekKeluarga.ad}</h3>
+                                    <p className="text-sm text-slate-600 leading-relaxed">
                                         Pek jimat bersaiz besar dua kali ganda sesuai untuk seisi keluarga. Jimat sehingga RM15 berbanding belian runcit biasa.
                                     </p>
                                     <div className="flex items-baseline gap-3">
                                         <span className="text-3xl font-black text-cyan-400 font-mono">RM {pekKeluarga.indirimliFiyat.toFixed(2)}</span>
-                                        <span className="text-sm text-white/40 line-through font-mono">RM {pekKeluarga.fiyat.toFixed(2)}</span>
+                                        <span className="text-sm text-slate-400 line-through font-mono">RM {pekKeluarga.fiyat.toFixed(2)}</span>
                                     </div>
                                     <div className="pt-2 flex items-center gap-4">
                                         <button
@@ -575,7 +577,7 @@ export function EnterpriseHomePage() {
                                         </button>
                                         <button
                                             onClick={() => navigate(`/produk/${pekKeluarga.slug}`)}
-                                            className="text-xs font-mono text-white/60 hover:text-white underline"
+                                            className="text-xs font-mono text-slate-500 hover:text-emerald-600 underline"
                                         >
                                             Butiran Penuh Produk
                                         </button>
@@ -594,13 +596,13 @@ export function EnterpriseHomePage() {
                                     <span className="px-3 py-1 rounded-full bg-amber-500/20 text-amber-400 text-xs font-mono font-bold border border-amber-500/30">
                                         EDISI RASMI DIN'O EMPIRE
                                     </span>
-                                    <h3 className="text-2xl sm:text-3xl font-extrabold text-white">{tshirt.ad}</h3>
-                                    <p className="text-sm text-white/70 leading-relaxed">
+                                    <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">{tshirt.ad}</h3>
+                                    <p className="text-sm text-slate-600 leading-relaxed">
                                         T-Shirt kain 100% cotton berkualiti tinggi dengan sulaman kemas logo DIN'O EMPIRE. Selesa dipakai harian dan tahan lasak.
                                     </p>
                                     <div className="flex items-baseline gap-3">
                                         <span className="text-3xl font-black text-amber-400 font-mono">RM {tshirt.indirimliFiyat.toFixed(2)}</span>
-                                        <span className="text-sm text-white/40 line-through font-mono">RM {tshirt.fiyat.toFixed(2)}</span>
+                                        <span className="text-sm text-slate-400 line-through font-mono">RM {tshirt.fiyat.toFixed(2)}</span>
                                     </div>
                                     <div className="pt-2 flex items-center gap-4">
                                         <button
@@ -612,7 +614,7 @@ export function EnterpriseHomePage() {
                                         </button>
                                         <button
                                             onClick={() => navigate(`/produk/${tshirt.slug}`)}
-                                            className="text-xs font-mono text-white/60 hover:text-white underline"
+                                            className="text-xs font-mono text-slate-500 hover:text-emerald-600 underline"
                                         >
                                             Pilih Saiz (S - 3XL)
                                         </button>
@@ -625,7 +627,7 @@ export function EnterpriseHomePage() {
             </section>
 
             {/* ── 7. FOOTER BAR KHAS ── */}
-            <footer className="py-12 border-t border-white/10 bg-transparent text-white/60 text-xs font-sans relative z-10">
+            <footer className="py-12 border-t border-[#e2e8f0] bg-white text-slate-500 text-xs font-sans relative z-10">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
                     <div className="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
                         <span className="text-white font-bold tracking-wider">DIN'O EMPIRE ENTERPRISE</span>
