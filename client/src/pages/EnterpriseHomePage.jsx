@@ -272,10 +272,10 @@ export function EnterpriseHomePage() {
                     {/* Card 1: 35% Savings */}
                     <div className="md:col-span-7 p-6 sm:p-8 rounded-3xl bg-white border border-[#e2e8f0] hover:border-emerald-500/40 transition duration-300 relative overflow-hidden group text-left">
                         <div className="flex items-center gap-3 mb-6">
-                            <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
+                            <div className="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600">
                                 <Sparkles className="w-6 h-6" />
                             </div>
-                            <span className="text-xs font-mono text-emerald-400 uppercase tracking-widest font-bold">
+                            <span className="text-xs font-mono text-emerald-600 uppercase tracking-widest font-bold">
                                 Penjimatan Harga Borong
                             </span>
                         </div>
@@ -299,10 +299,10 @@ export function EnterpriseHomePage() {
                     {/* Card 2: Fresh Daily */}
                     <div className="md:col-span-5 p-6 sm:p-8 rounded-3xl bg-white border border-[#e2e8f0] hover:border-emerald-500/40 transition duration-300 relative overflow-hidden group text-left">
                         <div className="flex items-center gap-3 mb-6">
-                            <div className="p-3 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
+                            <div className="p-3 rounded-2xl bg-cyan-50 border border-cyan-200 text-cyan-600">
                                 <Clock className="w-6 h-6" />
                             </div>
-                            <span className="text-xs font-mono text-cyan-400 uppercase tracking-widest font-bold">
+                            <span className="text-xs font-mono text-cyan-600 uppercase tracking-widest font-bold">
                                 Kesegaran Terjamin
                             </span>
                         </div>
@@ -343,7 +343,7 @@ export function EnterpriseHomePage() {
                     {/* Card 4: Halal & Family Favorite */}
                     <div className="md:col-span-7 p-6 sm:p-8 rounded-3xl bg-white border border-[#e2e8f0] hover:border-emerald-500/40 transition duration-300 relative overflow-hidden group text-left">
                         <div className="flex items-center gap-3 mb-6">
-                            <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400">
+                            <div className="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-600">
                                 <ThumbsUp className="w-6 h-6" />
                             </div>
                             <span className="text-xs font-mono text-amber-400 uppercase tracking-widest font-bold">
@@ -596,7 +596,7 @@ export function EnterpriseHomePage() {
             <footer className="py-12 border-t border-[#e2e8f0] bg-white text-slate-500 text-xs font-sans relative z-10">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
                     <div className="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
-                        <span className="text-white font-bold tracking-wider">DIN'O EMPIRE ENTERPRISE</span>
+                        <span className="text-slate-900 font-bold tracking-wider">DIN'O EMPIRE ENTERPRISE</span>
                         <span className="hidden sm:inline text-white/30">•</span>
                         <span>Kilang Kuala Ketil, Kedah Darul Aman</span>
                         <span className="hidden sm:inline text-white/30">•</span>
@@ -604,15 +604,15 @@ export function EnterpriseHomePage() {
                     </div>
 
                     <div className="flex items-center gap-6">
-                        <Link to="/kedai" className="hover:text-white transition">Kedai</Link>
-                        <Link to="/jejak-pesanan" className="hover:text-white transition">Jejak Pesanan</Link>
-                        <Link to="/hubungi" className="hover:text-white transition">Hubungi</Link>
+                        <Link to="/kedai" className="hover:text-emerald-600 transition">Kedai</Link>
+                        <Link to="/jejak-pesanan" className="hover:text-emerald-600 transition">Jejak Pesanan</Link>
+                        <Link to="/hubungi" className="hover:text-emerald-600 transition">Hubungi</Link>
                         {/* Direct link button to admin */}
                         <a
                             href="https://admin.dinoempire.my"
                             target="_blank"
                             rel="noreferrer"
-                            className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white/80 hover:text-white border border-white/10 flex items-center gap-1.5 transition text-xs font-semibold"
+                            className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 border border-[#e2e8f0] flex items-center gap-1.5 transition text-xs font-semibold"
                         >
                             <Lock className="w-3.5 h-3.5 text-amber-400" />
                             <span>Pentadbir</span>
