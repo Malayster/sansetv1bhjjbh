@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Play, ShoppingBag, X, ExternalLink, Sparkles, Share2 } from 'lucide-react';
+import { ShoppingBag, ExternalLink, Sparkles } from 'lucide-react';
 import api from '../../lib/axios';
-import { parseYouTubeId, getYouTubeEmbedUrl, getYouTubeWatchUrl } from '../../utils/youtubeParser';
+import { parseYouTubeId } from '../../utils/youtubeParser';
 import { useCart } from '../../context/CartContext';
 import { useToast } from '../../context/ToastContext';
 
@@ -11,9 +11,11 @@ const YouTubeIcon = ({ className = "w-4 h-4" }) => (
     </svg>
 );
 
+/**
+ * Seksyen video kilang — gaya kk2 (putih, kad ber-border, aksen emerald).
+ */
 export function TikTokVideoShowcase({ products }) {
     const [videos, setVideos] = useState([]);
-    const [selectedVideo, setSelectedVideo] = useState(null);
     const { addToCart, setIsSidebarOpen } = useCart();
     const { showToast } = useToast();
 
@@ -50,11 +52,12 @@ export function TikTokVideoShowcase({ products }) {
     }, []);
 
     const handleQuickAdd = (pId, pTitle, pPrice) => {
+        const prod = products.find(p => p.id === pId);
         addToCart({
             id: pId,
             ad: pTitle,
             fiyat: pPrice,
-            resimUrl: 'https://cdn.dinoempire.my/branding/7000498a-24fa-465d-9798-48d84efa1e56.webp',
+            resimUrl: prod?.resimUrl || 'https://dino-empire.pages.dev/dino-logo.jpg',
             secilenRenk: 'Standard'
         });
         showToast(`"${pTitle}" dimasukkan ke beg belian!`, 'success');
@@ -62,127 +65,119 @@ export function TikTokVideoShowcase({ products }) {
     };
 
     return (
-        <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-white/10">
-            {/* Header */}
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
-                <div>
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono font-bold uppercase tracking-wider mb-2">
-                        <YouTubeIcon className="w-3.5 h-3.5" />
-                        TONTON DI YOUTUBE & MEDIA KILANG
+        <section className="kk2-sec kk2-sec--cream">
+            <div className="kk2-in">
+                {/* Header */}
+                <div className="kk2-head">
+                    <div>
+                        <span className="kk2-lbl" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                            <YouTubeIcon className="w-3.5 h-3.5" />
+                            TONTON DI YOUTUBE &amp; MEDIA KILANG
+                        </span>
+                        <h2 className="kk2-h2">Tengok Sendiri Kualiti Pek Kilang Kami</h2>
+                        <p className="kk2-lede">Tonton video ulasan rasmi, proses penyediaan bersih di kilang Kuala Ketil, dan tips hidangan seisi keluarga.</p>
                     </div>
-                    <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-                        Tengok Sendiri Kualiti Pek Kilang Kami
-                    </h2>
-                    <p className="mt-2 text-sm text-white/60 max-w-xl">
-                        Tonton video ulasan rasmi, proses penyediaan bersih di kilang Kuala Ketil, dan tips hidangan seisi keluarga.
-                    </p>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto">
-                    <a
-                        href="https://www.youtube.com"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-red-600/20 hover:bg-red-600/30 border border-red-500/40 text-red-300 text-xs font-mono font-bold transition"
-                    >
-                        <YouTubeIcon className="w-3.5 h-3.5 text-red-400" />
-                        <span>Saluran YouTube Kilang</span>
-                        <ExternalLink className="w-3 h-3 ml-0.5" />
-                    </a>
-                    <a
-                        href="https://www.tiktok.com/@lemunikualaketil"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-white/70 hover:text-white text-xs font-mono font-bold transition"
-                    >
-                        <span>TikTok @lemunikualaketil</span>
-                        <ExternalLink className="w-3 h-3 ml-0.5" />
-                    </a>
-                </div>
-            </div>
-
-            {/* Video Cards Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {videos.map((vid, idx) => {
-                    const ytId = parseYouTubeId(vid.youtubeUrl || vid.youtubeId || vid.videoId || vid.tiktokUrl || vid.videoInput) || 'ScMzIvxBSi4';
-                    const embedUrl = `https://www.youtube-nocookie.com/embed/${ytId}?rel=0&modestbranding=1&playsinline=1`;
-                    const watchUrl = `https://www.youtube.com/watch?v=${ytId}`;
-
-                    return (
-                        <div
-                            key={vid.id || idx}
-                            className="rounded-3xl bg-gradient-to-b from-white/[0.04] to-black/60 border border-white/10 hover:border-red-500/40 transition duration-300 overflow-hidden flex flex-col group shadow-2xl"
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                        <a
+                            href="https://www.youtube.com"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="kk2-link"
+                            style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
                         >
-                            {/* Card Top Info Bar */}
-                            <div className="px-4 py-2.5 bg-black/50 border-b border-white/5 flex items-center justify-between text-xs">
-                                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 font-mono text-[10px] font-bold uppercase tracking-wider">
-                                    <Sparkles size={11} />
-                                    {vid.badge || 'Pilihan Kilang'}
-                                </span>
-                                <a
-                                    href={watchUrl}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="text-white/60 hover:text-red-400 flex items-center gap-1 font-mono text-[11px] font-bold transition"
-                                >
-                                    <span>Buka di YouTube</span>
-                                    <ExternalLink size={12} />
-                                </a>
-                            </div>
+                            <YouTubeIcon className="w-3.5 h-3.5" />
+                            <span>Saluran YouTube Kilang</span>
+                            <ExternalLink size={12} />
+                        </a>
+                        <a
+                            href="https://www.tiktok.com/@lemunikualaketil"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="kk2-link"
+                            style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                        >
+                            <span>TikTok @lemunikualaketil</span>
+                            <ExternalLink size={12} />
+                        </a>
+                    </div>
+                </div>
 
-                            {/* Video Embed Frame */}
-                            <div className="relative aspect-video w-full bg-neutral-950 overflow-hidden">
-                                <iframe
-                                    src={embedUrl}
-                                    title={vid.title || `Video Kilang ${idx + 1}`}
-                                    className="w-full h-full border-0"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                    allowFullScreen
-                                    loading="lazy"
-                                ></iframe>
-                            </div>
+                {/* Video Cards Grid */}
+                <div className="kk2-moments">
+                    {videos.map((vid, idx) => {
+                        const ytId = parseYouTubeId(vid.youtubeUrl || vid.youtubeId || vid.videoId || vid.tiktokUrl || vid.videoInput) || 'ScMzIvxBSi4';
+                        const embedUrl = `https://www.youtube-nocookie.com/embed/${ytId}?rel=0&modestbranding=1&playsinline=1`;
+                        const watchUrl = `https://www.youtube.com/watch?v=${ytId}`;
 
-                            {/* Video Title & Description */}
-                            <div className="p-4 flex-1 flex flex-col justify-between">
-                                <div>
-                                    <h3 className="font-bold text-sm text-white line-clamp-2 leading-snug mb-1">
+                        return (
+                            <div key={vid.id || idx} className="kk2-card" style={{ padding: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+                                {/* Card Top Info Bar */}
+                                <div style={{ padding: '10px 16px', borderBottom: '1px solid var(--kk2-line)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                                    <span className="kk2-badge" style={{ gap: 5 }}>
+                                        <Sparkles size={11} />
+                                        {vid.badge || 'Pilihan Kilang'}
+                                    </span>
+                                    <a
+                                        href={watchUrl}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="kk2-link"
+                                        style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: '.75rem' }}
+                                    >
+                                        <span>Buka di YouTube</span>
+                                        <ExternalLink size={12} />
+                                    </a>
+                                </div>
+
+                                {/* Video Embed Frame */}
+                                <div style={{ position: 'relative', aspectRatio: '16/9', width: '100%', background: 'var(--kk2-grey)' }}>
+                                    <iframe
+                                        src={embedUrl}
+                                        title={vid.title || `Video Kilang ${idx + 1}`}
+                                        style={{ width: '100%', height: '100%', border: 0 }}
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                        allowFullScreen
+                                        loading="lazy"
+                                    ></iframe>
+                                </div>
+
+                                {/* Video Title & Description */}
+                                <div style={{ padding: 16, flex: 1 }}>
+                                    <h3 className="kk2-card__title" style={{ fontSize: '.9375rem' }}>
                                         {vid.title || vid.caption || "Proses Pengeluaran & Kawalan Kualiti DIN'O EMPIRE"}
                                     </h3>
-                                    <p className="text-[11px] text-white/50 line-clamp-2 leading-relaxed">
+                                    <p className="kk2-card__line" style={{ fontSize: '.8125rem' }}>
                                         {vid.caption || vid.author || "Terus dari Kilang Kuala Ketil. Penghantaran terus ke depan pintu anda."}
                                     </p>
                                 </div>
-                            </div>
 
-                            {/* Tagged Product Bottom Card */}
-                            <div className="p-4 border-t border-white/10 bg-black/50 flex items-center justify-between gap-3">
-                                <div className="min-w-0">
-                                    <span className="text-[10px] font-mono text-red-400 block uppercase font-bold tracking-wider">
-                                        PRODUK KILANG PILIHAN
-                                    </span>
-                                    <div className="text-xs font-bold text-white truncate">
-                                        {vid.productTitle || "Pek Kilang DIN'O"}
+                                {/* Tagged Product Bottom Card */}
+                                <div style={{ padding: 16, borderTop: '1px solid var(--kk2-line)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+                                    <div style={{ minWidth: 0 }}>
+                                        <span className="kk2-lbl" style={{ fontSize: '.625rem' }}>PRODUK KILANG PILIHAN</span>
+                                        <div className="kk2-card__title" style={{ fontSize: '.8125rem', margin: 0 }}>
+                                            {vid.productTitle || "Pek Kilang DIN'O"}
+                                        </div>
+                                        <div className="kk2-price">RM {(vid.productPrice || 2.00).toFixed(2)}</div>
                                     </div>
-                                    <div className="text-sm font-black text-emerald-400 font-mono">
-                                        RM {(vid.productPrice || 2.00).toFixed(2)}
-                                    </div>
+
+                                    <button
+                                        onClick={() => handleQuickAdd(
+                                            vid.productId || '556f4ca9-e45d-4c00-a0cb-dbe238054a50',
+                                            vid.productTitle || "Pek Kilang DIN'O",
+                                            vid.productPrice || 2.00
+                                        )}
+                                        className="kk2-btn kk2-btn--primary"
+                                        style={{ minHeight: 40, fontSize: '.75rem', flexShrink: 0, padding: '0 16px' }}
+                                    >
+                                        <ShoppingBag className="w-3.5 h-3.5" />
+                                        <span>Beli Terus</span>
+                                    </button>
                                 </div>
-
-                                <button
-                                    onClick={() => handleQuickAdd(
-                                        vid.productId || '556f4ca9-e45d-4c00-a0cb-dbe238054a50',
-                                        vid.productTitle || "Pek Kilang DIN'O",
-                                        vid.productPrice || 2.00
-                                    )}
-                                    className="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-black font-extrabold text-xs font-mono flex items-center gap-1.5 transition shrink-0 cursor-pointer shadow-[0_0_15px_rgba(16,185,129,0.3)]"
-                                >
-                                    <ShoppingBag className="w-3.5 h-3.5 fill-black" />
-                                    <span>Beli Terus</span>
-                                </button>
                             </div>
-                        </div>
-                    );
-                })}
+                        );
+                    })}
+                </div>
             </div>
         </section>
     );

@@ -88,11 +88,17 @@ function AppLayout() {
 
     const themeBg = activeTheme.bg || '#090f1a';
     const themeText = activeTheme.text || '#f8fafc';
+    // Halaman website root guna tema klon Kasihku: putih + DM Sans (font asal)
+    const isCloneTheme = !isAdminRoute;
 
     return (
         <div
             className={`min-h-screen flex flex-col transition-colors duration-300 ${isAdminRoute ? `dino-admin-root ${isAdminThemed ? 'dino-themed' : ''}` : `dino-website-root ${isWebThemed ? 'dino-themed' : ''}`}`}
-            style={{
+            style={isCloneTheme ? {
+                backgroundColor: '#FFFFFF',
+                color: '#14182B',
+                fontFamily: "'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif"
+            } : {
                 backgroundColor: themeBg,
                 color: themeText,
                 fontFamily: 'var(--dino-font, Outfit, Inter, system-ui, sans-serif)',

@@ -103,7 +103,6 @@ export function ContactPage() {
                         <p className="text-xs text-white/50 mb-6 leading-relaxed">
                             Isi borang di bawah dan mesej akan dihantar terus ke talian WhatsApp khidmat pelanggan rasmi kami untuk tindakan pantas.
                         </p>
-
                         <form
                             onSubmit={(e) => {
                                 e.preventDefault();
@@ -170,6 +169,25 @@ export function ContactPage() {
                             </button>
                         </form>
                     </div>
+                </div>
+
+                {/* Lokasi & Peta — OpenStreetMap */}
+                <div className="mt-10">
+                    <h2 className="text-xl font-black text-white mb-1">Lokasi Kami</h2>
+                    <p className="text-xs text-white/50 mb-4">Datang terus ke kilang kami di Kuala Ketil, Kedah.</p>
+                    <div className="rounded-2xl overflow-hidden border border-white/10 shadow-xl">
+                        <iframe
+                            title="Peta lokasi DIN'O EMPIRE — Kuala Ketil, Kedah"
+                            src="https://www.openstreetmap.org/export/embed.html?bbox=101.8250%2C5.9800%2C101.8650%2C6.0200&layer=mapnik&marker=5.9965%2C101.8450"
+                            style={{ width: '100%', height: 360, border: 0 }}
+                            loading="lazy"
+                            referrerPolicy="no-referrer-when-downgrade"
+                        />
+                    </div>
+                    <p className="text-xs text-white/40 mt-2">
+                        <MapPin size={12} className="inline mr-1 text-emerald-400" />
+                        Kawasan Perusahaan Kuala Ketil, 09300 Kuala Ketil, Kedah
+                    </p>
                 </div>
             </div>
         </div>

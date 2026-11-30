@@ -6,7 +6,7 @@ import security from 'eslint-plugin-security'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist', 'dev-dist']),
+  globalIgnores(['dist', 'dev-dist', 'public/ref/**']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [
