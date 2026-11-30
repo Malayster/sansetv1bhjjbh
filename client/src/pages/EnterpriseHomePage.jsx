@@ -4,6 +4,7 @@ import SEO from '../components/SEO';
 import { useSettings } from '../context/SettingsContext';
 import api from '../lib/axios';
 
+import { GlassNavbar } from '../components/home/glass/GlassNavbar';
 import { GlassHero } from '../components/home/glass/GlassHero';
 import { GlassMarquee } from '../components/home/glass/GlassMarquee';
 import { GlassValue } from '../components/home/glass/GlassValue';
@@ -52,6 +53,8 @@ export function EnterpriseHomePage() {
                 description="Beli pek makanan & barangan eksklusif berkualiti tinggi terus dari barisan pengeluaran Kilang Kuala Ketil. Jimat harga tanpa orang tengah, 100% Halal, pos pantas seluruh Malaysia."
                 canonical="https://dinoempire.my/"
             />
+
+            <GlassNavbar cartCount={cartItems.reduce((s, i) => s + (i.quantity || 1), 0)} />
 
             <GlassHero products={products} heroGrid={v2.heroGrid} onAdd={handleAdd} />
 
