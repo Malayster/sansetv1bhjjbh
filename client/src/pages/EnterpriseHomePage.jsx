@@ -124,7 +124,7 @@ export function EnterpriseHomePage() {
 
 
             {/* ── 2. HERO SECTION DENGAN 3D PARALLAX SHOWCASE ── */}
-            <section className="relative pt-12 pb-20 md:pt-20 md:pb-28 overflow-hidden">
+            <section className="relative pt-10 pb-14 md:pt-20 md:pb-28 overflow-hidden">
                 {/* Iridescent Glow Background */}
                 <div
                     className="absolute top-1/4 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[450px] rounded-full blur-[140px] pointer-events-none opacity-25"
@@ -140,7 +140,7 @@ export function EnterpriseHomePage() {
                                 <span className="text-emerald-400 font-semibold">{heroBadge}</span>
                             </div>
 
-                            <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-white leading-[1.08]">
+                            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.12]">
                                 {heroHeadline}
                             </h1>
 
@@ -148,10 +148,10 @@ export function EnterpriseHomePage() {
                                 {heroSubtitle}
                             </p>
 
-                            <div className="pt-2 flex flex-wrap items-center gap-4">
+                            <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
                                 <button
                                     onClick={() => handleTabAddToCart(featured3DProduct, 1)}
-                                    className="px-8 py-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-sm tracking-wide flex items-center gap-2.5 transition duration-200 shadow-[0_0_35px_rgba(16,185,129,0.4)] hover:scale-105 cursor-pointer"
+                                    className="px-8 py-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-sm tracking-wide flex items-center justify-center gap-2.5 transition duration-200 shadow-[0_0_35px_rgba(16,185,129,0.4)] sm:hover:scale-105 cursor-pointer"
                                 >
                                     <ShoppingBag className="w-4 h-4 fill-black" />
                                     <span>{ctaPrimary || `Beli ${featured3DProduct.ad} (RM ${(featured3DProduct.indirimliFiyat || featured3DProduct.fiyat)?.toFixed(2)})`}</span>
@@ -159,7 +159,7 @@ export function EnterpriseHomePage() {
 
                                 <button
                                     onClick={() => navigate('/kedai')}
-                                    className="px-8 py-4 rounded-full bg-white/[0.05] hover:bg-white/10 text-white font-semibold text-sm border border-white/15 hover:border-white/30 backdrop-blur-md flex items-center gap-2 transition duration-200 cursor-pointer"
+                                    className="px-8 py-4 rounded-full bg-white/[0.05] hover:bg-white/10 text-white font-semibold text-sm border border-white/15 hover:border-white/30 backdrop-blur-md flex items-center justify-center gap-2 transition duration-200 cursor-pointer"
                                 >
                                     <span>Lihat Semua Produk</span>
                                     <ArrowRight className="w-4 h-4 text-emerald-400" />
@@ -167,7 +167,7 @@ export function EnterpriseHomePage() {
                             </div>
 
                             {/* Trust Badges Bar */}
-                            <div className="pt-6 border-t border-white/10 grid grid-cols-3 gap-4 text-xs font-mono text-white/70">
+                            <div className="pt-6 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4 text-xs font-mono text-white/70">
                                 <div className="flex items-center gap-2">
                                     <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                                     <span>100% Halal Diperakui</span>
@@ -250,7 +250,7 @@ export function EnterpriseHomePage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
                     {/* Card 1: 35% Savings */}
-                    <div className="md:col-span-7 p-8 rounded-3xl glass-panel hover:border-emerald-500/40 transition duration-300 relative overflow-hidden group">
+                    <div className="md:col-span-7 p-5 sm:p-8 rounded-3xl glass-panel hover:border-emerald-500/40 transition duration-300 relative overflow-hidden group">
                         <div className="flex items-center gap-3 mb-6">
                             <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
                                 <Sparkles className="w-6 h-6" />
@@ -260,7 +260,7 @@ export function EnterpriseHomePage() {
                             </span>
                         </div>
 
-                        <div className="text-5xl sm:text-6xl font-black text-white font-mono tracking-tight mb-4">
+                        <div className="text-4xl sm:text-5xl lg:text-6xl font-black text-white font-mono tracking-tight mb-3">
                             Jimat 35%
                         </div>
                         <h3 className="text-xl font-bold text-white mb-2">
@@ -277,7 +277,7 @@ export function EnterpriseHomePage() {
                     </div>
 
                     {/* Card 2: Fresh Daily */}
-                    <div className="md:col-span-5 p-8 rounded-3xl glass-panel hover:border-emerald-500/40 transition duration-300 relative overflow-hidden group">
+                    <div className="md:col-span-5 p-5 sm:p-8 rounded-3xl glass-panel hover:border-emerald-500/40 transition duration-300 relative overflow-hidden group">
                         <div className="flex items-center gap-3 mb-6">
                             <div className="p-3 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
                                 <Clock className="w-6 h-6" />
@@ -287,7 +287,7 @@ export function EnterpriseHomePage() {
                             </span>
                         </div>
 
-                        <div className="text-5xl sm:text-6xl font-black text-cyan-300 font-mono tracking-tight mb-4">
+                        <div className="text-4xl sm:text-5xl lg:text-6xl font-black text-cyan-300 font-mono tracking-tight mb-3">
                             Segar
                         </div>
                         <h3 className="text-xl font-bold text-white mb-2">
@@ -299,7 +299,7 @@ export function EnterpriseHomePage() {
                     </div>
 
                     {/* Card 3: Fast Packing */}
-                    <div className="md:col-span-5 p-8 rounded-3xl glass-panel hover:border-emerald-500/40 transition duration-300 relative overflow-hidden group">
+                    <div className="md:col-span-5 p-5 sm:p-8 rounded-3xl glass-panel hover:border-emerald-500/40 transition duration-300 relative overflow-hidden group">
                         <div className="flex items-center gap-3 mb-6">
                             <div className="p-3 rounded-2xl bg-white/10 border border-white/20 text-white">
                                 <PackageCheck className="w-6 h-6" />
@@ -309,7 +309,7 @@ export function EnterpriseHomePage() {
                             </span>
                         </div>
 
-                        <div className="text-5xl sm:text-6xl font-black text-white font-mono tracking-tight mb-4">
+                        <div className="text-4xl sm:text-5xl lg:text-6xl font-black text-white font-mono tracking-tight mb-3">
                             24 Jam
                         </div>
                         <h3 className="text-xl font-bold text-white mb-2">
@@ -321,7 +321,7 @@ export function EnterpriseHomePage() {
                     </div>
 
                     {/* Card 4: Halal & Family Favorite */}
-                    <div className="md:col-span-7 p-8 rounded-3xl glass-panel hover:border-emerald-500/40 transition duration-300 relative overflow-hidden group">
+                    <div className="md:col-span-7 p-5 sm:p-8 rounded-3xl glass-panel hover:border-emerald-500/40 transition duration-300 relative overflow-hidden group">
                         <div className="flex items-center gap-3 mb-6">
                             <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400">
                                 <ThumbsUp className="w-6 h-6" />
@@ -331,7 +331,7 @@ export function EnterpriseHomePage() {
                             </span>
                         </div>
 
-                        <div className="text-5xl sm:text-6xl font-black text-amber-300 font-mono tracking-tight mb-4">
+                        <div className="text-4xl sm:text-5xl lg:text-6xl font-black text-amber-300 font-mono tracking-tight mb-3">
                             100% Halal
                         </div>
                         <h3 className="text-xl font-bold text-white mb-2">
@@ -359,7 +359,7 @@ export function EnterpriseHomePage() {
             <TikTokVideoShowcase products={products} />
 
             {/* ── 6. MODULAR PRODUCT SWITCHER ("PILIH MENGIKUT KEPERLUAN ANDA") ── */}
-            <section className="py-24 border-t border-white/10 relative">
+            <section className="py-14 sm:py-24 border-t border-white/10 relative">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center max-w-3xl mx-auto mb-12">
                         <span className="text-xs font-mono uppercase tracking-widest text-emerald-400 block mb-2">
@@ -373,11 +373,11 @@ export function EnterpriseHomePage() {
                         </p>
                     </div>
 
-                    {/* Product Tabs */}
-                    <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
+                    {/* Product Tabs — scroll horizontal di telefon */}
+                    <div className="flex flex-nowrap sm:flex-wrap items-center justify-start sm:justify-center gap-3 mb-10 overflow-x-auto pb-2 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                         <button
                             onClick={() => setActiveTab('pek-kilang')}
-                            className={`px-6 py-3 rounded-2xl text-xs font-mono uppercase font-bold tracking-wider transition duration-200 cursor-pointer flex items-center gap-2 ${
+                            className={`px-5 sm:px-6 py-3 rounded-2xl text-xs font-mono uppercase font-bold tracking-wider transition duration-200 cursor-pointer flex items-center gap-2 whitespace-nowrap shrink-0 ${
                                 activeTab === 'pek-kilang'
                                     ? 'bg-emerald-500 text-black shadow-[0_0_20px_rgba(16,185,129,0.4)]'
                                     : 'bg-white/5 hover:bg-white/10 text-white/70 border border-white/10'
@@ -389,7 +389,7 @@ export function EnterpriseHomePage() {
 
                         <button
                             onClick={() => setActiveTab('pek-keluarga')}
-                            className={`px-6 py-3 rounded-2xl text-xs font-mono uppercase font-bold tracking-wider transition duration-200 cursor-pointer flex items-center gap-2 ${
+                            className={`px-5 sm:px-6 py-3 rounded-2xl text-xs font-mono uppercase font-bold tracking-wider transition duration-200 cursor-pointer flex items-center gap-2 whitespace-nowrap shrink-0 ${
                                 activeTab === 'pek-keluarga'
                                     ? 'bg-emerald-500 text-black shadow-[0_0_20px_rgba(16,185,129,0.4)]'
                                     : 'bg-white/5 hover:bg-white/10 text-white/70 border border-white/10'
@@ -401,7 +401,7 @@ export function EnterpriseHomePage() {
 
                         <button
                             onClick={() => setActiveTab('merch')}
-                            className={`px-6 py-3 rounded-2xl text-xs font-mono uppercase font-bold tracking-wider transition duration-200 cursor-pointer flex items-center gap-2 ${
+                            className={`px-5 sm:px-6 py-3 rounded-2xl text-xs font-mono uppercase font-bold tracking-wider transition duration-200 cursor-pointer flex items-center gap-2 whitespace-nowrap shrink-0 ${
                                 activeTab === 'merch'
                                     ? 'bg-emerald-500 text-black shadow-[0_0_20px_rgba(16,185,129,0.4)]'
                                     : 'bg-white/5 hover:bg-white/10 text-white/70 border border-white/10'

@@ -1362,10 +1362,12 @@ html[data-dino-mode="light"] .from-white\/\[0\.05\],
 
 /* Orb cahaya lembut di latar dashboard */
 .glass-backdrop-orbs {
-    position: fixed;
+    position: absolute;
     inset: 0;
     pointer-events: none;
     z-index: 0;
+    overflow: hidden;
+    contain: strict;
 }
 
 .glass-backdrop-orbs::before,
@@ -1409,10 +1411,12 @@ html[data-dino-mode="light"] .from-white\/\[0\.05\],
    HOMEPAGE GLASSMORPHISM — berorientasikan gambar (gaya workbench editorial)
    ============================================================================ */
 .home-orbs {
-    position: fixed;
+    position: absolute;
     inset: 0;
     pointer-events: none;
     z-index: 0;
+    overflow: hidden;
+    contain: strict;
 }
 .home-orbs::before,
 .home-orbs::after,
@@ -1477,4 +1481,33 @@ html[data-dino-mode="light"] .from-white\/\[0\.05\],
 @media (prefers-reduced-motion: reduce) {
     .home-orbs::before, .home-orbs::after, .home-orbs .orb-3 { display: none; }
     .glass-photo img { transition: none; }
+}
+
+
+/* MOBILE PERF: orbs blur besar melambatkan scroll telefon — matikan di bawah 640px */
+@media (max-width: 640px) {
+    .home-orbs::before,
+    .home-orbs::after,
+    .home-orbs .orb-3,
+    .glass-backdrop-orbs::before,
+    .glass-backdrop-orbs::after {
+        display: none;
+    }
+    .glass-photo,
+    .glass-panel,
+    .glass-panel-strong {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: rgba(15, 23, 42, 0.72);
+    }
+}
+
+/* Marquee: hentikan animasi di telefon (repaint berterusan = lag) */
+@media (max-width: 640px) {
+    .animate-\[marquee_25s_linear_infinite\] {
+        animation: none !important;
+        flex-wrap: wrap;
+        justify-content: center;
+        row-gap: 0.5rem;
+    }
 }

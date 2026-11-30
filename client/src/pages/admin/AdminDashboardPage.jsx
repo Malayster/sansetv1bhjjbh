@@ -2712,7 +2712,7 @@ export function AdminDashboardPage() {
                                         </div>
 
                                         {/* Ringkasan Item & Jumlah Bayaran */}
-                                        <div className="glass-panel p-3 rounded-xl border border-slate-800/80 flex items-center justify-between">
+                                        <div className="glass-panel p-3 rounded-xl flex items-center justify-between">
                                             <div>
                                                 <div className="text-[11px] text-slate-400">
                                                     {items.length > 0 ? `${items[0].quantity || 1}x ${items[0].name || items[0].ad || 'Item'}` : '1 Pakej Pesanan'}
@@ -4082,7 +4082,7 @@ export function AdminDashboardPage() {
             {selectedOrder && (
                 <div className="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-sm" onClick={() => setSelectedOrder(null)}>
                     <div
-                        className="glass-panel-strong h-full w-full max-w-md p-6 md:p-8 overflow-y-auto animate-in slide-in-from-right duration-300"
+                        className="glass-panel-strong h-full w-full sm:max-w-md p-5 sm:p-8 overflow-y-auto animate-in slide-in-from-right duration-300"
                         onClick={(e) => e.stopPropagation()}
                     >
                         <div className="flex items-start justify-between pb-4 border-b border-white/10 mb-6">
