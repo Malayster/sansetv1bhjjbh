@@ -183,16 +183,24 @@ export function EnterpriseHomePage() {
                             </div>
                         </div>
 
-                        {/* Right Column: 2D / 3D Parallax Interactive Product Card */}
-                        <div className="lg:col-span-5 flex justify-center">
+                        {/* Right Column: Parallax di PC sahaja; telefon/tablet guna gambar besar statik */}
+                        <div className="hidden lg:flex lg:col-span-5 justify-center">
                             <ParallaxProductCard product={featured3DProduct} customDiscountText={discountText} />
+                        </div>
+                        {/* Gambar produk besar (telefon & tablet) */}
+                        <div className="lg:hidden glass-photo aspect-[4/3] sm:aspect-[16/10] w-full mt-2">
+                            <img src={featured3DProduct.resimUrl} alt={featured3DProduct.ad} loading="eager" />
+                            <figcaption className="absolute bottom-0 left-0 right-0 z-10 p-4 flex items-center justify-between gap-2">
+                                <span className="text-sm font-bold text-white truncate">{featured3DProduct.ad}</span>
+                                <span className="text-sm font-black text-amber-400 font-mono shrink-0">RM {Number(featured3DProduct.indirimliFiyat || featured3DProduct.fiyat || 0).toFixed(2)}</span>
+                            </figcaption>
                         </div>
                     </div>
                 </div>
             </section>
 
             {/* ── 2.5 GALERI GAMBAR KACA (produk sebenar dari CDN) ── */}
-            <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 mb-4">
+            <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 sm:mt-6 mb-4">
                 <div className="hero-gallery">
                     {[featured3DProduct, pekKilang, pekKeluarga, tshirt].filter(Boolean).map((p, i) => (
                         <figure key={i} className="glass-photo aspect-[4/3] cursor-pointer group" onClick={() => handleTabAddToCart(p, 1)} title={`Tambah ${p.ad} ke troli`}>
@@ -235,7 +243,7 @@ export function EnterpriseHomePage() {
             </section>
 
             {/* ── 4. BENTO GRID NILAI PRODUK (KENAPA PILIH DIRECT KILANG) ── */}
-            <section className="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <section className="py-14 sm:py-20 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center max-w-3xl mx-auto mb-16">
                     <span className="text-xs font-mono uppercase tracking-widest text-emerald-400 block mb-2">
                         KELEBIHAN BELIAN DIRECT KILANG
@@ -413,7 +421,7 @@ export function EnterpriseHomePage() {
                     </div>
 
                     {/* Tab Card Body */}
-                    <div className="max-w-4xl mx-auto rounded-3xl glass-panel-strong p-6 sm:p-10 relative overflow-hidden">
+                    <div className="max-w-4xl mx-auto rounded-3xl glass-panel-strong p-5 sm:p-8 lg:p-10 relative overflow-hidden">
                         {/* Tab 1: Pek Kilang Special */}
                         {activeTab === 'pek-kilang' && (
                             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center animate-fade-in">

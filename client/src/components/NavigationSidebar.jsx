@@ -66,7 +66,7 @@ export function NavigationSidebar({ isOpen, onClose }) {
 
             {/* Sidebar Content Panel */}
             <div className="absolute inset-y-0 left-0 max-w-full flex">
-                <div className="w-screen max-w-sm sm:max-w-md bg-[#020507] border-r border-white/10 text-white shadow-2xl flex flex-col h-full transform transition ease-in-out duration-300 animate-slide-right">
+                <div className="w-full sm:w-screen sm:max-w-[400px] bg-[#020507] border-r border-white/10 text-white shadow-2xl flex flex-col h-full transform transition ease-in-out duration-300 animate-slide-right">
                     
                     {/* Header */}
                     <div className="p-5 border-b border-white/10 flex items-center justify-between bg-black/40">
@@ -120,13 +120,13 @@ export function NavigationSidebar({ isOpen, onClose }) {
                                     <button
                                         key={item.path}
                                         onClick={() => handleLinkClick(item.path)}
-                                        className={`w-full flex items-center justify-between p-3 rounded-xl transition text-left cursor-pointer group ${
+                                        className={`w-full flex items-center justify-between p-3.5 sm:p-3 min-h-[52px] rounded-xl transition text-left cursor-pointer group ${
                                             item.highlight
                                                 ? 'bg-amber-500/10 border border-amber-500/30 text-amber-300 hover:bg-amber-500/20'
                                                 : 'hover:bg-white/5 text-white/80 hover:text-white'
                                         }`}
                                     >
-                                        <div className="flex items-center gap-3 text-sm font-semibold">
+                                        <div className="flex items-center gap-3 text-[15px] sm:text-sm font-semibold">
                                             <item.icon size={17} className={item.highlight ? 'text-amber-400' : 'text-emerald-400'} />
                                             <span>{item.name}</span>
                                         </div>
@@ -175,7 +175,7 @@ export function NavigationSidebar({ isOpen, onClose }) {
                                 Hubungi Khidmat Pelanggan
                             </span>
                             <a
-                                href={`https://wa.me/6${cleanNum.replace(/^0/, '')}?text=Salam%20DIN'O%20EMPIRE,%20saya%20ingin%20bertanya`}
+                                href={`https://wa.me/${cleanNum.startsWith('60') ? cleanNum : '6' + cleanNum.replace(/^0/, '')}?text=Salam%20DIN'O%20EMPIRE,%20saya%20ingin%20bertanya`}
                                 target="_blank"
                                 rel="noreferrer"
                                 className="flex items-center gap-3 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/20 transition text-xs font-bold"

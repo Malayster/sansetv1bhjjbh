@@ -1468,14 +1468,23 @@ html[data-dino-mode="light"] .from-white\/\[0\.05\],
     pointer-events: none;
 }
 
-/* Strip galeri hero */
+/* Galeri hero — telefon: featured besar merentas 2 kolu + 2 kecil; tablet 2x2; PC 4 sebaris */
 .hero-gallery {
     display: grid;
+    gap: 0.75rem;
     grid-template-columns: repeat(4, 1fr);
-    gap: 0.9rem;
 }
-@media (max-width: 640px) {
+.hero-gallery figure:first-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 10;
+}
+@media (min-width: 640px) {
+    .hero-gallery { gap: 0.9rem; }
+    .hero-gallery figure:first-child { grid-column: span 2; aspect-ratio: 4 / 3; }
+}
+@media (max-width: 639px) {
     .hero-gallery { grid-template-columns: repeat(2, 1fr); }
+    .hero-gallery figure:not(:first-child) { aspect-ratio: 4 / 3; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1484,21 +1493,16 @@ html[data-dino-mode="light"] .from-white\/\[0\.05\],
 }
 
 
-/* MOBILE PERF: orbs blur besar melambatkan scroll telefon — matikan di bawah 640px */
+/* MOBILE PERF: blur ringan di telefon — kesan kaca kekal, kos GPU rendah */
 @media (max-width: 640px) {
-    .home-orbs::before,
-    .home-orbs::after,
-    .home-orbs .orb-3,
-    .glass-backdrop-orbs::before,
-    .glass-backdrop-orbs::after {
-        display: none;
-    }
+    .home-orbs::before { width: 340px; height: 340px; filter: blur(70px); opacity: 0.12; }
+    .home-orbs::after { width: 300px; height: 300px; filter: blur(70px); opacity: 0.10; }
+    .home-orbs .orb-3 { width: 360px; height: 360px; filter: blur(70px); opacity: 0.10; }
     .glass-photo,
     .glass-panel,
     .glass-panel-strong {
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
-        background: rgba(15, 23, 42, 0.72);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
     }
 }
 
