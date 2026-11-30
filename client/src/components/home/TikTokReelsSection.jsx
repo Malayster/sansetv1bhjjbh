@@ -113,12 +113,12 @@ export function TikTokReelsSection() {
 
                             {/* Lencana Sudut Atas */}
                             <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-[11px] font-black text-white border border-white/10">
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/50 backdrop-blur-md text-[11px] font-black text-white border border-white/10">
                                     <Video size={12} className="text-rose-400" />
                                     <span>{vid.badge || 'TikTok Live'}</span>
                                 </span>
 
-                                <span className="w-8 h-8 rounded-full bg-black/60 backdrop-blur-md flex items-center justify-center text-white border border-white/10 group-hover:bg-amber-500 transition-colors">
+                                <span className="w-8 h-8 rounded-full bg-black/50 backdrop-blur-md flex items-center justify-center text-white border border-white/10 group-hover:bg-amber-500 transition-colors">
                                     <Play size={14} className="fill-current ml-0.5" />
                                 </span>
                             </div>

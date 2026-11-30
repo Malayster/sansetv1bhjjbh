@@ -63,7 +63,7 @@ export function Header() {
             </div>
 
             {/* ── NAVBAR UTAMA — kaca sticky ── */}
-            <nav className="bg-[#020507]/85 backdrop-blur-xl border-b border-white/[0.08] transition-all">
+            <nav className="bg-slate-950/80/85 backdrop-blur-xl border-b border-white/[0.08] transition-all">
                 <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 lg:h-[72px] flex items-center justify-between gap-2 sm:gap-4">
 
                     {/* KIRI: Hamburger (tablet sahaja — telefon guna hamburger kanan) + Logo */}
@@ -118,7 +118,7 @@ export function Header() {
                     <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
                         {/* Carian — kembang penuh-lebar overlay di telefon */}
                         {showSearch ? (
-                            <form onSubmit={handleSearch} className="fixed sm:relative inset-x-0 top-0 sm:inset-auto z-[60] sm:z-auto flex items-center bg-[#020507] sm:bg-transparent px-3 sm:px-0 py-3 sm:py-0 animate-in fade-in duration-200">
+                            <form onSubmit={handleSearch} className="fixed sm:relative inset-x-0 top-0 sm:inset-auto z-[60] sm:z-auto flex items-center bg-slate-950/80 sm:bg-transparent px-3 sm:px-0 py-3 sm:py-0 animate-in fade-in duration-200">
                                 <input
                                     type="text"
                                     value={searchQuery}

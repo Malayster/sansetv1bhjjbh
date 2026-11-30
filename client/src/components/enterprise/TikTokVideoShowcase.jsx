@@ -114,7 +114,7 @@ export function TikTokVideoShowcase({ products }) {
                             className="rounded-3xl bg-gradient-to-b from-white/[0.04] to-black/60 border border-white/10 hover:border-red-500/40 transition duration-300 overflow-hidden flex flex-col group shadow-2xl"
                         >
                             {/* Card Top Info Bar */}
-                            <div className="px-4 py-2.5 bg-black/60 border-b border-white/5 flex items-center justify-between text-xs">
+                            <div className="px-4 py-2.5 bg-black/50 border-b border-white/5 flex items-center justify-between text-xs">
                                 <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 font-mono text-[10px] font-bold uppercase tracking-wider">
                                     <Sparkles size={11} />
                                     {vid.badge || 'Pilihan Kilang'}

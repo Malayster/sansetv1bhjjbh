@@ -322,7 +322,7 @@ export function EnterpriseHomePage() {
                             Tanpa caj sewa rak pasar raya, tanpa komisen ejen bertingkat. Setiap ringgit yang anda bayar pergi terus kepada kualiti bahan dan pembungkusan terbaik.
                         </p>
 
-                        <div className="p-4 rounded-2xl bg-black/50 border border-white/10 flex items-center justify-between text-xs font-mono">
+                        <div className="p-4 rounded-2xl glass-subtle flex items-center justify-between text-xs font-mono">
                             <span className="text-white/60">Harga Rak Pasaran Luar: RM 35 - RM 42</span>
                             <span className="text-emerald-400 font-bold">Harga Terus Kilang: RM 28.00 Sahaja</span>
                         </div>
@@ -513,7 +513,7 @@ export function EnterpriseHomePage() {
                         {/* Tab 1: Pek Kilang Special */}
                         {activeTab === 'pek-kilang' && (
                             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center animate-fade-in">
-                                <div className="md:col-span-5 h-64 rounded-2xl bg-black/60 p-4 border border-white/10 flex items-center justify-center">
+                                <div className="md:col-span-5 h-64 sm:h-72 rounded-2xl glass-subtle p-4 flex items-center justify-center">
                                     <img src={pekKilang.resimUrl} alt={pekKilang.ad} className="max-h-full object-contain drop-shadow-[0_10px_20px_rgba(16,185,129,0.3)]" />
                                 </div>
                                 <div className="md:col-span-7 space-y-4">
@@ -550,7 +550,7 @@ export function EnterpriseHomePage() {
                         {/* Tab 2: Pek Keluarga Jimat */}
                         {activeTab === 'pek-keluarga' && (
                             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center animate-fade-in">
-                                <div className="md:col-span-5 h-64 rounded-2xl bg-black/60 p-4 border border-white/10 flex items-center justify-center">
+                                <div className="md:col-span-5 h-64 sm:h-72 rounded-2xl glass-subtle p-4 flex items-center justify-center">
                                     <img src={pekKeluarga.resimUrl} alt={pekKeluarga.ad} className="max-h-full object-contain drop-shadow-[0_10px_20px_rgba(16,185,129,0.3)]" />
                                 </div>
                                 <div className="md:col-span-7 space-y-4">
@@ -587,7 +587,7 @@ export function EnterpriseHomePage() {
                         {/* Tab 3: T-Shirt Rasmi Merch */}
                         {activeTab === 'merch' && (
                             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center animate-fade-in">
-                                <div className="md:col-span-5 h-64 rounded-2xl bg-black/60 p-4 border border-white/10 flex items-center justify-center">
+                                <div className="md:col-span-5 h-64 sm:h-72 rounded-2xl glass-subtle p-4 flex items-center justify-center">
                                     <img src={tshirt.resimUrl} alt={tshirt.ad} className="max-h-full object-contain drop-shadow-[0_10px_20px_rgba(16,185,129,0.3)]" />
                                 </div>
                                 <div className="md:col-span-7 space-y-4">
@@ -625,7 +625,7 @@ export function EnterpriseHomePage() {
             </section>
 
             {/* ── 7. FOOTER BAR KHAS ── */}
-            <footer className="py-12 border-t border-white/10 bg-[#010304] text-white/60 text-xs font-sans">
+            <footer className="py-12 border-t border-white/10 bg-transparent text-white/60 text-xs font-sans relative z-10">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
                     <div className="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
                         <span className="text-white font-bold tracking-wider">DIN'O EMPIRE ENTERPRISE</span>

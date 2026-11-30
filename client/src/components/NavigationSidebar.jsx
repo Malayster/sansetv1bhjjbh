@@ -66,7 +66,7 @@ export function NavigationSidebar({ isOpen, onClose }) {
 
             {/* Sidebar Content Panel */}
             <div className="absolute inset-y-0 left-0 max-w-full flex">
-                <div className="w-full sm:w-screen sm:max-w-[400px] bg-[#020507] border-r border-white/10 text-white shadow-2xl flex flex-col h-full transform transition ease-in-out duration-300 animate-slide-right">
+                <div className="w-full sm:w-screen sm:max-w-[400px] bg-slate-950/80 border-r border-white/10 text-white shadow-2xl flex flex-col h-full transform transition ease-in-out duration-300 animate-slide-right">
                     
                     {/* Header */}
                     <div className="p-5 border-b border-white/10 flex items-center justify-between bg-black/40">
@@ -222,7 +222,7 @@ export function NavigationSidebar({ isOpen, onClose }) {
                     </div>
 
                     {/* Footer: Admin Login */}
-                    <div className="p-4 border-t border-white/10 bg-black/60 flex items-center justify-between text-xs">
+                    <div className="p-4 border-t border-white/10 bg-black/50 flex items-center justify-between text-xs">
                         {typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname) ? (
                             <Link
                                 to="/admin"

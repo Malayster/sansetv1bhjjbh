@@ -27,13 +27,13 @@ export function CartSidebar() {
         <>
             {/* Backdrop */}
             <div
-                className={`fixed inset-0 bg-black/60 backdrop-blur-xs z-40 transition-opacity duration-300 ${isSidebarOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                className={`fixed inset-0 bg-black/50 backdrop-blur-xs z-40 transition-opacity duration-300 ${isSidebarOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
                     }`}
                 onClick={closeSidebar}
             />
 
             {/* Sidebar Panel */}
-            <div className={`fixed inset-y-0 right-0 w-full max-w-md bg-[#060d11] text-white border-l border-white/10 shadow-2xl z-50 flex flex-col transition-transform duration-300 ease-out ${isSidebarOpen ? 'translate-x-0' : 'translate-x-full'
+            <div className={`fixed inset-y-0 right-0 w-full max-w-md glass-panel-strong text-white border-l border-white/10 shadow-2xl z-50 flex flex-col transition-transform duration-300 ease-out ${isSidebarOpen ? 'translate-x-0' : 'translate-x-full'
                 }`}>
                 {/* Header */}
                 <div className="flex items-center justify-between px-6 py-5 border-b border-white/10 bg-gradient-to-r from-emerald-500/10 to-transparent">
@@ -78,9 +78,9 @@ export function CartSidebar() {
                                 const hasDiscount = item.indirimliFiyat && item.indirimliFiyat !== item.fiyat;
 
                                 return (
-                                    <li key={item.cartKey || item.id} className="flex gap-4 p-3.5 bg-[#0a141a] rounded-2xl border border-white/5 hover:border-emerald-500/30 transition-all">
+                                    <li key={item.cartKey || item.id} className="flex gap-4 p-3.5 glass-subtle rounded-2xl hover:border-emerald-500/30 transition-all">
                                         {/* Image */}
-                                        <div className="w-20 h-20 shrink-0 overflow-hidden rounded-xl bg-black/60 border border-white/10 p-1 flex items-center justify-center">
+                                        <div className="w-20 h-20 shrink-0 overflow-hidden rounded-xl bg-black/50 border border-white/10 p-1 flex items-center justify-center">
                                             {item.resimUrl ? (
                                                 <img
                                                     src={item.resimUrl}
@@ -117,7 +117,7 @@ export function CartSidebar() {
 
                                             {/* Quantity Controls & Delete */}
                                             <div className="flex items-center justify-between pt-1">
-                                                <div className="flex items-center border border-white/15 rounded-xl bg-black/60 overflow-hidden shadow-inner">
+                                                <div className="flex items-center border border-white/15 rounded-xl bg-black/50 overflow-hidden shadow-inner">
                                                     <button
                                                         type="button"
                                                         aria-label={item.quantity <= 1 ? "Padam barangan" : "Kurangkan kuantiti"}
@@ -165,7 +165,7 @@ export function CartSidebar() {
 
                 {/* Footer */}
                 {cartItems.length > 0 && (
-                    <div className="border-t border-white/10 bg-[#030709] px-6 py-6 space-y-4">
+                    <div className="border-t border-white/10 bg-slate-950/60 px-6 py-6 space-y-4">
                         {/* Subtotal */}
                         <div className="flex justify-between items-center">
                             <span className="text-white/60 text-sm">Jumlah Kecil</span>

@@ -20,7 +20,7 @@ export function ProductFilters({
     return (
         <aside className={`${showFilters ? 'fixed inset-0 z-50 bg-black/70 backdrop-blur-sm md:relative md:bg-transparent' : 'hidden md:block'
             } md:w-64 md:shrink-0`}>
-            <div className={`${showFilters ? 'absolute right-0 top-0 bottom-0 w-80 bg-[#060d11] text-white shadow-2xl overflow-y-auto border-l border-white/10' : ''
+            <div className={`${showFilters ? 'absolute right-0 top-0 bottom-0 w-80 glass-panel-strong text-white shadow-2xl overflow-y-auto border-l border-white/10' : ''
                 } md:sticky md:top-36`}>
                 {/* Mobile Close Button */}
                 {showFilters && (
@@ -32,7 +32,7 @@ export function ProductFilters({
                     </div>
                 )}
 
-                <div className="bg-[#060d11] border border-white/10 rounded-2xl p-6 space-y-6 text-white">
+                <div className="glass-panel rounded-2xl p-6 space-y-6 text-white">
                     {/* Price Filter */}
                     <div>
                         <h3 className="font-bold text-white mb-4 flex items-center gap-2">
@@ -126,13 +126,13 @@ export function ProductFilters({
                         <select
                             value={sortBy}
                             onChange={(e) => applySorting(e.target.value)}
-                            className="w-full px-3 py-2.5 bg-black/60 border border-white/15 rounded-xl text-white focus:outline-none focus:border-emerald-500 transition-colors font-medium text-xs cursor-pointer"
+                            className="w-full px-3 py-2.5 bg-black/50 border border-white/15 rounded-xl text-white focus:outline-none focus:border-emerald-500 transition-colors font-medium text-xs cursor-pointer"
                         >
-                            <option value="newest" className="bg-[#060d11] text-white">Paling Baru</option>
-                            <option value="price-asc" className="bg-[#060d11] text-white">Harga (Rendah ke Tinggi)</option>
-                            <option value="price-desc" className="bg-[#060d11] text-white">Harga (Tinggi ke Rendah)</option>
-                            <option value="name-asc" className="bg-[#060d11] text-white">Nama (A-Z)</option>
-                            <option value="name-desc" className="bg-[#060d11] text-white">Nama (Z-A)</option>
+                            <option value="newest" className="bg-slate-950 text-white">Paling Baru</option>
+                            <option value="price-asc" className="bg-slate-950 text-white">Harga (Rendah ke Tinggi)</option>
+                            <option value="price-desc" className="bg-slate-950 text-white">Harga (Tinggi ke Rendah)</option>
+                            <option value="name-asc" className="bg-slate-950 text-white">Nama (A-Z)</option>
+                            <option value="name-desc" className="bg-slate-950 text-white">Nama (Z-A)</option>
                         </select>
                     </div>
                 </div>
