@@ -1,18 +1,17 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import SEO from '../components/SEO';
 import { useSettings } from '../context/SettingsContext';
 import api from '../lib/axios';
 
-import { HeroSection } from '../components/home/kasihku/HeroSection';
-import { TickerStrip } from '../components/home/kasihku/TickerStrip';
-import { BeliefSection } from '../components/home/kasihku/BeliefSection';
-import { BestSellers } from '../components/home/kasihku/BestSellers';
-import { TrustAwards } from '../components/home/kasihku/TrustAwards';
-import { HeritageTimeline } from '../components/home/kasihku/HeritageTimeline';
-import { AboutFactory } from '../components/home/kasihku/AboutFactory';
-import { FaqAccordion } from '../components/home/kasihku/FaqAccordion';
+import { GlassHero } from '../components/home/glass/GlassHero';
+import { GlassMarquee } from '../components/home/glass/GlassMarquee';
+import { GlassValue } from '../components/home/glass/GlassValue';
+import { GlassProducts } from '../components/home/glass/GlassProducts';
+import { GlassStats } from '../components/home/glass/GlassStats';
+import { GlassTimeline } from '../components/home/glass/GlassTimeline';
+import { GlassFaq } from '../components/home/glass/GlassFaq';
+import { GlassFooter } from '../components/home/glass/GlassFooter';
 import { MobileTabbar } from '../components/home/kasihku/MobileTabbar';
 
 export function EnterpriseHomePage() {
@@ -46,42 +45,29 @@ export function EnterpriseHomePage() {
         });
     };
 
-    // Flagship products from database
-    const pekKilang = products.find(p => p.slug === 'pek-kilang-dino-special') || KATEGORI.pekKilang;
-    const featured3DProduct = products.find(p => p.id === config.featuredProductId) || pekKilang;
-    const pekKeluarga = products.find(p => p.slug === 'pek-keluarga-dino-empire') || KATEGORI.pekKeluarga;
-    const tshirt = products.find(p => p.slug === 't-shirt-rasmi-dino-empire') || KATEGORI.tshirt;
-
     return (
-        <div className="min-h-screen overflow-x-hidden kk2-root">
+        <div className="min-h-screen overflow-x-hidden gl-root" style={{ background: '#0f0c29' }}>
             <SEO
                 title="DIN'O EMPIRE | Barangan Premium Terus Dari Kilang Kuala Ketil"
                 description="Beli pek makanan & barangan eksklusif berkualiti tinggi terus dari barisan pengeluaran Kilang Kuala Ketil. Jimat harga tanpa orang tengah, 100% Halal, pos pantas seluruh Malaysia."
                 canonical="https://dinoempire.my/"
             />
 
-            <HeroSection
-                heroHeadline={config.heroHeadline || "Kualiti kilang tanpa kompromi."}
-                heroSubtitle={config.heroSubtitle}
-                ctaPrimary={config.ctaPrimaryText || "Beli Pek Kilang (RM 28.00)"}
-                heroGrid={v2.heroGrid}
-                featuredProduct={featured3DProduct}
-                onAdd={handleAdd}
-            />
+            <GlassHero products={products} heroGrid={v2.heroGrid} onAdd={handleAdd} />
 
-            <TickerStrip items={v2.marquee} />
+            <GlassMarquee />
 
-            <BeliefSection beliefText={config.beliefText} />
+            <GlassValue />
 
-            <BestSellers products={products} fallbackProducts={[pekKilang, pekKeluarga, tshirt, featured3DProduct]} onAdd={handleAdd} />
+            <GlassProducts products={products} onAdd={handleAdd} />
 
-            <TrustAwards stats={v2.stats || STATS} anugerah={v2.anugerah || AWARDS} />
+            <GlassStats />
 
-            <AboutFactory tentangKami={v2.tentangKami} />
+            <GlassTimeline timeline={v2.timeline || TIMELINE} />
 
-            <HeritageTimeline timeline={v2.timeline || TIMELINE} />
+            <GlassFaq faq={v2.faq || FAQ} />
 
-            <FaqAccordion faq={v2.faq || FAQ} />
+            <GlassFooter />
 
             <MobileTabbar cartCount={cartItems.reduce((s, i) => s + (i.quantity || 1), 0)} />
         </div>
@@ -89,36 +75,6 @@ export function EnterpriseHomePage() {
 }
 
 /* ── Data statik (fallback bila CMS tiada) ── */
-const KATEGORI = {
-    pekKilang: {
-        id: '9c2410a7-f275-46d6-b4d7-0c44a54cedbd',
-        ad: "Pek Kilang DIN'O Special",
-        fiyat: 35.00,
-        indirimliFiyat: 28.00,
-        resimUrl: 'https://dino-empire.pages.dev/dino-logo.jpg',
-        stokAdedi: 200,
-        slug: 'pek-kilang-dino-special'
-    },
-    pekKeluarga: {
-        id: '4b75c9da-6e1d-47a1-aca8-9021d21f0f33',
-        ad: "Pek Keluarga DIN'O EMPIRE",
-        fiyat: 65.00,
-        indirimliFiyat: 50.00,
-        resimUrl: 'https://dino-empire.pages.dev/dino-logo.jpg',
-        stokAdedi: 150,
-        slug: 'pek-keluarga-dino-empire'
-    },
-    tshirt: {
-        id: 'a0e2c0ee-e9e4-486a-b1aa-c9f5d8b7b809',
-        ad: "T-Shirt Rasmi DIN'O EMPIRE",
-        fiyat: 45.00,
-        indirimliFiyat: 39.00,
-        resimUrl: 'https://dino-empire.pages.dev/dino-logo.jpg',
-        stokAdedi: 100,
-        slug: 't-shirt-rasmi-dino-empire'
-    }
-};
-
 const TIMELINE = [
     { yr: '2020', t: 'Mula Beroperasi', b: "DIN'O EMPIRE bermula — barangan terpilih gred eksklusif." },
     { yr: '2021', t: 'Pelanggan Meningkat', b: 'Pos pantas seluruh Malaysia melalui kurier berdaftar.' },
@@ -127,22 +83,6 @@ const TIMELINE = [
     { yr: '2024', t: 'Merch Rasmi', b: "T-Shirt rasmi DIN'O EMPIRE diperkenalkan." },
     { yr: '2026', t: 'Kedai Dalam Talian', b: 'Kedai dalam talian sendiri — terus dari kilang Kuala Ketil.' },
     { yr: '2030', t: 'Menuju Ke Hadapan', b: 'Matlamat kami: lebih banyak barangan gred kilang untuk semua.' }
-];
-
-const STATS = [
-    { n: '2,000+', t: 'pesanan diproses' },
-    { n: '100%', t: 'Halal & bersih' },
-    { n: '5', t: 'tahun berkhidmat' }
-];
-
-const AWARDS = [
-    { b: 'Halal JAKIM', s: 'Sijil rasmi', e: '🕌' },
-    { b: 'ISO 22000', s: 'Keselamatan makanan', e: '✅' },
-    { b: 'HACCP', s: 'Piawaian proses', e: '🛡️' },
-    { b: 'GMP', s: 'Amalan pengilangan', e: '⚙️' },
-    { b: 'MeSTI', s: 'Sijil makanan selamat', e: '🏅' },
-    { b: 'Pendaftaran SSM', s: 'Enterprise berdaftar', e: '📜' },
-    { b: 'Sijil Simpanan Makanan', s: 'Kilang berlesen', e: '🏭' }
 ];
 
 const FAQ = [

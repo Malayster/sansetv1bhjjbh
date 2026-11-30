@@ -756,63 +756,158 @@
 }
 
 /* ============================================================================
-   INTEGRASI TEMA ADMIN — bila admin pilih tema (ThemeSettingsTab), vars
-   --dino-* ditulis pada :root. Blok ini memetakan --dino-* → --kk2-*
-   supaya seluruh homepage ikut tema terpilih, kekal struktur Kasihku.
-   Tanpa tema (default), vars --kk2-* asal kekal digunakan.
+   TEMA GLASS (dari din-o-empire-glassmorphism-rebuild.html) — dipetakan ke
+   vars --kk2-* supaya SELURUH homepage pakai gaya glass, latar PLAIN
+   (tanpa gradient/blobs). Kekalkan struktur & nama kelas sedia ada.
    ============================================================================ */
 html.dino-themed {
-    --kk2-red: var(--dino-accent, #059669);
-    --kk2-deep: var(--dino-accent-hover, #047857);
-    --kk2-gold: var(--dino-warning, #fbbf24);
-    --kk2-ink: var(--dino-text, #0f172a);
-    --kk2-text: var(--dino-text-muted, #475569);
-    --kk2-muted: var(--dino-text-muted, #94a3b8);
-    --kk2-line: var(--dino-border, #e2e8f0);
-    --kk2-card: var(--dino-card, #ffffff);
-    --kk2-cream: var(--dino-section, #faf9f6);
-    --kk2-grey: var(--dino-section, #f1f5f9);
-    --kk2-blue: var(--dino-header-bg, #0c4a6e);
-    --kk2-display: var(--dino-font, 'Outfit', Inter, system-ui, sans-serif);
+    --kk2-red: var(--dino-accent, #7dd3fc);
+    --kk2-deep: var(--dino-accent-hover, #f0abfc);
+    --kk2-gold: var(--dino-warning, #fde68a);
+    --kk2-yellow: var(--dino-warning, #fde68a);
+    --kk2-blue: var(--dino-header-bg, #1e1b4b);
+    --kk2-ink: var(--dino-text, #f4f4fb);
+    --kk2-text: var(--dino-text-muted, rgba(244, 244, 251, .72));
+    --kk2-muted: var(--dino-text-muted, rgba(244, 244, 251, .72));
+    --kk2-line: var(--dino-border, rgba(255, 255, 255, .22));
+    --kk2-card: var(--dino-card, rgba(255, 255, 255, .08));
+    --kk2-cream: var(--dino-section, rgba(255, 255, 255, .05));
+    --kk2-grey: var(--dino-section, rgba(255, 255, 255, .05));
+    --kk2-display: var(--dino-font, 'Segoe UI', system-ui, sans-serif);
+    --kk2-body: var(--dino-font, 'Segoe UI', system-ui, sans-serif);
 }
-/* Seksyen latar ikut tema bila dino-themed aktif */
-html.dino-themed .kk2-sec--white { background: var(--dino-bg, #fff); }
+/* LATAR PLAIN — gradient sup primordial diganti warna rata */
+html.dino-themed .kk2-root {
+    background: var(--dino-bg, #0f0c29);
+    color: var(--dino-text, #f4f4fb);
+}
+html.dino-themed .kk2-sec--white,
 html.dino-themed .kk2-sec--cream,
-html.dino-themed .kk2-sec--grey { background: var(--dino-section, var(--kk2-cream)); }
-html.dino-themed .kk2-hero { background: var(--dino-bg, #fff); }
-html.dino-themed .kk2-header { background: var(--dino-header-bg, #fff); }
-html.dino-themed .kk2-header__brand b,
-html.dino-themed .kk2-nav a,
-html.dino-themed .kk2-iconbtn { color: var(--dino-text, #0f172a); }
-html.dino-themed .kk2-header { border-bottom-color: var(--dino-border, #e2e8f0); }
-html.dino-themed .kk2-search { background: var(--dino-section, #f1f5f9); border-color: var(--dino-border, #e2e8f0); }
-html.dino-themed .kk2-search input { color: var(--dino-text, #0f172a); }
-html.dino-themed .kk2-footer { background: var(--dino-footer-bg, #fff); }
-html.dino-themed .kk2-footer__links a,
-html.dino-themed .kk2-footer__cta-title,
-html.dino-themed .kk2-footer__tag { color: var(--dino-text, #0f172a); }
-html.dino-themed .kk2-footer__links h2,
-html.dino-themed .kk2-footer__contact h2 { color: var(--dino-text-muted, #94a3b8); }
-html.dino-themed .kk2-footer__contact { color: var(--dino-text-muted, #475569); }
+html.dino-themed .kk2-sec--grey,
+html.dino-themed .kk2-hero { background: var(--dino-bg, #0f0c29); }
+html.dino-themed .kk2-header { background: var(--dino-header-bg, #0f0c29); }
+html.dino-themed .kk2-belief { background: var(--dino-section, rgba(255, 255, 255, .05)); }
+html.dino-themed .kk2-sec--blue { background: var(--dino-section, rgba(255, 255, 255, .05)); }
+html.dino-themed .kk2-sec--gold { background: var(--dino-section, rgba(255, 255, 255, .05)); }
+html.dino-themed .kk2-ticker { background: var(--dino-section, rgba(255, 255, 255, .05)); }
+html.dino-themed .kk2-footer__top { background: var(--dino-section, rgba(255, 255, 255, .05)); }
 html.dino-themed .kk2-footer__bottom,
-html.dino-themed .kk2-footer__base { border-top-color: var(--dino-border, #e2e8f0); }
-html.dino-themed .kk2-tabbar { background: var(--dino-header-bg, #fff); border-top-color: var(--dino-border, #e2e8f0); }
-html.dino-themed .kk2-tab { color: var(--dino-text-muted, #94a3b8); }
-html.dino-themed .kk2-tab.is-active { color: var(--dino-accent, #059669); }
-html.dino-themed .kk2-card,
+html.dino-themed .kk2-footer__base { background: var(--dino-bg, #0f0c29); }
+html.dino-themed .kk2-tabbar { background: var(--dino-header-bg, #0f0c29); }
+
+/* KESAN GLASS pada semua kad & panel */
 html.dino-themed .kk2-bscard,
+html.dino-themed .kk2-card,
 html.dino-themed .kk2-cat,
-html.dino-themed .kk2-buy__item,
-html.dino-themed .kk2-faq__item,
 html.dino-themed .kk2-awards li,
 html.dino-themed .kk2-seg,
 html.dino-themed .kk2-tl2__eras li,
 html.dino-themed .kk2-prodcard,
-html.dino-themed .kk2-hcard { background: var(--dino-card, #fff); border-color: var(--dino-border, #e2e8f0); }
-html.dino-themed .kk2-belief { background: var(--dino-accent, #059669); }
-html.dino-themed .kk2-sec--blue { background: var(--dino-header-bg, #0c4a6e); }
-html.dino-themed .kk2-sec--gold { background: var(--dino-warning, #fbbf24); }
-html.dino-themed .kk2-root { background: var(--dino-bg, #fff); color: var(--dino-text, #0f172a); }
+html.dino-themed .kk2-buy__item,
+html.dino-themed .kk2-faq__item,
+html.dino-themed .kk2-panel,
+html.dino-themed .kk2-tabpill,
+html.dino-themed .kk2-hcard__badge,
+html.dino-themed .kk2-badge {
+    background: var(--dino-card, rgba(255, 255, 255, .08));
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid var(--dino-border, rgba(255, 255, 255, .22));
+    box-shadow: 0 8px 32px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .18);
+}
+html.dino-themed .kk2-bscard:hover,
+html.dino-themed .kk2-card:hover,
+html.dino-themed .kk2-cat:hover { background: var(--dino-card-strong, rgba(255, 255, 255, .14)); }
+
+/* Teks & aksen glass */
+html.dino-themed .kk2-lbl { color: var(--dino-accent, #7dd3fc); }
+html.dino-themed .kk2-h2 .kk2-script,
+html.dino-themed .kk2-hero__title .kk2-script { color: var(--dino-accent, #7dd3fc); }
+html.dino-themed .kk2-price { color: var(--dino-warning, #fde68a); }
+html.dino-themed .kk2-belief__title { color: #fff; }
+html.dino-themed .kk2-belief__copy { color: rgba(244, 244, 251, .72); }
+html.dino-themed .kk2-belief__copy .kk2-belief__lead { color: #fff; }
+html.dino-themed .kk2-belief .kk2-lbl { color: var(--dino-accent, #7dd3fc); }
+html.dino-themed .kk2-belief__title .kk2-script { color: var(--dino-warning, #fde68a); }
+html.dino-themed .kk2-rot { color: var(--dino-warning, #fde68a); }
+html.dino-themed .kk2-ticker { color: var(--dino-text, #f4f4fb); border-block: 1px solid var(--dino-border, rgba(255, 255, 255, .22)); }
+html.dino-themed .kk2-ticker__dot { color: var(--dino-accent-hover, #f0abfc); }
+html.dino-themed .kk2-btn--red,
+html.dino-themed .kk2-btn--primary { background: linear-gradient(135deg, var(--dino-accent, #7dd3fc), var(--dino-accent-hover, #f0abfc)); color: #0b1020; }
+html.dino-themed .kk2-btn--red:hover,
+html.dino-themed .kk2-btn--primary:hover { background: linear-gradient(135deg, var(--dino-accent-hover, #f0abfc), var(--dino-accent, #7dd3fc)); }
+html.dino-themed .kk2-btn--line { border-color: var(--dino-border, rgba(255, 255, 255, .22)); color: var(--dino-text, #f4f4fb); background: rgba(255, 255, 255, .09); }
+html.dino-themed .kk2-btn--line:hover { background: rgba(255, 255, 255, .18); }
+html.dino-themed .kk2-nav a { color: var(--dino-text, #f4f4fb); }
+html.dino-themed .kk2-nav a:hover { color: #fff; border-color: var(--dino-accent-hover, #f0abfc); }
+html.dino-themed .kk2-iconbtn { color: var(--dino-text, #f4f4fb); }
+html.dino-themed .kk2-iconbtn:hover { color: #fff; background: rgba(255, 255, 255, .12); }
+html.dino-themed .kk2-search { background: rgba(255, 255, 255, .1); border-color: var(--dino-border, rgba(255, 255, 255, .22)); }
+html.dino-themed .kk2-search input { color: var(--dino-text, #f4f4fb); }
+html.dino-themed .kk2-search input::placeholder { color: var(--dino-text-muted, rgba(244, 244, 251, .72)); }
+html.dino-themed .kk2-search button { background: linear-gradient(135deg, var(--dino-accent, #7dd3fc), var(--dino-accent-hover, #f0abfc)); color: #0b1020; }
+html.dino-themed .kk2-header__brand b { color: #fff; }
+html.dino-themed .kk2-header__brand span { color: var(--dino-text-muted, rgba(244, 244, 251, .72)); }
+html.dino-themed .kk2-header__logo-badge { background: linear-gradient(135deg, rgba(125, 211, 252, .35), rgba(240, 171, 252, .35)); }
+html.dino-themed .kk2-header { border-bottom-color: var(--dino-border, rgba(255, 255, 255, .22)); }
+html.dino-themed .kk2-footer__top a,
+html.dino-themed .kk2-footer__links a { color: #fff; }
+html.dino-themed .kk2-footer__links a:hover,
+html.dino-themed .kk2-footer__top a:hover { color: var(--dino-warning, #fde68a); }
+html.dino-themed .kk2-footer__brand b,
+html.dino-themed .kk2-footer__tag { color: #fff; }
+html.dino-themed .kk2-footer__tag,
+html.dino-themed .kk2-footer__line,
+html.dino-themed .kk2-footer__contact { color: var(--dino-text-muted, rgba(244, 244, 251, .72)); }
+html.dino-themed .kk2-footer__bottom,
+html.dino-themed .kk2-footer__base { border-top-color: var(--dino-border, rgba(255, 255, 255, .22)); }
+html.dino-themed .kk2-footer__base-in span { color: var(--dino-text-muted, rgba(244, 244, 251, .72)); }
+html.dino-themed .kk2-tab { color: var(--dino-text-muted, rgba(244, 244, 251, .72)); }
+html.dino-themed .kk2-tab.is-active { color: var(--dino-accent, #7dd3fc); }
+html.dino-themed .kk2-tab__count { background: var(--dino-accent-hover, #f0abfc); color: #1e1b4b; }
+html.dino-themed .kk2-floatcard { background: rgba(255, 255, 255, .14); border-color: var(--dino-border, rgba(255, 255, 255, .22)); }
+html.dino-themed .kk2-floatcard .kk2-lbl { color: var(--dino-accent, #7dd3fc); }
+html.dino-themed .kk2-floatcard .kk2-card__title { color: #fff; }
+html.dino-themed .kk2-ghost::before,
+html.dino-themed .kk2-sec--ghost::before { color: #fff; opacity: .08; }
+html.dino-themed .kk2-awards b,
+html.dino-themed .kk2-seg b,
+html.dino-themed .kk2-cat b,
+html.dino-themed .kk2-bscard__name { color: #fff; }
+html.dino-themed .kk2-awards span,
+html.dino-themed .kk2-seg span,
+html.dino-themed .kk2-cat small,
+html.dino-themed .kk2-bscard__price { color: var(--dino-text-muted, rgba(244, 244, 251, .72)); }
+html.dino-themed .kk2-bscard__brand { color: var(--dino-accent-hover, #f0abfc); }
+html.dino-themed .kk2-faq__item summary { color: #fff; }
+html.dino-themed .kk2-faq__item p { color: var(--dino-text-muted, rgba(244, 244, 251, .72)); }
+html.dino-themed .kk2-faq__item summary::after { color: var(--dino-accent, #7dd3fc); }
+html.dino-themed .kk2-stats dd { color: var(--dino-accent, #7dd3fc); }
+html.dino-themed .kk2-stats dt { color: var(--dino-text-muted, rgba(244, 244, 251, .72)); }
+html.dino-themed .kk2-tl2__yr { -webkit-text-stroke: 1px #fff; }
+html.dino-themed .kk2-tl2__eras li.is-now .kk2-tl2__yr { color: var(--dino-accent, #7dd3fc); -webkit-text-stroke: 0; }
+html.dino-themed .kk2-tl2__t { color: #fff; }
+html.dino-themed .kk2-tl2__b { color: var(--dino-text-muted, rgba(244, 244, 251, .72)); }
+html.dino-themed .kk2-tl2__eras::before,
+html.dino-themed .kk2-tl2__eras li + li { border-color: rgba(255, 255, 255, .22); }
+html.dino-themed .kk2-since__year b { -webkit-text-stroke: 2.5px var(--dino-accent, #7dd3fc); }
+html.dino-themed .kk2-since__count { border-left-color: var(--dino-warning, #fde68a); }
+html.dino-themed .kk2-since__count b { color: #fff; }
+html.dino-themed .kk2-since__count > span { color: var(--dino-text-muted, rgba(244, 244, 251, .72)); }
+html.dino-themed .kk2-link { color: var(--dino-accent, #7dd3fc); }
+html.dino-themed .kk2-link:hover { color: var(--dino-accent-hover, #f0abfc); }
+html.dino-themed .kk2-revtrack blockquote,
+html.dino-themed .kk2-revtrack cite b { color: #fff; }
+html.dino-themed .kk2-revtrack cite span { color: var(--dino-text-muted, rgba(244, 244, 251, .72)); }
+html.dino-themed .kk2-revtrack li { border-right-color: rgba(255, 255, 255, .22); }
+html.dino-themed .kk2-stars { color: var(--dino-accent-hover, #f0abfc); }
+html.dino-themed .kk2-buy__item { color: #fff; }
+html.dino-themed .kk2-buy__item span { color: var(--dino-text-muted, rgba(244, 244, 251, .72)); }
+html.dino-themed .kk2-buy__item .kk2-arr { color: var(--dino-accent, #7dd3fc); }
+html.dino-themed .kk2-panel__img { background: rgba(255, 255, 255, .05); }
+html.dino-themed .kk2-hcard { background: #1A0E0A; }
+html.dino-themed .kk2-herogrid__cell,
+html.dino-themed .kk2-aboutgrid__cell { border-color: var(--dino-border, rgba(255, 255, 255, .22)); background: rgba(255, 255, 255, .08); }
 
 /* ============================================================================
    HERO GRID IMEJ (baharu) — grid gambar kecil di bawah hero, dari CMS

@@ -366,6 +366,30 @@ export const COLOR_TEMPLATES = {
             error: '#ef4444',
             info: '#3b82f6'
         }
+    },
+
+    // === 5. TEMA GLASSMORPHISM ===
+    glassAurora: {
+        id: 'glass-aurora',
+        name: 'Glass Aurora (Glassmorphism)',
+        category: 'khas',
+        description: 'Latar ungu nilam rata dengan kad kaca lutsinar, aksen langit & fuchsia',
+        colors: {
+            bg: '#0f0c29',
+            card: 'rgba(255,255,255,.08)',
+            section: 'rgba(255,255,255,.05)',
+            headerBg: '#0f0c29',
+            footerBg: '#0f0c29',
+            text: '#f4f4fb',
+            textMuted: 'rgba(244,244,251,.72)',
+            accent: '#7dd3fc',
+            accentHover: '#f0abfc',
+            border: 'rgba(255,255,255,.22)',
+            success: '#6ee7b7',
+            warning: '#fde68a',
+            error: '#fda4af',
+            info: '#7dd3fc'
+        }
     }
 };
 
@@ -373,7 +397,7 @@ export const TEMPLATE_CATEGORIES = [
     { id: 'gelap', name: 'Tema Gelap', count: 4 },
     { id: 'terang', name: 'Tema Terang', count: 4 },
     { id: 'aksen', name: 'Warna Aksen', count: 5 },
-    { id: 'khas', name: 'Khas Jenama', count: 3 }
+    { id: 'khas', name: 'Khas Jenama', count: 4 }
 ];
 
 export function getTemplateById(id) {

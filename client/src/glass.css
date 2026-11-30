@@ -1,0 +1,160 @@
+/* ============================================================================
+   GLASSMORPHISM DESIGN SYSTEM — din-o-empire-glassmorphism-rebuild.html
+   Latar plain, kad kaca lutsinar, pill navbar, gradient aksen.
+   Semua kelas berprefix .gl- — digunakan oleh komponen homepage.
+   ============================================================================ */
+
+:root {
+    --gl-bg1: #0f0c29;
+    --gl-bg2: #302b63;
+    --gl-bg3: #24243e;
+    --gl-glass: rgba(255, 255, 255, .08);
+    --gl-glass-strong: rgba(255, 255, 255, .14);
+    --gl-stroke: rgba(255, 255, 255, .22);
+    --gl-text: #f4f4fb;
+    --gl-muted: rgba(244, 244, 251, .72);
+    --gl-accent: #7dd3fc;
+    --gl-accent2: #f0abfc;
+    --gl-gold: #fde68a;
+    --gl-radius: 22px;
+}
+
+/* ── KAD KACA ASAS ── */
+.gl-glass {
+    background: var(--gl-glass);
+    border: 1px solid var(--gl-stroke);
+    border-radius: var(--gl-radius);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .18);
+}
+.gl-glass:hover { background: var(--gl-glass-strong); }
+
+/* ── HERO (split dua lajur: kiri teks, kanan kad) ── */
+.gl-hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: center; padding: 70px 0 40px; }
+@media (max-width: 880px) { .gl-hero { grid-template-columns: 1fr; padding-top: 44px; } }
+.gl-pill {
+    display: inline-flex; align-items: center; gap: 8px; font-size: .8rem; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--gl-accent); border: 1px solid rgba(125, 211, 252, .4); border-radius: 999px; padding: 6px 14px; margin-bottom: 18px;
+    background: rgba(125, 211, 252, .08);
+}
+.gl-h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.15; font-weight: 800;
+    background: linear-gradient(90deg, #fff, var(--gl-accent), var(--gl-accent2));
+    -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 16px; }
+.gl-hero-sub { color: var(--gl-muted); max-width: 52ch; margin-bottom: 26px; }
+.gl-cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+.gl-btn {
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none; cursor: pointer; border: none;
+    padding: 13px 26px; border-radius: 999px; font-weight: 700; font-size: .95rem; transition: .25s;
+}
+.gl-btn-primary { color: #0b1020; background: linear-gradient(135deg, var(--gl-accent), var(--gl-accent2));
+    box-shadow: 0 10px 30px rgba(125, 211, 252, .35); }
+.gl-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 38px rgba(240, 171, 252, .45); }
+.gl-btn-ghost { color: #fff; background: rgba(255, 255, 255, .09); border: 1px solid var(--gl-stroke); backdrop-filter: blur(10px); }
+.gl-btn-ghost:hover { background: rgba(255, 255, 255, .18); }
+
+/* ── KAD PRODUK HERO ── */
+.gl-hero-card { padding: 28px; text-align: center; }
+.gl-hero-card .emoji { font-size: 3rem; }
+.gl-price { font-size: 2rem; font-weight: 800; color: var(--gl-gold); }
+.gl-price s { font-size: 1.05rem; color: var(--gl-muted); font-weight: 400; margin-left: 10px; }
+.gl-save-tag { display: inline-block; margin-top: 10px; font-size: .78rem; font-weight: 700; color: #065f46;
+    background: linear-gradient(135deg, #6ee7b7, #a7f3d0); border-radius: 999px; padding: 4px 12px; }
+
+/* ── MARQUEE ── */
+.gl-marquee { overflow: hidden; border-block: 1px solid var(--gl-stroke); background: rgba(255, 255, 255, .05);
+    backdrop-filter: blur(8px); margin: 30px 0 0; }
+.gl-track { display: flex; gap: 0; white-space: nowrap; animation: gl-scroll 28s linear infinite; padding: 12px 0; }
+.gl-track span { color: var(--gl-muted); font-size: .85rem; letter-spacing: 1.5px; text-transform: uppercase; }
+.gl-track b { color: var(--gl-accent2); margin: 0 18px; }
+@keyframes gl-scroll { to { transform: translateX(-50%); } }
+
+/* ── SEKSYEN ── */
+.gl-kicker { font-size: .78rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gl-accent); margin-bottom: 10px; }
+.gl-h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); font-weight: 800; margin-bottom: 14px; color: #fff; }
+.gl-sub { color: var(--gl-muted); max-width: 60ch; margin-bottom: 36px; }
+
+/* ── KAD NILAI (grid3) ── */
+.gl-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+@media (max-width: 880px) { .gl-grid3 { grid-template-columns: 1fr; } }
+.gl-vcard { padding: 26px; transition: transform .3s; }
+.gl-vcard:hover { transform: translateY(-6px); }
+.gl-vcard .ico { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 1.4rem; margin-bottom: 14px;
+    background: linear-gradient(135deg, rgba(125, 211, 252, .25), rgba(240, 171, 252, .25)); border: 1px solid var(--gl-stroke); }
+.gl-vcard h3 { font-size: 1.05rem; margin-bottom: 6px; color: #fff; }
+.gl-vcard p { color: var(--gl-muted); font-size: .92rem; }
+
+/* ── STATS ── */
+.gl-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; text-align: center; }
+@media (max-width: 880px) { .gl-stats { grid-template-columns: 1fr; } }
+.gl-stat { padding: 30px 20px; }
+.gl-stat .num { font-size: 2.4rem; font-weight: 800; background: linear-gradient(90deg, var(--gl-accent), var(--gl-accent2));
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+.gl-stat .lbl { color: var(--gl-muted); font-size: .9rem; }
+
+/* ── TIMELINE ── */
+.gl-timeline { position: relative; margin: 20px 0 0; padding-left: 34px; }
+.gl-timeline::before { content: ""; position: absolute; left: 11px; top: 6px; bottom: 6px; width: 2px;
+    background: linear-gradient(var(--gl-accent), var(--gl-accent2)); }
+.gl-tl { position: relative; margin-bottom: 20px; padding: 18px 22px; }
+.gl-tl::before { content: ""; position: absolute; left: -30px; top: 24px; width: 12px; height: 12px; border-radius: 50%;
+    background: var(--gl-accent2); box-shadow: 0 0 12px var(--gl-accent2); }
+.gl-tl .yr { font-size: .78rem; font-weight: 800; letter-spacing: 1px; color: var(--gl-accent); }
+.gl-tl h3 { font-size: 1rem; margin: 2px 0; color: #fff; }
+.gl-tl p { color: var(--gl-muted); font-size: .9rem; }
+
+/* ── SIJIL ── */
+.gl-cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.gl-cert { display: flex; align-items: center; gap: 14px; padding: 18px 20px; }
+.gl-cert .ci { font-size: 1.6rem; }
+.gl-cert b { display: block; font-size: .95rem; color: #fff; }
+.gl-cert small { color: var(--gl-muted); }
+
+/* ── FAQ ── */
+.gl-faq details { margin-bottom: 14px; padding: 18px 22px; cursor: pointer; }
+.gl-faq summary { font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; color: #fff; }
+.gl-faq summary::after { content: "+"; font-size: 1.3rem; color: var(--gl-accent); transition: .25s; }
+.gl-faq details[open] summary::after { transform: rotate(45deg); }
+.gl-faq details p { color: var(--gl-muted); margin-top: 10px; font-size: .93rem; }
+
+/* ── PRODUK GRID ── */
+.gl-prod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+@media (max-width: 880px) { .gl-prod-grid { grid-template-columns: 1fr; } }
+.gl-prod { padding: 26px; display: flex; flex-direction: column; gap: 10px; transition: transform .3s; }
+.gl-prod:hover { transform: translateY(-6px); }
+.gl-prod .thumb { height: 130px; border-radius: 16px; display: grid; place-items: center; font-size: 3rem;
+    background: linear-gradient(135deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .04)); border: 1px solid var(--gl-stroke); }
+.gl-prod .tag { font-size: .72rem; letter-spacing: 1px; text-transform: uppercase; color: var(--gl-accent2); }
+.gl-prod h3 { font-size: 1.05rem; color: #fff; }
+.gl-prod .prow { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+.gl-add { cursor: pointer; border: 1px solid var(--gl-stroke); background: rgba(255, 255, 255, .1); color: #fff;
+    padding: 9px 16px; border-radius: 999px; font-size: .85rem; font-weight: 700; transition: .25s; }
+.gl-add:hover { background: linear-gradient(135deg, var(--gl-accent), var(--gl-accent2)); color: #0b1020; }
+
+/* ── NAVBAR PILL ── */
+.gl-nav {
+    position: sticky; top: 16px; z-index: 50;
+    margin: 16px auto 0; max-width: 1160px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 20px; border-radius: 999px;
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid var(--gl-stroke);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, .35);
+}
+.gl-nav__brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .5px; font-size: 1.05rem; color: #fff; }
+.gl-nav__logo { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 1.2rem;
+    background: linear-gradient(135deg, rgba(125, 211, 252, .35), rgba(240, 171, 252, .35));
+    border: 1px solid var(--gl-stroke); }
+.gl-nav__links { display: flex; gap: 6px; }
+.gl-nav__links a { color: var(--gl-muted); text-decoration: none; font-size: .9rem; padding: 8px 14px; border-radius: 999px; transition: .25s; }
+.gl-nav__links a:hover, .gl-nav__links a.active { color: #fff; background: rgba(255, 255, 255, .12); }
+.gl-nav__cart { display: flex; align-items: center; gap: 8px; cursor: pointer; border: 1px solid var(--gl-stroke);
+    background: rgba(255, 255, 255, .1); color: #fff; padding: 9px 16px; border-radius: 999px; font-size: .9rem; transition: .25s; }
+.gl-nav__cart:hover { background: rgba(255, 255, 255, .2); }
+
+/* ── KANDUNGAN STATIK & FOOTER GLASS ── */
+.gl-wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+.gl-footer { border-top: 1px solid var(--gl-stroke); background: rgba(255, 255, 255, .04);
+    backdrop-filter: blur(10px); padding: 36px 0; text-align: center; color: var(--gl-muted); font-size: .88rem; }
+.gl-footer .fb { font-weight: 800; color: #fff; font-size: 1rem; letter-spacing: .5px; margin-bottom: 6px; }
