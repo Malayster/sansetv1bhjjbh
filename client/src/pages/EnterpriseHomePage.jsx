@@ -39,7 +39,11 @@ export function EnterpriseHomePage() {
 
     const cartCount = cartItems.reduce((sum, item) => sum + (item.quantity || 1), 0);
 
-    const config = cms?.homepage_config || {};
+    // CMS v2: homepage_v2 (baru) dengan fallback homepage_config (lama)
+    const v2 = cms?.homepage_v2 || {};
+    const config = { ...cms?.homepage_config, ...v2 };
+    // Konten kategori bergambar (gaya Kasihku) — CMS boleh atur, fallback produk sebenar
+    const kategoriV2 = v2.kategori || null;
     const heroHeadline = config.heroHeadline || "Kualiti kilang tanpa kompromi.";
     const heroSubtitle = config.heroSubtitle || "Nikmati pelbagai barangan terpilih gred eksklusif diproses bersih mengikut piawaian ketat Halal terus dari kilang pengeluaran kami. Dapatkan penjimatan sehingga 35% tanpa melalui orang tengah, dihantar terus ke depan pintu rumah anda.";
     const heroBadge = config.heroBadge || "PRODUK SEGAR HARIAN: TERUS DARI KILANG KUALA KETIL";
@@ -53,6 +57,21 @@ export function EnterpriseHomePage() {
                 if (Array.isArray(list)) setProducts(list);
             })
             .catch(() => {});
+    }, []);
+
+    // Parallax ringan hero di PC — tulis CSS var, GPU transform sahaja
+    useEffect(() => {
+        if (window.matchMedia('(max-width: 1023px)').matches) return;
+        let raf = null;
+        const onScroll = () => {
+            if (raf) return;
+            raf = requestAnimationFrame(() => {
+                document.documentElement.style.setProperty('--scroll-parallax', String(window.scrollY));
+                raf = null;
+            });
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => { window.removeEventListener('scroll', onScroll); if (raf) cancelAnimationFrame(raf); };
     }, []);
 
     // Flagship products from database
@@ -123,15 +142,22 @@ export function EnterpriseHomePage() {
             />
 
 
-            {/* ── 2. HERO SECTION DENGAN 3D PARALLAX SHOWCASE ── */}
-            <section className="relative pt-10 pb-14 md:pt-20 md:pb-28 overflow-hidden">
-                {/* Iridescent Glow Background */}
-                <div
-                    className="absolute top-1/4 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[450px] rounded-full blur-[140px] pointer-events-none opacity-25"
-                    style={{ background: 'radial-gradient(circle, var(--dino-accent, #10b981) 0%, transparent 70%)' }}
-                ></div>
+            {/* ── 2. HERO PARALLAX BERIMEJ (gaya Kasihku) — fullscreen, teks + item overlay ── */}
+            <section className="relative min-h-[92svh] sm:min-h-[88vh] flex items-center overflow-hidden">
+                {/* Latar imej parallax berlapis */}
+                <div className="hero-parallax-wrap">
+                    <img
+                        src={v2.heroImage || featured3DProduct.resimUrl}
+                        alt=""
+                        aria-hidden="true"
+                        className="hero-parallax-img"
+                        loading="eager"
+                    />
+                    {/* Vignette gelap untuk keterbacaan teks (lebih gelap bawah) */}
+                    <div className="hero-parallax-shade"></div>
+                </div>
 
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-16 pb-10 md:pt-28 md:pb-20">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                         {/* Left Column: Editorial Headline & Value Proposition */}
                         <div className="lg:col-span-7 text-left space-y-6">
@@ -182,18 +208,31 @@ export function EnterpriseHomePage() {
                                 </div>
                             </div>
                         </div>
+                    </div>
 
-                        {/* Right Column: Parallax di PC sahaja; telefon/tablet guna gambar besar statik */}
-                        <div className="hidden lg:flex lg:col-span-5 justify-center">
-                            <ParallaxProductCard product={featured3DProduct} customDiscountText={discountText} />
-                        </div>
-                        {/* Gambar produk besar (telefon & tablet) */}
-                        <div className="lg:hidden glass-photo aspect-[4/3] sm:aspect-[16/10] w-full mt-2">
-                            <img src={featured3DProduct.resimUrl} alt={featured3DProduct.ad} loading="eager" />
-                            <figcaption className="absolute bottom-0 left-0 right-0 z-10 p-4 flex items-center justify-between gap-2">
-                                <span className="text-sm font-bold text-white truncate">{featured3DProduct.ad}</span>
-                                <span className="text-sm font-black text-amber-400 font-mono shrink-0">RM {Number(featured3DProduct.indirimliFiyat || featured3DProduct.fiyat || 0).toFixed(2)}</span>
-                            </figcaption>
+                    {/* ITEM KAD DALAM HERO — produk featured terapung (gaya Kasihku) */}
+                    <div className="mt-10 md:mt-14 max-w-md ml-0 lg:ml-auto">
+                        <div className="glass-panel-strong rounded-3xl p-4 sm:p-5 flex items-center gap-4">
+                            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden shrink-0 bg-black/40 border border-white/10">
+                                <img src={featured3DProduct.resimUrl} alt={featured3DProduct.ad} className="w-full h-full object-cover" loading="eager" />
+                            </div>
+                            <div className="flex-1 min-w-0">
+                                <span className="text-[9px] font-mono font-black uppercase tracking-widest text-amber-400 block">
+                                    {discountText} • Pilihan Pembeli
+                                </span>
+                                <h3 className="text-sm sm:text-base font-extrabold text-white truncate mt-0.5">{featured3DProduct.ad}</h3>
+                                <div className="flex items-baseline gap-2 mt-0.5">
+                                    <span className="text-lg sm:text-xl font-black text-emerald-400 font-mono">RM {Number(featured3DProduct.indirimliFiyat || featured3DProduct.fiyat || 0).toFixed(2)}</span>
+                                    <span className="text-xs text-white/40 line-through font-mono">RM {Number(featured3DProduct.fiyat || 0).toFixed(2)}</span>
+                                </div>
+                            </div>
+                            <button
+                                onClick={() => handleTabAddToCart(featured3DProduct, 1)}
+                                className="p-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black transition active:scale-95 shrink-0 cursor-pointer"
+                                title="Tambah ke troli"
+                            >
+                                <ShoppingBag className="w-5 h-5 fill-black" />
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -214,31 +253,75 @@ export function EnterpriseHomePage() {
                 </div>
             </section>
 
-            {/* ── 3. INFINITE CUSTOMER TRUST & FACTORY MARQUEE ── */}
-            <section className="py-8 border-y border-white/10 bg-black/40 relative overflow-hidden">
-                <div className="flex overflow-x-hidden space-x-10 py-2 [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]">
-                    <div className="flex items-center space-x-10 animate-[marquee_25s_linear_infinite] shrink-0 font-mono font-bold text-xs text-white/70 uppercase tracking-widest">
-                        <span className="flex items-center gap-2 text-white px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30">
-                            <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div> 100% HALAL DISAHKAN
-                        </span>
-                        <span>TERUS DARI KILANG KUALA KETIL</span>
-                        <span className="text-emerald-400">PENGHANTARAN PANTAS EASYPARCEL</span>
-                        <span>PEMBAYARAN FPX SELAMAT TOYYIBPAY</span>
-                        <span className="text-amber-400">LEBIH 15,000+ KELUARGA BERPUAS HATI</span>
-                        <span>JAMINAN GANTIAN JIKA BUNGKUSAN ROSAK</span>
-                        <span>BEBAS BAHAN PENGAWET MERBAHAYA</span>
-                    </div>
-                    <div className="flex items-center space-x-10 animate-[marquee_25s_linear_infinite] shrink-0 font-mono font-bold text-xs text-white/70 uppercase tracking-widest" aria-hidden="true">
-                        <span className="flex items-center gap-2 text-white px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30">
-                            <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div> 100% HALAL DISAHKAN
-                        </span>
-                        <span>TERUS DARI KILANG KUALA KETIL</span>
-                        <span className="text-emerald-400">PENGHANTARAN PANTAS EASYPARCEL</span>
-                        <span>PEMBAYARAN FPX SELAMAT TOYYIBPAY</span>
-                        <span className="text-amber-400">LEBIH 15,000+ KELUARGA BERPUAS HATI</span>
-                        <span>JAMINAN GANTIAN JIKA BUNGKUSAN ROSAK</span>
-                        <span>BEBAS BAHAN PENGAWET MERBAHAYA</span>
-                    </div>
+            {/* ── 3. MARQUEE TAGLINE (gaya Kasihku) — besar, tebal, berulang ── */}
+            <section className="py-5 sm:py-7 border-y border-white/10 bg-black/40 relative overflow-hidden">
+                <div className="flex overflow-x-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+                    {[0, 1].map((copy) => (
+                        <div key={copy} aria-hidden={copy === 1} className="flex items-center space-x-6 sm:space-x-10 animate-[marquee_28s_linear_infinite] shrink-0 font-black text-lg sm:text-2xl md:text-3xl uppercase tracking-tight text-white/90 pr-6 sm:pr-10">
+                            {(v2.marquee || ['100% Halal Jakim', 'Terus Dari Kilang', 'Rangup Dimasak', 'Pos 24-48 Jam', 'Sejak 2020', 'Sentiasa Jadi']).map((t, i) => (
+                                <span key={i} className="flex items-center gap-6 sm:gap-10">
+                                    <span className={i % 3 === 0 ? 'text-emerald-400' : i % 3 === 2 ? 'text-amber-400' : 'text-white/90'}>{t}</span>
+                                    <span className="w-2 h-2 rounded-full bg-emerald-400/60 shrink-0"></span>
+                                </span>
+                            ))}
+                        </div>
+                    ))}
+                </div>
+            </section>
+
+            {/* ── 3.5 KEPERCAYAAN KAMI (gaya "Our belief" Kasihku) ── */}
+            <section className="relative z-10 py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <span className="text-xs font-mono uppercase tracking-widest text-emerald-400 block mb-4">Kepercayaan Kami</span>
+                <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.15] max-w-4xl mx-auto">
+                    Sentiasa Jadi dengan Mudah. dengan Segar. dengan Halal. dengan Cepat.
+                    <span className="text-emerald-400"> & Sentiasa Juara.</span>
+                </h2>
+                <p className="mt-6 text-base sm:text-lg text-white/60 max-w-2xl mx-auto">
+                    {v2.beliefText || "Tiada siapa lahir sebagai pakar. Kami buang teka-teki pembelian berkualiti — anda ambil pujian sahaja."}
+                </p>
+            </section>
+
+            {/* ── 3.8 TIGA KATEGORI PRODUK BERGAMBAR (gaya Krispiku/Quicku/Essence Kasihku) ── */}
+            <section className="relative z-10 py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-2xl mb-12">
+                    <span className="text-xs font-mono uppercase tracking-widest text-amber-400 block mb-2">Pilihan Utama</span>
+                    <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white">Cari Kegemaran Anda</h2>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {/* Kategori 1: Pek Kilang */}
+                    {(() => {
+                        const kats = kategoriV2 || [
+                            {
+                                nama: 'Pek Kilang', tagline: 'Jimat Jadi.', desc: 'Harga terus kilang tanpa orang tengah. Jimat sehingga 35% setiap belian.',
+                                img: pekKilang.resimUrl, slug: '/kedai?filter=featured', aksen: 'emerald'
+                            },
+                            {
+                                nama: 'Pek Keluarga', tagline: 'Bersama Jadi.', desc: 'Saiz besar seisi keluarga — jimat lebih, kongsi lebih.',
+                                img: pekKeluarga.resimUrl, slug: '/kedai', aksen: 'cyan'
+                            },
+                            {
+                                nama: 'Merch Rasmi', tagline: 'Gaya Jadi.', desc: 'T-Shirt cotton sulaman kemas — identiti sebenar DIN\'O.',
+                                img: tshirt.resimUrl, slug: '/kedai', aksen: 'amber'
+                            }
+                        ];
+                        return kats.map((k, i) => (
+                            <div key={i} className="glass-photo aspect-[4/5] cursor-pointer group" onClick={() => navigate(k.slug)}>
+                                <img src={k.img} alt={k.nama} loading="lazy" />
+                                <figcaption className="absolute inset-x-0 bottom-0 z-10 p-6 text-left">
+                                    <span className={`text-[10px] font-mono font-black uppercase tracking-widest block mb-1 ${
+                                        k.aksen === 'emerald' ? 'text-emerald-400' : k.aksen === 'cyan' ? 'text-cyan-400' : 'text-amber-400'
+                                    }`}>
+                                        {k.nama} · {k.tagline}
+                                    </span>
+                                    <h3 className="text-xl font-black text-white leading-tight">{k.desc}</h3>
+                                    <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-black text-white/90 group-hover:text-amber-400 transition">
+                                        Terokai <ArrowRight size={13} className="group-hover:translate-x-1 transition" />
+                                    </span>
+                                </figcaption>
+                            </div>
+                        ));
+                    })()}
                 </div>
             </section>
 
@@ -365,6 +448,50 @@ export function EnterpriseHomePage() {
 
             {/* ── 5. TEMPAT KHAS VIDEO EMBED TIKTOK ── */}
             <TikTokVideoShowcase products={products} />
+
+            {/* ── 5.5 UNTUK MASA YANG BERHARGA (gaya resipi Kasihku) + 3D TOUR ── */}
+            <section className="relative z-10 py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="text-center max-w-2xl mx-auto mb-12">
+                    <span className="text-xs font-mono uppercase tracking-widest text-emerald-400 block mb-2">Untuk Masa Yang Berharga</span>
+                    <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white">Apa anda masak hari ini?</h2>
+                    <p className="mt-3 text-base text-white/60">Setiap momen berbaloi dengan bahan gred kilang. Pilih momen anda.</p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {(v2.momen || [
+                        { tajuk: 'Makan Keluarga', contoh: 'Rendang Tok · Ayam Goreng Berempah', img: pekKeluarga.resimUrl, slug: '/kedai' },
+                        { tajuk: 'Hari Raya & Perayaan', contoh: 'Kek Kukus · Tart Nenas', img: pekKilang.resimUrl, slug: '/bina-box' },
+                        { tajuk: 'Resipi Pantas', contoh: 'Puding Roti · Jelly Cawan', img: tshirt.resimUrl, slug: '/langganan' }
+                    ]).map((m, i) => (
+                        <div key={i} className="glass-photo aspect-[4/3] cursor-pointer group" onClick={() => navigate(m.slug)}>
+                            <img src={m.img} alt={m.tajuk} loading="lazy" />
+                            <figcaption className="absolute inset-x-0 bottom-0 z-10 p-5 text-left">
+                                <span className="text-[10px] font-mono uppercase tracking-widest text-white/60 block">Pilih Momen</span>
+                                <h3 className="text-lg font-black text-white">{m.tajuk}</h3>
+                                <span className="text-[11px] text-white/70 block truncate">{m.contoh}</span>
+                                <span className="mt-2 inline-flex items-center gap-1 text-xs font-black text-emerald-400 group-hover:text-amber-400 transition">
+                                    Lihat Resepi & Produk <ArrowRight size={12} className="group-hover:translate-x-1 transition" />
+                                </span>
+                            </figcaption>
+                        </div>
+                    ))}
+                </div>
+
+                {/* 3D TOUR — panel kilang berimej (gaya "Take the 3D tour") */}
+                <div className="mt-10 glass-photo min-h-[260px] sm:min-h-[340px] flex items-end cursor-pointer group" onClick={() => navigate('/tentang')}>
+                    <img src={featured3DProduct.resimUrl} alt="Kilang DIN'O EMPIRE" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+                    <div className="relative z-10 p-6 sm:p-10 w-full flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div>
+                            <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-400 block">Jelajah 360°</span>
+                            <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight">Lawatan 3D: Dari kilang ke meja anda</h3>
+                            <p className="text-xs sm:text-sm text-white/70 mt-1">Lihat bagaimana barangan anda diproses, dibungkus dan dihantar.</p>
+                        </div>
+                        <span className="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black text-xs font-black tracking-wide group-hover:bg-amber-400 transition cursor-pointer">
+                            Mula Lawatan <ArrowRight size={14} />
+                        </span>
+                    </div>
+                </div>
+            </section>
 
             {/* ── 6. MODULAR PRODUCT SWITCHER ("PILIH MENGIKUT KEPERLUAN ANDA") ── */}
             <section className="py-14 sm:py-24 border-t border-white/10 relative">

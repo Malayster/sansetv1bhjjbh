@@ -3,6 +3,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import {
     LayoutDashboard,
+    Home,
     Package,
     Layers,
     ShoppingBag,
@@ -74,6 +75,7 @@ import { SalesAnalyticsCharts } from '../../components/admin/SalesAnalyticsChart
 import { OrderPrintSlipModal } from '../../components/admin/OrderPrintSlipModal';
 import { ElderlyUserGuideModal } from '../../components/admin/ElderlyUserGuideModal';
 import { GuideImagesTab } from '../../components/admin/GuideImagesTab';
+import { HomepageV2Tab } from '../../components/admin/HomepageV2Tab';
 import ImageUploader from '../../components/common/ImageUploader';
 
 export function AdminDashboardPage() {
@@ -1291,7 +1293,8 @@ export function AdminDashboardPage() {
                                     { id: 'returns', label: 'Pemulangan', icon: RotateCcw },
                                     { id: 'settings', label: 'Tetapan & Mod Cuti', icon: Settings, badge: holidayMode.active ? 'Cuti Aktif' : null },
                                     { id: 'audit', label: 'Jejak Audit', icon: ShieldCheck },
-                                    { id: 'guideimages', label: 'Imej Manual', icon: Images }
+                                    { id: 'guideimages', label: 'Imej Manual', icon: Images },
+                                    { id: 'homepagev2', label: 'Kandungan Homepage', icon: Home }
                                 ].map(item => {
                                     const Icon = item.icon;
                                     const isActive = activeTab === item.id;
@@ -1396,7 +1399,8 @@ export function AdminDashboardPage() {
                         { id: 'returns', label: 'Pemulangan', icon: RotateCcw },
                         { id: 'settings', label: 'Tetapan & Mod Cuti', icon: Settings, badge: holidayMode.active ? 'Cuti Aktif' : null },
                         { id: 'audit', label: 'Jejak Audit', icon: ShieldCheck },
-                        { id: 'guideimages', label: 'Imej Manual', icon: Images }
+                        { id: 'guideimages', label: 'Imej Manual', icon: Images },
+                                    { id: 'homepagev2', label: 'Kandungan Homepage', icon: Home }
                     ].map(item => {
                         const Icon = item.icon;
                         const isActive = activeTab === item.id;
@@ -2009,6 +2013,11 @@ export function AdminDashboardPage() {
                 {/* Tab Imej Manual Pentadbir */}
                 {activeTab === 'guideimages' && (
                     <GuideImagesTab />
+                )}
+
+                {/* Tab Kandungan Homepage V2 */}
+                {activeTab === 'homepagev2' && (
+                    <HomepageV2Tab />
                 )}
 
                 {/* Tab Pengurusan Produk */}

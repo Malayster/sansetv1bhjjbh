@@ -1515,3 +1515,37 @@ html[data-dino-mode="light"] .from-white\/\[0\.05\],
         row-gap: 0.5rem;
     }
 }
+
+
+/* ============================================================================
+   HERO PARALLAX BERIMEJ (gaya Kasihku) — fullscreen, teks + item overlay
+   ============================================================================ */
+.hero-parallax-wrap {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+}
+.hero-parallax-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    /* Parallax ringan di PC sahaja — telefon statik (perf & iOS Safari) */
+    will-change: transform;
+}
+@media (min-width: 1024px) {
+    .hero-parallax-img {
+        transform: translateY(calc(var(--scroll-parallax, 0) * 0.18));
+        scale: 1.12;
+    }
+}
+.hero-parallax-shade {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to bottom, rgba(2, 5, 8, 0.55), rgba(2, 5, 8, 0.25) 40%, rgba(2, 5, 8, 0.88)),
+        radial-gradient(ellipse at center, transparent 0%, rgba(2, 5, 8, 0.35) 100%);
+}
+/* Keterbacaan teks hero di atas imej */
+.hero-parallax-wrap ~ .relative img { user-select: none; }
