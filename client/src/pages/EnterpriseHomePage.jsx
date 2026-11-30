@@ -140,61 +140,31 @@ export function EnterpriseHomePage() {
             />
 
 
-            {/* ── 2. HERO GAYA KASIHU — latar cerah, teks tengah besar, gambar produk bawah ── */}
-            <section className="v5kk-hero">
-                <div className="v5kk-hero__copy">
-                    <div className="v5kk-kicker v5kk-rise">
-                        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                        <span>{heroBadge}</span>
-                    </div>
-
-                    <h1 className="v5kk-hero__title v5kk-rise v5kk-d1">
-                        {heroHeadline.split(' ').map((w, i) =>
-                            i === heroHeadline.split(' ').length - 1
-                                ? <span key={i} className="v5kk-script">{w}</span>
-                                : `${w} `
+            {/* ── 2. HERO (kk2 clone Kasihku 1:1) — putih, center, photo settle+drift ── */}
+            <section className="kk2-hero">
+                <div className="kk2-hero__copy">
+                    <p className="kk2-lbl kk2-rise">{heroBadge}</p>
+                    <h1 className="kk2-hero__title kk2-rise kk2-d1">
+                        {heroHeadline.split(' ').map((w, i, arr) =>
+                            i === arr.length - 1 ? <span key={i} className="kk2-script">{w}</span> : `${w} `
                         )}
                     </h1>
-
-                    <p className="v5kk-hero__sub v5kk-rise v5kk-d2">{heroSubtitle}</p>
-
-                    <div className="v5kk-btns v5kk-rise v5kk-d3">
-                        <button
-                            onClick={() => handleTabAddToCart(featured3DProduct, 1)}
-                            className="v5kk-btn v5kk-btn--primary cursor-pointer"
-                        >
+                    <p className="kk2-hero__sub kk2-rise kk2-d2">{heroSubtitle}</p>
+                    <div className="kk2-btns kk2-rise kk2-d3">
+                        <button onClick={() => handleTabAddToCart(featured3DProduct, 1)} className="kk2-btn kk2-btn--primary cursor-pointer">
                             <ShoppingBag className="w-4 h-4" />
                             <span>{ctaPrimary || `Beli ${featured3DProduct.ad}`}</span>
                         </button>
-                        <button
-                            onClick={() => navigate('/kedai')}
-                            className="v5kk-btn v5kk-btn--ghost cursor-pointer"
-                        >
-                            <span>Lihat Semua Produk</span>
-                            <ArrowRight className="w-4 h-4" />
-                        </button>
-                        <button
-                            onClick={() => navigate('/tentang')}
-                            className="v5kk-btn v5kk-btn--ghost cursor-pointer"
-                        >
-                            <span>Lawatan 3D: Dari kilang ke meja</span>
-                        </button>
+                        <button onClick={() => navigate('/kedai')} className="kk2-btn kk2-btn--line cursor-pointer">Lihat Semua Produk</button>
+                        <button onClick={() => navigate('/tentang')} className="kk2-btn kk2-btn--line cursor-pointer">Lawatan 3D: Dari kilang ke meja</button>
                     </div>
                 </div>
 
-                {/* Gambar produk besar — melimpah sedikit, animasi settle + drift kekal */}
-                <div className="v5kk-hero__photo">
-                    <img
-                        src={v2.heroImage || featured3DProduct.resimUrl}
-                        alt={featured3DProduct.ad}
-                        loading="eager"
-                    />
-                    {/* Kad item terapung atas gambar (gaya Kasihku) */}
-                    <div className="v5kk-floatcard">
-                        <div className="v5kk-floatcard__img">
-                            <img src={featured3DProduct.resimUrl} alt="" loading="lazy" />
-                        </div>
-                        <div className="flex-1 min-w-0 text-left">
+                <div className="kk2-hero__photo">
+                    <img src={v2.heroImage || featured3DProduct.resimUrl} alt={featured3DProduct.ad} loading="eager" />
+                    <div className="kk2-floatcard">
+                        <div className="kk2-floatcard__img"><img src={featured3DProduct.resimUrl} alt="" loading="lazy" /></div>
+                        <div className="flex-1 min-w-0">
                             <span className="text-[9px] font-mono font-black uppercase tracking-widest text-amber-600 block">{discountText} • Pilihan Pembeli</span>
                             <h3 className="text-sm sm:text-base font-extrabold text-slate-900 truncate">{featured3DProduct.ad}</h3>
                             <div className="flex items-baseline gap-2">
@@ -202,18 +172,14 @@ export function EnterpriseHomePage() {
                                 <span className="text-xs text-slate-400 line-through font-mono">RM {Number(featured3DProduct.fiyat || 0).toFixed(2)}</span>
                             </div>
                         </div>
-                        <button
-                            onClick={() => handleTabAddToCart(featured3DProduct, 1)}
-                            className="p-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white transition active:scale-95 shrink-0 cursor-pointer"
-                            title="Tambah ke troli"
-                        >
+                        <button onClick={() => handleTabAddToCart(featured3DProduct, 1)} className="p-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white transition active:scale-95 shrink-0 cursor-pointer" title="Tambah ke troli">
                             <ShoppingBag className="w-5 h-5" />
                         </button>
                     </div>
                 </div>
             </section>
 
-            {/* ── 2.5 GALERI GAMBAR KACA (produk sebenar dari CDN) ── */}
+{/* ── 2.5 GALERI GAMBAR KACA (produk sebenar dari CDN) ── */}
             <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 sm:mt-6 mb-4">
                 <div className="hero-gallery">
                     {[featured3DProduct, pekKilang, pekKeluarga, tshirt].filter(Boolean).map((p, i) => (
@@ -228,7 +194,7 @@ export function EnterpriseHomePage() {
                 </div>
             </section>
 
-            {/* ── 3. TICKER 52px (klon .v5-ticker Kasihku) ── */}
+            {/* ── 3. TICKER 52px (klon v5-ticker — 40s, pause hover) ── */}
             <section className="kk2-ticker">
                 <div className="kk2-ticker__track">
                     {[0, 1, 2, 3].map((copy) => (
@@ -241,7 +207,7 @@ export function EnterpriseHomePage() {
                 </div>
             </section>
 
-            {/* ── 4. KEPERCAYAAN KAMI (klon .v5-belief — latar aksen + ayat berputar) ── */}
+            {/* ── 4. BELIEF (klon v5-belief — latar aksen + ayat berputar 15s) ── */}
             <section className="kk2-belief">
                 <div className="kk2-in">
                     <span className="kk2-lbl">Kepercayaan Kami</span>
