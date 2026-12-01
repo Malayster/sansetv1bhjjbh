@@ -20,6 +20,26 @@
     --kc-pad: 89px;
 }
 
+/* RESET & COMPAT untuk klon Kasihku */
+.kc-hero, .kc-ticker, .kc-belief, .kc-cat, .kc-hcard, .kc-mom, .kc-btn,
+.kc-nav, .kc-tab, .kc-art, .kc-shop, .kc-faq-item, .kc-cta, section {
+    box-sizing: border-box;
+}
+.kc-root, body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+.kc-hero__title, .kc-h2, .kc-belief__title, .kc-hcard__title, .kc-rot {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+.kc-ticker, .kc-nav, .kc-tabbar {
+    -webkit-backdrop-filter: saturate(1.2) blur(8px);
+    backdrop-filter: saturate(1.2) blur(8px);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .kc-nav { background: rgba(255,255,255,.98); }
+    .kc-tabbar { background: #fff; }
+}
+
+
 .kc-in { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 20px; }
 @media (min-width: 640px){ .kc-in{ padding: 0 32px; } }
 @media (min-width: 1024px){ .kc-in{ padding: 0 40px; } }
