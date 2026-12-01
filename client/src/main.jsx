@@ -2,7 +2,6 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App.jsx';
 import './index.css';
-import './kk2.css';
 import './glass.css';
 
 // Nyahaktifkan sebarang Service Worker & Cache Storage Workbox lama secara senyap (tanpa reload)
