@@ -104,7 +104,7 @@
 .kc-heroes__grid::-webkit-scrollbar{display:none}
 @media(min-width:768px){.kc-heroes__grid{grid-auto-columns:62%}}
 @media(min-width:1024px){.kc-heroes__grid{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible}}
-.kc-hcard { position:relative; display:block; height:460px; border-radius:24px; overflow:hidden; color:#fff; background:#1A0E0A; scroll-snap-align:start; }
+.kc-hcard { position:relative; display:block; height:420px; border-radius:24px; overflow:hidden; color:#fff; background:#1A0E0A; scroll-snap-align:start; }
 .kc-hcard > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .6s var(--kc-ease); }
 .kc-hcard:hover > img { transform:scale(1.06); }
 .kc-hcard::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(15,23,42,.82), transparent 55%); }
@@ -197,6 +197,8 @@
 /* MOBILE POLISH — jarak section lebih padat, imej moment 2->1 kolum di telefon sempit */
 @media (max-width: 640px) {
     :root { --kc-pad: 56px; }
+    .kc-hcard { height: 320px; }
+    .kc-hero__photo > img { max-height: 46vh; object-fit: cover; }
     .kc-mom-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .kc-hero { padding-top: 24px; }
     .kc-h2 { font-size: clamp(1.5rem, 7vw, 2rem); }

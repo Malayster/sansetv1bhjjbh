@@ -23,7 +23,8 @@ export function EnterpriseHomePage() {
     }, []);
 
     const featured = products.find(p => p.slug === 'pek-kilang-dino-special')
-        || (products[0])
+        || products.find(p => (p.slug || '').includes('pek-kilang'))
+        || products[0]
         || { ad: "Pek Kilang DIN'O Special", indirimliFiyat: 28, fiyat: 35, resimUrl: '/kk/hero-family.webp' };
 
     const handleAdd = (prod) => addToCart({
