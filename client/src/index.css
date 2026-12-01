@@ -1518,7 +1518,7 @@ html[data-dino-mode="light"] .from-white\/\[0\.05\],
 
 
 /* ============================================================================
-   HERO PARALLAX BERIMEJ (gaya Kasihku) — fullscreen, teks + item overlay
+   HERO PARALLAX BERIMEJ (gaya Tema) — fullscreen, teks + item overlay
    ============================================================================ */
 .hero-parallax-wrap {
     position: absolute;
@@ -1562,7 +1562,7 @@ html[data-dino-mode="light"] .from-white\/\[0\.05\],
     --kk-line: #e2e8f0;
     --kk-card: #ffffff;
     --kk-bg: #faf9f6;
-    --kk-accent: #059669;        /* emerald-600 = v5-red Kasihku */
+    --kk-accent: #059669;        /* emerald-600 = v5-red Tema */
     --kk-accent-deep: #047857;
     --kk-display: 'Outfit', Inter, system-ui, sans-serif;
 }

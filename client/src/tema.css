@@ -1,10 +1,10 @@
 /* ============================================================
-   KASIHKU CLONE 1:1 — Gabungan 1
+   TEMA CERAH — GABUNGAN 1
    Font asal (DM Sans/Archivo/Oleo Script), warna emerald/amber,
    11 section penuh, gambar asal dari client/public/ref/.
    ============================================================ */
 :root {
-    --kc-red: #059669;        /* #C40F27 Kasihku -> emerald DIN'O */
+    --kc-red: #059669;        /* #C40F27 Tema -> emerald DIN'O */
     --kc-deep: #047857;
     --kc-gold: #fbbf24;       /* #F2B705 -> amber */
     --kc-ink: #14182B;
@@ -20,7 +20,7 @@
     --kc-pad: 89px;
 }
 
-/* RESET & COMPAT untuk klon Kasihku */
+/* RESET & COMPAT untuk klon Tema */
 .kc-hero, .kc-ticker, .kc-belief, .kc-cat, .kc-hcard, .kc-mom, .kc-btn,
 .kc-nav, .kc-tab, .kc-art, .kc-shop, .kc-faq-item, .kc-cta, section {
     box-sizing: border-box;
@@ -243,3 +243,41 @@
 .kc-prod__price { font: 900 1.1rem var(--kc-display); color: var(--kc-red); }
 .kc-prod__price s { color: var(--kc-muted); font-weight: 400; font-size: .85rem; margin-left: 8px; }
 .kc-prod__body .kc-btn { margin-top: auto; }
+
+/* ============================================================
+   PADATKAN SEMUA JARAK — maksimum 15px (permintaan pengguna)
+   ============================================================ */
+.kc-in { padding-left: 15px !important; padding-right: 15px !important; }
+.kc-sec { padding-top: 15px !important; padding-bottom: 15px !important; }
+
+/* gap semua grid/flex dalam homepage */
+.kc-hero__copy { gap: 15px !important; }
+.kc-btns { gap: 12px !important; }
+.kc-ticker__track, .kc-ticker__seg { gap: 15px !important; }
+.kc-ticker__item { gap: 12px !important; }
+.kc-stats { gap: 15px !important; }
+.kc-prod-grid { gap: 15px !important; }
+.kc-nav__in { gap: 15px !important; padding-top: 8px !important; padding-bottom: 8px !important; }
+.kc-nav__brand { gap: 10px !important; }
+.kc-cats { gap: 12px !important; }
+.kc-artgrid { gap: 12px !important; }
+.kc-mom-grid { gap: 15px !important; }
+.kc-shop-grid { gap: 12px !important; }
+
+/* margin elemen utama ditolak ke 15px */
+.kc-lbl { margin-bottom: 12px !important; }
+.kc-sub { margin-top: 12px !important; }
+.kc-hero__photo { margin-top: 15px !important; }
+.kc-belief__title { margin-top: 15px !important; }
+.kc-rot { margin-top: 12px !important; }
+.kc-belief__copy { margin-top: 15px !important; }
+.kc-reviewmarq { margin-top: 15px !important; }
+.kc-faq-item { margin-bottom: 12px !important; }
+.kc-stats dd { font-size: clamp(1.7rem, 4vw, 2.2rem) !important; }
+.kc-prod__body { padding: 12px !important; gap: 6px !important; }
+.kc-cat { padding: 15px !important; }
+.kc-art { padding: 12px !important; }
+
+/* hero title & section heading sedikit rapat */
+.kc-hero__title { line-height: 1 !important; }
+.kc-h2 { line-height: 1.1 !important; }

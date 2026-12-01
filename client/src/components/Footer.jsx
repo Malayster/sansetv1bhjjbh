@@ -32,7 +32,7 @@ const YouTubeIcon = () => (
 );
 
 /**
- * Footer gaya Kasihku (klon kk-footer) — putih, CTA + 3 lajur pautan +
+ * Footer gaya Tema (klon kk-footer) — putih, CTA + 3 lajur pautan +
  * kontak + sosial + bar base. Kandungan kekal DIN'O EMPIRE.
  */
 export function Footer() {

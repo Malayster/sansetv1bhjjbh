@@ -10,7 +10,7 @@ export function KkShops() {
             <div className="kc-in">
                 <p className="kc-lbl">Ada di mana-mana</p>
                 <h2 className="kc-h2">Di mana nak beli DIN'O EMPIRE</h2>
-                <div className="kc-shop-grid" style={{ marginTop: 28 }}>
+                <div className="kc-shop-grid" style={{ marginTop: 15 }}>
                     {SHOPS.map((s, i) => (
                         <div key={i} className="kc-shop"><b>{s.b}</b><small>{s.s}</small></div>
                     ))}

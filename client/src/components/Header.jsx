@@ -6,7 +6,7 @@ import { useSettings } from '../context/SettingsContext';
 import { NavigationSidebar } from './NavigationSidebar';
 
 /**
- * Navbar gaya Kasihku (klon kk-header) — putih, tiga breakpoint:
+ * Navbar gaya Tema (klon kk-header) — putih, tiga breakpoint:
  *   Telefon  (<768)  : [☰] [logo] ....... [🔍] [troli n]
  *   Tablet   (768-1023): [logo] [search] .... [🔍] [troli n]
  *   PC       (1024+) : [logo] [search] [nav links] [👤] [troli n]
@@ -54,7 +54,7 @@ export function Header() {
                 </div>
             )}
 
-            {/* ── ANNOUNCEMENT BAR — gaya Kasihku, strip ink ── */}
+            {/* ── ANNOUNCEMENT BAR — gaya Tema, strip ink ── */}
             <div className="bg-emerald-700 text-white text-[10px] sm:text-[11px] font-bold py-1.5 sm:py-2 px-3 sm:px-4 text-center tracking-wide flex items-center justify-center gap-2">
                 <Truck className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-400 shrink-0" />
                 <span className="truncate">
@@ -62,7 +62,7 @@ export function Header() {
                 </span>
             </div>
 
-            {/* ── NAVBAR UTAMA — putih gaya Kasihku ── */}
+            {/* ── NAVBAR UTAMA — putih gaya Tema ── */}
             <nav>
                 <div className="kk2-header__in">
                     {/* KIRI: Hamburger telefon + Logo */}
@@ -116,7 +116,7 @@ export function Header() {
                         <Link to="/hubungi">Hubungi</Link>
                     </nav>
 
-                    {/* KANAN: Ikon ikut gaya Kasihku (akaun + troli) */}
+                    {/* KANAN: Ikon ikut gaya Tema (akaun + troli) */}
                     <div className="kk2-header__icons">
                         {/* Carian telefon — overlay penuh */}
                         {showSearch ? (
@@ -165,7 +165,7 @@ export function Header() {
                             <User size={20} />
                         </a>
 
-                        {/* Troli — ikon gaya Kasihku dgn badge */}
+                        {/* Troli — ikon gaya Tema dgn badge */}
                         <button
                             onClick={openCart}
                             className="kk2-iconbtn"
@@ -176,7 +176,7 @@ export function Header() {
                             {cartCount > 0 && <b className="kk2-tab__count">{cartCount}</b>}
                         </button>
 
-                        {/* Pentadbir — teks kecil di PC sahaja (kelihatan Kasihku takde, tapi perlu akses) */}
+                        {/* Pentadbir — teks kecil di PC sahaja (kelihatan Tema takde, tapi perlu akses) */}
                         <a
                             href={adminHref}
                             target={adminHref.startsWith('http') ? '_blank' : undefined}

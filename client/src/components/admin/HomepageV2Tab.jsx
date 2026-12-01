@@ -3,7 +3,7 @@ import { Home, Save, Loader2, CheckCircle2, AlertTriangle, Image as ImageIcon, U
 import api from '../../lib/axios';
 
 /**
- * Tab "Homepage V2" — kawalan kandungan halaman utama gaya Kasihku.
+ * Tab "Homepage V2" — kawalan kandungan halaman utama gaya Tema.
  * Semua medan borang mudah (tiada JSON): admin isi terus, tekan Simpan.
  * Imej heroGrid & tentangKami diupload ke R2 terus dari sini.
  */

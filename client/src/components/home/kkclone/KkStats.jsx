@@ -12,7 +12,7 @@ export function KkStats({ products = [], categories = [] }) {
             <div className="kc-in">
                 <p className="kc-lbl">Kami dalam angka</p>
                 <h2 className="kc-h2">Nombor yang bercakap.</h2>
-                <dl className="kc-stats" style={{ marginTop: 32 }}>
+                <dl className="kc-stats" style={{ marginTop: 15 }}>
                     {stats.map((s, i) => (
                         <div key={i}><dt>{s.lbl}</dt><dd>{s.n}{s.suf || ''}</dd></div>
                     ))}

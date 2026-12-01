@@ -10,7 +10,7 @@ export function KkFaq() {
             <div className="kc-in">
                 <p className="kc-lbl">Baik untuk tahu</p>
                 <h2 className="kc-h2">Soalan yang sering ditanya</h2>
-                <div style={{ marginTop: 24 }}>
+                <div style={{ marginTop: 15 }}>
                     {FAQ.map((f, i) => (
                         <details key={i} className="kc-faq-item"><summary>{f.q}</summary><p>{f.a}</p></details>
                     ))}

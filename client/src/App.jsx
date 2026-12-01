@@ -89,7 +89,7 @@ function AppLayout() {
 
     const themeBg = activeTheme.bg || '#090f1a';
     const themeText = activeTheme.text || '#f8fafc';
-    // Halaman website root guna tema klon Kasihku: putih + DM Sans (font asal)
+    // Halaman website root guna tema klon Tema: putih + DM Sans (font asal)
     const isCloneTheme = !isAdminRoute && !isHomeRoute;  // homepage guna tema glass gelap
 
     return (

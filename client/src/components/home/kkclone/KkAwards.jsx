@@ -13,12 +13,12 @@ export function KkAwards() {
                 <p className="kc-lbl">Anugerah &amp; persijilan</p>
                 <h2 className="kc-h2">Malaysia percaya. Penghakiman bersetuju.</h2>
                 <p className="kc-sub">Nombor yang bercakap untuk dirinya sendiri.</p>
-                <dl className="kc-stats" style={{ marginTop: 32 }}>
+                <dl className="kc-stats" style={{ marginTop: 15 }}>
                     <div><dt>pelanggan puas hati</dt><dd>15,000+</dd></div>
                     <div><dt>isi rumah Malaysia</dt><dd>1M+</dd></div>
                     <div><dt>tahun berkhidmat</dt><dd>5+</dd></div>
                 </dl>
-                <div className="kc-artgrid" style={{ marginTop: 40 }}>
+                <div className="kc-artgrid" style={{ marginTop: 15 }}>
                     {CERTS.map((c, i) => (
                         <div key={i} className="kc-art"><span className="ci">{c.ci}</span><b>{c.b}</b><small>{c.s}</small></div>
                     ))}

@@ -12,7 +12,7 @@ export function KkProducts({ products = [], onAdd }) {
                 <h2 className="kc-h2">Produk kami.</h2>
                 <p className="kc-sub">Semua produk, terus dari kilang — harga pengeluar tanpa orang tengah.</p>
 
-                <div className="kc-prod-grid" style={{ marginTop: 28 }}>
+                <div className="kc-prod-grid" style={{ marginTop: 15 }}>
                     {products.length === 0 ? (
                         <p style={{ color: 'var(--kc-muted)' }}>Memuatkan produk...</p>
                     ) : products.map((p) => (
