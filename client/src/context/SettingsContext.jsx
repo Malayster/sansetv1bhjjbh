@@ -109,8 +109,13 @@ export function SettingsProvider({ children }) {
         refreshSettingsAndCMS();
     }, []);
 
-    // Terapkan pemboleh ubah CSS tema pada root dokumen (Website + Admin Dashboard)
+    // Terapkan pemboleh ubah CSS tema HANYA pada ADMIN (Website storefront guna
+    // tema cerah sendiri di tema.css — jangan paksa dino-themed pada body website).
+    // AdminDashboardPage & ThemeSettingsTab memanggil applyThemeToDocument sendiri.
     useEffect(() => {
+        const isAdmin = typeof window !== 'undefined'
+            && (window.location.hostname.startsWith('admin.') || window.location.pathname.startsWith('/admin'));
+        if (!isAdmin) return;
         const t = settings?.parsedTheme || {
             ...COLOR_TEMPLATES.gelapDefault.colors,
             name: COLOR_TEMPLATES.gelapDefault.name,
