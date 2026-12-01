@@ -281,3 +281,14 @@
 /* hero title & section heading sedikit rapat */
 .kc-hero__title { line-height: 1 !important; }
 .kc-h2 { line-height: 1.1 !important; }
+
+/* FOOTER */
+.kc-footer { background: #fff; border-top: 1px solid var(--kc-line); padding: 15px 0; }
+.kc-footer__grid { display: grid; gap: 15px; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 768px) { .kc-footer__grid { grid-template-columns: 2fr 1fr 1fr 1fr; } }
+.kc-footer__brand b, .kc-footer__col b { font: 800 1rem var(--kc-display); color: var(--kc-ink); }
+.kc-footer__brand p { color: var(--kc-muted); font-size: .85rem; margin: 6px 0 12px; }
+.kc-footer__col { display: flex; flex-direction: column; gap: 8px; }
+.kc-footer__col a, .kc-footer__col span { color: var(--kc-muted); font-size: .85rem; text-decoration: none; }
+.kc-footer__col a:hover { color: var(--kc-red); }
+.kc-footer__base { border-top: 1px solid var(--kc-line); margin-top: 15px; padding-top: 12px; color: var(--kc-muted); font-size: .8rem; text-align: center; }

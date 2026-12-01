@@ -9,3 +9,4 @@ export { KkReviews } from './KkReviews';
 export { KkFaq } from './KkFaq';
 export { KkCta } from './KkCta';
 export { KkTabbar } from './KkTabbar';
+export { KkFooter } from './KkFooter';

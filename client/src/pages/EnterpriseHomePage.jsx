@@ -5,7 +5,7 @@ import SEO from '../components/SEO';
 import api from '../lib/axios';
 import {
     KkNavbar, KkHero, KkTicker, KkBelief, KkProducts, KkStats,
-    KkHeritage, KkReviews, KkFaq, KkCta, KkTabbar
+    KkHeritage, KkReviews, KkFaq, KkCta, KkTabbar, KkFooter
 } from '../components/home/kkclone';
 
 export function EnterpriseHomePage() {
@@ -56,6 +56,7 @@ export function EnterpriseHomePage() {
             <KkReviews />
             <KkFaq />
             <KkCta phone={phone} />
+            <KkFooter />
             <KkTabbar onOpenCart={openCart} cartCount={cartCount} />
         </div>
     );
