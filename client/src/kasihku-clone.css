@@ -86,9 +86,9 @@
 .kc-btn--line:hover { border-color:var(--kc-red); color:var(--kc-red); }
 .kc-homelink { margin:0; font-size:.875rem; color:var(--kc-muted); }
 .kc-homelink a { color:var(--kc-red); font-weight:700; text-decoration:underline; }
-.kc-hero__photo { display:block; margin-top:8px; }
-.kc-hero__photo > img { display:block; width:100%; height:auto; animation:kc-settle 1.4s var(--kc-ease) both; }
-@media(min-width:768px){ .kc-hero__photo > img { width:115.6%; max-width:none; margin-left:-5.8%; animation:kc-settle 1.4s var(--kc-ease) both, kcDrift 18s ease-out 1.4s both; } }
+.kc-hero__photo { display:flex; justify-content:center; margin-top:8px; }
+.kc-hero__photo > img { display:block; width:100%; max-width:720px; height:auto; max-height:60vh; object-fit:contain; animation:kc-settle 1.4s var(--kc-ease) both; }
+@media(min-width:768px){ .kc-hero__photo > img { width:70%; max-width:820px; margin:0 auto; animation:kc-settle 1.4s var(--kc-ease) both, kcDrift 18s ease-out 1.4s both; } }
 
 /* TICKER */
 .kc-ticker { background:var(--kc-red); color:#fff; height:52px; display:flex; align-items:center; overflow:hidden; white-space:nowrap; }
@@ -218,7 +218,7 @@
 @media (max-width: 640px) {
     :root { --kc-pad: 56px; }
     .kc-hcard { height: 320px; }
-    .kc-hero__photo > img { max-height: 46vh; object-fit: cover; }
+    .kc-hero__photo > img { max-height: 40vh; object-fit: contain; }
     .kc-mom-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .kc-hero { padding-top: 24px; }
     .kc-h2 { font-size: clamp(1.5rem, 7vw, 2rem); }
