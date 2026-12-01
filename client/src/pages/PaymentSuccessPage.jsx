@@ -21,7 +21,7 @@ export function PaymentSuccessPage() {
     }, [orderNumber, clearCart]);
 
     return (
-        <div className="bg-[#020507] text-white min-h-[calc(100vh-200px)] flex flex-col justify-between font-sans">
+        <div className="bg-[#faf9f6] text-slate-900 min-h-[calc(100vh-200px)] flex flex-col justify-between font-sans">
             <SEO
                 title="Pembayaran Berjaya - DIN'O EMPIRE"
                 description="Pengesahan pembayaran FPX ToyyibPay pesanan kilang DIN'O EMPIRE berjaya."
@@ -32,8 +32,8 @@ export function PaymentSuccessPage() {
                         <CheckCircle size={44} className="text-emerald-400" />
                     </div>
                 </div>
-                <h1 className="text-3xl sm:text-4xl font-black mb-3 text-white tracking-tight">Pembayaran FPX Berjaya!</h1>
-                <p className="text-white/70 mb-8 text-base leading-relaxed max-w-lg mx-auto">
+                <h1 className="text-3xl sm:text-4xl font-black mb-3 text-slate-900 tracking-tight">Pembayaran FPX Berjaya!</h1>
+                <p className="text-slate-600 mb-8 text-base leading-relaxed max-w-lg mx-auto">
                     Terima kasih! Pembayaran anda telah berjaya diterima dan disahkan oleh pihak ToyyibPay. Pesanan anda kini sedang diproses terus di fasiliti Kilang Kuala Ketil. <br />
                     <span className="font-mono font-bold text-emerald-400 text-lg block mt-3">Nombor Pesanan: #{orderNumber}</span>
                 </p>
@@ -50,7 +50,7 @@ export function PaymentSuccessPage() {
 
                     <button
                         onClick={() => navigate('/kedai')}
-                        className="bg-white/5 hover:bg-white/10 border border-white/15 text-white px-8 py-4 rounded-xl font-mono font-bold text-xs uppercase tracking-wider transition-all w-full sm:w-auto cursor-pointer"
+                        className="bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-900 px-8 py-4 rounded-xl font-mono font-bold text-xs uppercase tracking-wider transition-all w-full sm:w-auto cursor-pointer"
                     >
                         Teruskan Membeli-belah
                     </button>

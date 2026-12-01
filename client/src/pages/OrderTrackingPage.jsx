@@ -155,9 +155,9 @@ export function OrderTrackingPage() {
     const renderContent = () => {
         if (loading && !order) {
             return (
-                <div className="max-w-2xl mx-auto my-24 p-8 text-center text-white font-sans">
+                <div className="max-w-2xl mx-auto my-24 p-8 text-center text-slate-900 font-sans">
                     <Clock className="w-12 h-12 text-emerald-400 mx-auto animate-spin mb-4" />
-                    <p className="text-white/60 font-mono text-sm">Menyemak maklumat pesanan kilang...</p>
+                    <p className="text-slate-500 font-mono text-sm">Menyemak maklumat pesanan kilang...</p>
                 </div>
             );
         }
@@ -175,26 +175,26 @@ export function OrderTrackingPage() {
                             <Truck size={14} />
                             <span>SISTEM PENJEJAKAN PESANAN KILANG</span>
                         </div>
-                        <h1 className="text-3xl sm:text-4xl font-black text-white font-mono tracking-tight">
+                        <h1 className="text-3xl sm:text-4xl font-black text-slate-900 font-mono tracking-tight">
                             Jejak Status Bungkusan Anda
                         </h1>
-                        <p className="mt-3 text-sm text-white/60">
+                        <p className="mt-3 text-sm text-slate-500">
                             Masukkan Nombor Pesanan (cth: <span className="font-mono text-emerald-400">4339995211</span>) atau Nombor Tracking Kurier anda untuk semakan status terkini secara langsung.
                         </p>
                     </div>
 
                     {/* Search Card */}
-                    <div className="bg-[#060d11] rounded-3xl border border-white/10 p-6 sm:p-10 shadow-2xl backdrop-blur-xl relative overflow-hidden">
+                    <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-2xl backdrop-blur-xl relative overflow-hidden">
                         <form onSubmit={handleSearchSubmit} className="space-y-4">
                             <div className="flex flex-col sm:flex-row gap-3">
                                 <div className="relative flex-1">
-                                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-white/40" size={20} />
+                                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={20} />
                                     <input
                                         type="text"
                                         value={searchInput}
                                         onChange={(e) => setSearchInput(e.target.value)}
                                         placeholder="Nombor Pesanan (cth: 4339995211) atau Tracking Kurier"
-                                        className="w-full pl-12 pr-4 py-4 rounded-2xl bg-black/40 border border-white/10 text-white font-mono text-sm placeholder:text-white/30 focus:outline-none focus:border-emerald-500 transition shadow-inner"
+                                        className="w-full pl-12 pr-4 py-4 rounded-2xl bg-slate-50 border border-slate-200 text-slate-900 font-mono text-sm placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 transition shadow-inner"
                                         autoFocus
                                     />
                                 </div>
@@ -229,28 +229,28 @@ export function OrderTrackingPage() {
                         )}
 
                         {/* Guide Grid */}
-                        <div className="mt-8 pt-8 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
-                            <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
+                        <div className="mt-8 pt-8 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+                            <div className="p-4 rounded-2xl bg-white/[0.02] border border-slate-100">
                                 <span className="text-xs font-mono font-bold text-emerald-400 block mb-1">
                                     1. Di Mana No. Pesanan?
                                 </span>
-                                <p className="text-[11px] text-white/60">
+                                <p className="text-[11px] text-slate-500">
                                     Boleh didapati di e-mel invois rasmi ToyyibPay atau resit pesanan anda.
                                 </p>
                             </div>
-                            <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
+                            <div className="p-4 rounded-2xl bg-white/[0.02] border border-slate-100">
                                 <span className="text-xs font-mono font-bold text-emerald-400 block mb-1">
                                     2. Rakan Kurier Rasmi
                                 </span>
-                                <p className="text-[11px] text-white/60">
+                                <p className="text-[11px] text-slate-500">
                                     Penghantaran pos melalui Pos Laju Malaysia, J&T Express, Ninja Van & Flash Express.
                                 </p>
                             </div>
-                            <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
+                            <div className="p-4 rounded-2xl bg-white/[0.02] border border-slate-100">
                                 <span className="text-xs font-mono font-bold text-emerald-400 block mb-1">
                                     3. Perlukan Bantuan?
                                 </span>
-                                <p className="text-[11px] text-white/60">
+                                <p className="text-[11px] text-slate-500">
                                     Hubungi kilang di <a href="https://wa.me/60166911020" target="_blank" rel="noopener noreferrer" className="text-emerald-400 hover:underline">016-6911020</a> untuk bantuan semakan segera.
                                 </p>
                             </div>
@@ -275,29 +275,29 @@ export function OrderTrackingPage() {
                             setSearchParams({});
                             setSearchInput('');
                         }}
-                        className="flex items-center gap-2 text-xs font-mono font-bold text-white/60 hover:text-white transition cursor-pointer px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10"
+                        className="flex items-center gap-2 text-xs font-mono font-bold text-slate-500 hover:text-slate-900 transition cursor-pointer px-3.5 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200"
                     >
                         <Search size={14} className="text-emerald-400" />
                         <span>Jejak Pesanan Lain</span>
                     </button>
 
-                    <div className="text-xs text-white/50 font-mono">
+                    <div className="text-xs text-slate-400 font-mono">
                         Kilang Kuala Ketil • Penghantaran Selamat Seluruh Malaysia
                     </div>
                 </div>
 
-                <div className="bg-[#060d11] rounded-2xl border border-white/10 shadow-2xl overflow-hidden">
+                <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden">
                     {/* Header */}
-                    <div className="bg-gradient-to-r from-emerald-950 via-[#06151a] to-emerald-950 text-white p-6 md:p-8 border-b border-white/10">
+                    <div className="bg-gradient-to-r from-emerald-950 via-[#06151a] to-emerald-950 text-slate-900 p-6 md:p-8 border-b border-slate-200">
                         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                             <div>
                                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
                                     PENJEJAKAN PESANAN KILANG
                                 </span>
-                                <h1 className="text-2xl md:text-3xl font-black mt-1 text-white font-mono">
+                                <h1 className="text-2xl md:text-3xl font-black mt-1 text-slate-900 font-mono">
                                     Pesanan #{order.siparisNumarasi}
                                 </h1>
-                                <p className="text-white/60 text-xs mt-1 font-mono">
+                                <p className="text-slate-500 text-xs mt-1 font-mono">
                                     Tarikh: {order.olusturulmaTarihi ? new Date(order.olusturulmaTarihi).toLocaleDateString('ms-MY', { day: 'numeric', month: 'long', year: 'numeric' }) : '-'}
                                 </p>
                             </div>
@@ -317,9 +317,9 @@ export function OrderTrackingPage() {
                     </div>
 
                     {/* Status Bar & Kurier Section */}
-                    <div className="p-6 border-b border-white/10 bg-white/[0.02] flex flex-wrap items-center justify-between gap-4">
+                    <div className="p-6 border-b border-slate-200 bg-white/[0.02] flex flex-wrap items-center justify-between gap-4">
                         <div className="flex flex-wrap items-center gap-3">
-                            <span className="font-mono text-xs text-white/60 uppercase font-bold">Status:</span>
+                            <span className="font-mono text-xs text-slate-500 uppercase font-bold">Status:</span>
                             <span className={`px-4 py-1.5 rounded-full text-xs font-mono font-black uppercase tracking-wider ${
                                 order.durum === 'TAMAMLANDI' || order.durum === 'TESLIM_EDILDI' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40' :
                                 order.iadeTalebi ? 'bg-orange-500/20 text-orange-400 border border-orange-500/40' :
@@ -340,7 +340,7 @@ export function OrderTrackingPage() {
                                     <button
                                         type="button"
                                         onClick={() => handleCopyTracking(order.kargoTakipNo)}
-                                        className="flex items-center gap-1.5 px-3 py-1.5 bg-white/5 hover:bg-white/10 text-white/90 hover:text-white rounded-xl text-xs font-mono font-bold border border-white/10 transition cursor-pointer"
+                                        className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-900/90 hover:text-slate-900 rounded-xl text-xs font-mono font-bold border border-slate-200 transition cursor-pointer"
                                         title="Salin Nombor Tracking"
                                     >
                                         {copiedTracking ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
@@ -395,7 +395,7 @@ export function OrderTrackingPage() {
                     <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-white/10">
                         {/* Left Side: Order Items */}
                         <div className="p-6 md:p-8 lg:col-span-2 space-y-6">
-                            <h2 className="text-base font-black text-white border-b border-white/10 pb-3 flex items-center gap-2 font-mono uppercase">
+                            <h2 className="text-base font-black text-slate-900 border-b border-slate-200 pb-3 flex items-center gap-2 font-mono uppercase">
                                 <Package className="text-emerald-400" size={18} />
                                 Senarai Barangan Dipesan
                             </h2>
@@ -405,7 +405,7 @@ export function OrderTrackingPage() {
                                     <div key={index} className="flex justify-between items-center py-4 first:pt-0 last:pb-0">
                                         <div className="flex items-center space-x-4">
                                             {item.resimUrl ? (
-                                                <div className="w-16 h-16 rounded-xl overflow-hidden border border-white/10 shrink-0 bg-black shadow-xs">
+                                                <div className="w-16 h-16 rounded-xl overflow-hidden border border-slate-200 shrink-0 bg-slate-100 shadow-xs">
                                                     <img
                                                         src={item.resimUrl}
                                                         alt={item.urunAd}
@@ -413,13 +413,13 @@ export function OrderTrackingPage() {
                                                     />
                                                 </div>
                                             ) : (
-                                                <div className="bg-white/5 p-4 rounded-xl text-white/40 shrink-0">
+                                                <div className="bg-slate-50 p-4 rounded-xl text-slate-400 shrink-0">
                                                     <Package size={24} />
                                                 </div>
                                             )}
                                             <div>
-                                                <p className="font-bold text-white text-sm">{item.urunAd || item.urunAdSnapshot || item.name || 'Produk'}</p>
-                                                <p className="text-xs text-white/50 mt-1 font-mono">
+                                                <p className="font-bold text-slate-900 text-sm">{item.urunAd || item.urunAdSnapshot || item.name || 'Produk'}</p>
+                                                <p className="text-xs text-slate-400 mt-1 font-mono">
                                                     {item.adet || item.quantity || 1} Unit x RM {Number(item.birimFiyat || item.fiyat || item.price || 0).toFixed(2)}
                                                 </p>
                                                 {item.secilenRenk && (
@@ -438,23 +438,23 @@ export function OrderTrackingPage() {
                         </div>
 
                         {/* Right Side: Order Summary & Shipping */}
-                        <div className="p-6 md:p-8 bg-black/40 flex flex-col justify-between space-y-6">
+                        <div className="p-6 md:p-8 bg-slate-50 flex flex-col justify-between space-y-6">
                             <div className="space-y-6">
                                 <div>
-                                    <h3 className="text-sm font-mono font-black uppercase text-emerald-400 border-b border-white/10 pb-3">
+                                    <h3 className="text-sm font-mono font-black uppercase text-emerald-400 border-b border-slate-200 pb-3">
                                         Ringkasan Pembayaran
                                     </h3>
 
                                     <div className="mt-4 space-y-3 text-xs">
-                                        <div className="flex justify-between items-center text-white/70">
+                                        <div className="flex justify-between items-center text-slate-600">
                                             <span>Jumlah Barangan</span>
-                                            <span className="font-mono font-bold text-white">
+                                            <span className="font-mono font-bold text-slate-900">
                                                 RM {(Number(order.toplamTutar) - Number(order.kargoUcreti || 0)).toFixed(2)}
                                             </span>
                                         </div>
-                                        <div className="flex justify-between items-center text-white/70">
+                                        <div className="flex justify-between items-center text-slate-600">
                                             <span>Kadar Pos Kurier</span>
-                                            <span className="font-mono font-bold text-white">
+                                            <span className="font-mono font-bold text-slate-900">
                                                 {Number(order.kargoUcreti || 0) === 0 ? (
                                                     <span className="text-emerald-400 font-bold">PERCUMA</span>
                                                 ) : (
@@ -462,30 +462,30 @@ export function OrderTrackingPage() {
                                                 )}
                                             </span>
                                         </div>
-                                        <div className="flex justify-between items-center text-base font-black text-white border-t border-white/10 pt-3 mt-3">
+                                        <div className="flex justify-between items-center text-base font-black text-slate-900 border-t border-slate-200 pt-3 mt-3">
                                             <span>Jumlah Keseluruhan</span>
                                             <span className="text-emerald-400 font-mono text-xl">RM {Number(order.toplamTutar).toFixed(2)}</span>
                                         </div>
                                     </div>
                                 </div>
 
-                                <div className="bg-white/[0.03] p-5 rounded-2xl border border-white/10">
+                                <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200">
                                     <h4 className="font-mono font-bold text-emerald-400 mb-2 flex items-center gap-1.5 text-xs uppercase tracking-wider">
                                         <MapPin size={14} /> Alamat Penghantaran
                                     </h4>
-                                    <p className="text-white font-semibold text-sm">
+                                    <p className="text-slate-900 font-semibold text-sm">
                                         {order.teslimatAdresi?.adSoyad || ''}
                                     </p>
-                                    <p className="text-white/60 text-xs mt-1">
+                                    <p className="text-slate-500 text-xs mt-1">
                                         {order.teslimatAdresi?.sehir || ''}, {order.teslimatAdresi?.ilce || ''}
                                     </p>
-                                    <p className="text-[11px] text-white/40 mt-2 italic">
+                                    <p className="text-[11px] text-slate-400 mt-2 italic">
                                         * Alamat lengkap dilindungi demi privasi pelanggan mengikut PDPA.
                                     </p>
                                 </div>
                             </div>
 
-                            <div className="pt-4 border-t border-white/10 text-center">
+                            <div className="pt-4 border-t border-slate-200 text-center">
                                 <Link to="/kedai" className="text-emerald-400 hover:text-emerald-300 font-mono text-xs font-bold hover:underline">
                                     &larr; Kembali Membeli-belah di Kedai
                                 </Link>
@@ -497,33 +497,33 @@ export function OrderTrackingPage() {
                 {/* Cancel Order Modal */}
                 {isCancelModalOpen && (
                     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-                        <div className="bg-[#090e11] border border-white/20 rounded-2xl shadow-2xl w-full max-w-md overflow-hidden text-white animate-in zoom-in-95 duration-200">
+                        <div className="bg-[#faf9f6] border border-slate-300 rounded-2xl shadow-2xl w-full max-w-md overflow-hidden text-slate-900 animate-in zoom-in-95 duration-200">
                             <div className="p-6">
                                 <div className="flex items-center justify-between mb-4">
-                                    <h3 className="text-lg font-black text-white flex items-center gap-2">
+                                    <h3 className="text-lg font-black text-slate-900 flex items-center gap-2">
                                         <AlertCircle className="w-5 h-5 text-rose-400" />
                                         Batalkan Pesanan
                                     </h3>
                                     <button
                                         onClick={() => setIsCancelModalOpen(false)}
-                                        className="text-white/50 hover:text-white transition-colors"
+                                        className="text-slate-400 hover:text-slate-900 transition-colors"
                                     >
                                         <XCircle size={20} />
                                     </button>
                                 </div>
 
-                                <p className="text-white/70 mb-4 text-xs leading-relaxed">
+                                <p className="text-slate-600 mb-4 text-xs leading-relaxed">
                                     Adakah anda pasti ingin membatalkan pesanan ini? Pembatalan hanya dibenarkan jika pesanan belum diserahkan kepada pihak kurier.
                                 </p>
 
                                 <div className="mb-6">
-                                    <label className="block text-xs font-bold text-white/80 mb-2 font-mono uppercase">
+                                    <label className="block text-xs font-bold text-slate-700 mb-2 font-mono uppercase">
                                         Sebab Pembatalan
                                     </label>
                                     <textarea
                                         value={cancelReason}
                                         onChange={(e) => setCancelReason(e.target.value)}
-                                        className="w-full px-3 py-2 bg-black/60 border border-white/15 rounded-xl text-white placeholder-white/30 text-xs focus:border-rose-400 focus:outline-none min-h-[90px] resize-none"
+                                        className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 text-xs focus:border-rose-400 focus:outline-none min-h-[90px] resize-none"
                                         placeholder="Sila nyatakan sebab pembatalan..."
                                     />
                                 </div>
@@ -531,13 +531,13 @@ export function OrderTrackingPage() {
                                 <div className="flex gap-3 justify-end">
                                     <button
                                         onClick={() => setIsCancelModalOpen(false)}
-                                        className="px-4 py-2 bg-white/5 hover:bg-white/10 text-white rounded-xl font-bold text-xs transition-colors"
+                                        className="px-4 py-2 bg-slate-50 hover:bg-slate-100 text-slate-900 rounded-xl font-bold text-xs transition-colors"
                                     >
                                         Kembali
                                     </button>
                                     <button
                                         onClick={confirmCancel}
-                                        className="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white rounded-xl font-bold text-xs shadow-md transition-all"
+                                        className="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-slate-900 rounded-xl font-bold text-xs shadow-md transition-all"
                                     >
                                         Sahkan Pembatalan
                                     </button>
@@ -550,26 +550,26 @@ export function OrderTrackingPage() {
                 {/* Return Request Modal */}
                 {isReturnModalOpen && (
                     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-                        <div className="bg-[#090e11] border border-white/20 rounded-2xl shadow-2xl w-full max-w-md overflow-hidden text-white animate-in zoom-in-95 duration-200">
+                        <div className="bg-[#faf9f6] border border-slate-300 rounded-2xl shadow-2xl w-full max-w-md overflow-hidden text-slate-900 animate-in zoom-in-95 duration-200">
                             <div className="p-6">
-                                <h3 className="text-lg font-black text-white mb-4">Mohon Pemulangan Barangan</h3>
+                                <h3 className="text-lg font-black text-slate-900 mb-4">Mohon Pemulangan Barangan</h3>
 
                                 <div className="mb-4">
-                                    <label className="block text-xs font-bold text-white/80 mb-1 font-mono uppercase">Sebab Pemulangan</label>
+                                    <label className="block text-xs font-bold text-slate-700 mb-1 font-mono uppercase">Sebab Pemulangan</label>
                                     <select
-                                        className="w-full bg-black/60 border border-white/15 rounded-xl p-2.5 text-xs text-white focus:border-emerald-400 focus:outline-none"
+                                        className="w-full bg-white border border-slate-200 rounded-xl p-2.5 text-xs text-slate-900 focus:border-emerald-400 focus:outline-none"
                                         value={returnType}
                                         onChange={(e) => setReturnType(e.target.value)}
                                     >
-                                        <option value="KUSURLU_URUN" className="bg-[#090e11]">Barangan Rosak / Cacat</option>
-                                        <option value="KEYFI_IADE" className="bg-[#090e11]">Tersalah Pesan / Tukar Fikiran</option>
+                                        <option value="KUSURLU_URUN" className="bg-[#faf9f6]">Barangan Rosak / Cacat</option>
+                                        <option value="KEYFI_IADE" className="bg-[#faf9f6]">Tersalah Pesan / Tukar Fikiran</option>
                                     </select>
                                 </div>
 
                                 <div className="mb-4">
-                                    <label className="block text-xs font-bold text-white/80 mb-1 font-mono uppercase">Penerangan Terperinci</label>
+                                    <label className="block text-xs font-bold text-slate-700 mb-1 font-mono uppercase">Penerangan Terperinci</label>
                                     <textarea
-                                        className="w-full bg-black/60 border border-white/15 rounded-xl p-2.5 text-xs text-white placeholder-white/30 min-h-[90px] focus:border-emerald-400 focus:outline-none"
+                                        className="w-full bg-white border border-slate-200 rounded-xl p-2.5 text-xs text-slate-900 placeholder-slate-400 min-h-[90px] focus:border-emerald-400 focus:outline-none"
                                         placeholder="Sila terangkan kerosakan atau sebab pemulangan..."
                                         value={returnReason}
                                         onChange={(e) => setReturnReason(e.target.value)}
@@ -577,7 +577,7 @@ export function OrderTrackingPage() {
                                 </div>
 
                                 <div className="mb-6">
-                                    <p className="text-xs text-white/60 bg-emerald-500/10 p-3 rounded-xl border border-emerald-500/30">
+                                    <p className="text-xs text-slate-500 bg-emerald-500/10 p-3 rounded-xl border border-emerald-500/30">
                                         💡 Sila hantarkan bukti gambar barangan yang rosak ke WhatsApp kami di <strong className="text-emerald-400">016-6911020</strong> untuk pemprosesan segera.
                                     </p>
                                 </div>
@@ -585,7 +585,7 @@ export function OrderTrackingPage() {
                                 <div className="flex justify-end gap-2">
                                     <button
                                         onClick={() => setIsReturnModalOpen(false)}
-                                        className="px-4 py-2 text-white/60 hover:bg-white/10 rounded-xl text-xs font-bold"
+                                        className="px-4 py-2 text-slate-500 hover:bg-slate-100 rounded-xl text-xs font-bold"
                                     >
                                         Batal
                                     </button>
@@ -605,7 +605,7 @@ export function OrderTrackingPage() {
     };
 
     return (
-        <div className="bg-[#020507] text-white min-h-screen pb-0 flex flex-col justify-between font-sans">
+        <div className="bg-[#faf9f6] text-slate-900 min-h-screen pb-0 flex flex-col justify-between font-sans">
             {renderContent()}
             <FeaturesSection />
         </div>

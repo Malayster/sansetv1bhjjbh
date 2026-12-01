@@ -64,7 +64,7 @@ export function FAQPage() {
     };
 
     return (
-        <div className="bg-[#020507] text-white min-h-screen py-12 md:py-16 font-sans">
+        <div className="bg-[#faf9f6] text-slate-900 min-h-screen py-12 md:py-16 font-sans">
             <SEO
                 title="Soalan Lazim (FAQ) - DIN'O EMPIRE"
                 description="Jawapan kepada persoalan lazim mengenai kadar pos, cara pembayaran FPX toyyibPay, dan kualiti produk DIN'O EMPIRE."
@@ -76,43 +76,43 @@ export function FAQPage() {
                         <Sparkles size={13} />
                         BANTUAN & PANDUAN
                     </div>
-                    <h1 className="text-3xl sm:text-4xl font-black text-white mb-3 tracking-tight flex items-center justify-center gap-2">
+                    <h1 className="text-3xl sm:text-4xl font-black text-slate-900 mb-3 tracking-tight flex items-center justify-center gap-2">
                         <HelpCircle className="text-emerald-400" size={32} />
                         Soalan Lazim (FAQ)
                     </h1>
                     <div className="w-20 h-1 bg-emerald-500 mx-auto rounded-full mb-4" />
-                    <p className="text-white/60 max-w-xl mx-auto text-sm leading-relaxed">
+                    <p className="text-slate-600 max-w-xl mx-auto text-sm leading-relaxed">
                         Ketahui jawapan kepada soalan yang kerap ditanya mengenai pembelian, pos kurier, dan produk Kilang Kuala Ketil.
                     </p>
                 </div>
 
                 <div className="space-y-6">
                     {faqs.map((category, catIdx) => (
-                        <div key={category.category} className="bg-[#060d11] rounded-2xl border border-white/10 overflow-hidden shadow-xl">
-                            <div className="bg-white/[0.02] px-6 py-4 border-b border-white/10 flex items-center gap-2">
+                        <div key={category.category} className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                            <div className="bg-slate-50 px-6 py-4 border-b border-slate-200 flex items-center gap-2">
                                 <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
                                 <h2 className="font-mono font-bold text-emerald-400 text-sm uppercase tracking-wider">
                                     {category.category}
                                 </h2>
                             </div>
 
-                            <div className="divide-y divide-white/5">
+                            <div className="divide-y divide-slate-100">
                                 {category.questions.map((faq, qIdx) => {
                                     const isOpen = !!openIndex[`${catIdx}-${qIdx}`];
                                     return (
-                                        <div key={qIdx} className="p-5 sm:p-6 transition hover:bg-white/[0.01]">
+                                        <div key={qIdx} className="p-5 sm:p-6 transition hover:bg-slate-50">
                                             <button
                                                 onClick={() => toggle(catIdx, qIdx)}
-                                                className="w-full flex items-center justify-between text-left gap-4 font-bold text-white hover:text-emerald-400 transition cursor-pointer"
+                                                className="w-full flex items-center justify-between text-left gap-4 font-bold text-slate-900 hover:text-emerald-600 transition cursor-pointer"
                                             >
                                                 <span className="text-sm sm:text-base">{faq.q}</span>
-                                                <span className="text-white/40 shrink-0">
+                                                <span className="text-slate-400 shrink-0">
                                                     {isOpen ? <ChevronUp size={20} className="text-emerald-400" /> : <ChevronDown size={20} />}
                                                 </span>
                                             </button>
 
                                             {isOpen && (
-                                                <p className="mt-3 text-sm text-white/70 leading-relaxed pt-3 border-t border-white/10 animate-in fade-in duration-200">
+                                                <p className="mt-3 text-sm text-slate-600 leading-relaxed pt-3 border-t border-slate-200 animate-in fade-in duration-200">
                                                     {faq.a}
                                                 </p>
                                             )}

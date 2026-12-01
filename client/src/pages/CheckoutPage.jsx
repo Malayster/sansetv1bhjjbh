@@ -25,18 +25,18 @@ function StepIndicator({ currentStep }) {
                         <div className={`flex items-center justify-center w-10 h-10 rounded-full border-2 transition-all duration-300 ${
                             currentStep >= step.id
                                 ? 'bg-emerald-500 border-emerald-400 text-black font-black shadow-[0_0_15px_rgba(16,185,129,0.4)]'
-                                : 'bg-[#060d11] border-white/15 text-white/40'
+                                : 'bg-white border-slate-200 text-slate-400'
                         }`}>
                             <step.icon size={18} />
                         </div>
                         <span className={`ml-2 font-mono font-bold text-xs uppercase tracking-wider hidden sm:block ${
-                            currentStep >= step.id ? 'text-white' : 'text-white/40'
+                            currentStep >= step.id ? 'text-slate-900' : 'text-slate-400'
                         }`}>
                             {step.label}
                         </span>
                         {index < steps.length - 1 && (
                             <div className={`w-12 sm:w-24 h-0.5 mx-2 sm:mx-4 rounded transition-all duration-300 ${
-                                currentStep > step.id ? 'bg-emerald-500' : 'bg-white/10'
+                                currentStep > step.id ? 'bg-emerald-500' : 'bg-slate-100'
                             }`} />
                         )}
                     </div>
@@ -303,10 +303,10 @@ export function CheckoutPage() {
 
     if (cartItems.length === 0) {
         return (
-            <div className="bg-[#020507] text-white min-h-[70vh] flex flex-col items-center justify-center px-4 py-16 text-center font-sans">
-                <CreditCard size={64} className="mx-auto text-white/30 mb-4" />
-                <h2 className="text-2xl font-black text-white mb-2">Beg Belian Anda Masih Kosong</h2>
-                <p className="text-white/60 mb-6 text-sm max-w-md">
+            <div className="bg-[#faf9f6] text-slate-900 min-h-[70vh] flex flex-col items-center justify-center px-4 py-16 text-center font-sans">
+                <CreditCard size={64} className="mx-auto text-slate-400 mb-4" />
+                <h2 className="text-2xl font-black text-slate-900 mb-2">Beg Belian Anda Masih Kosong</h2>
+                <p className="text-slate-500 mb-6 text-sm max-w-md">
                     Sila pilih produk berkualiti kilang pilihan anda terlebih dahulu sebelum membuat pembayaran.
                 </p>
                 <a
@@ -320,7 +320,7 @@ export function CheckoutPage() {
     }
 
     return (
-        <div className="bg-[#020507] text-white min-h-screen relative pb-20 font-sans">
+        <div className="bg-[#faf9f6] text-slate-900 min-h-screen relative pb-20 font-sans">
             <div className="py-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Header */}
                 <div className="text-center mb-8">
@@ -328,10 +328,10 @@ export function CheckoutPage() {
                         <Lock size={12} />
                         GERBANG PEMBAYARAN KILANG SELAMAT
                     </div>
-                    <h1 className="text-3xl sm:text-4xl font-black text-white mb-2 tracking-tight">
+                    <h1 className="text-3xl sm:text-4xl font-black text-slate-900 mb-2 tracking-tight">
                         Pembayaran Selamat FPX
                     </h1>
-                    <div className="flex items-center justify-center gap-2 text-xs text-white/50 font-mono">
+                    <div className="flex items-center justify-center gap-2 text-xs text-slate-400 font-mono">
                         <ShieldCheck size={14} className="text-emerald-400" />
                         <span>Disulitkan dengan teknologi SSL 256-bit & ToyyibPay FPX Bank Negara Malaysia</span>
                     </div>
@@ -341,114 +341,114 @@ export function CheckoutPage() {
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     <div className="lg:col-span-2">
-                        <div className="bg-[#060d11] rounded-2xl border border-white/10 p-6 md:p-8 shadow-2xl">
+                        <div className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-2xl">
                             {currentStep === 1 && (
                                 <div className="space-y-6">
-                                    <h2 className="text-lg font-black text-white flex items-center gap-2 pb-3 border-b border-white/10 font-mono">
+                                    <h2 className="text-lg font-black text-slate-900 flex items-center gap-2 pb-3 border-b border-slate-200 font-mono">
                                         <MapPin size={20} className="text-emerald-400" /> Maklumat Penghantaran Penerima
                                     </h2>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         <div>
-                                            <label className="block text-xs font-bold text-white/80 mb-1.5 uppercase font-mono">Nama Penuh *</label>
+                                            <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase font-mono">Nama Penuh *</label>
                                             <input
                                                 type="text"
                                                 name="fullName"
                                                 value={formData.fullName}
                                                 onChange={handleInputChange}
                                                 placeholder="cth: Ahmad Zulkifli"
-                                                className={`w-full bg-black/60 border p-3 rounded-xl text-white placeholder-white/30 text-sm focus:outline-none transition ${
-                                                    errors.fullName ? 'border-red-500' : 'border-white/15 focus:border-emerald-400'
+                                                className={`w-full bg-white border p-3 rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:outline-none transition ${
+                                                    errors.fullName ? 'border-red-500' : 'border-slate-200 focus:border-emerald-400'
                                                 }`}
                                             />
                                             {errors.fullName && <p className="text-red-400 text-xs mt-1">{errors.fullName}</p>}
                                         </div>
                                         <div>
-                                            <label className="block text-xs font-bold text-white/80 mb-1.5 uppercase font-mono">Alamat E-mel *</label>
+                                            <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase font-mono">Alamat E-mel *</label>
                                             <input
                                                 type="email"
                                                 name="email"
                                                 value={formData.email}
                                                 onChange={handleInputChange}
                                                 placeholder="email@domain.com"
-                                                className={`w-full bg-black/60 border p-3 rounded-xl text-white placeholder-white/30 text-sm focus:outline-none transition ${
-                                                    errors.email ? 'border-red-500' : 'border-white/15 focus:border-emerald-400'
+                                                className={`w-full bg-white border p-3 rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:outline-none transition ${
+                                                    errors.email ? 'border-red-500' : 'border-slate-200 focus:border-emerald-400'
                                                 }`}
                                             />
                                             {errors.email && <p className="text-red-400 text-xs mt-1">{errors.email}</p>}
                                         </div>
                                         <div className="md:col-span-2">
-                                            <label className="block text-xs font-bold text-white/80 mb-1.5 uppercase font-mono">Nombor Telefon / WhatsApp *</label>
+                                            <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase font-mono">Nombor Telefon / WhatsApp *</label>
                                             <input
                                                 type="tel"
                                                 name="phone"
                                                 value={formData.phone}
                                                 onChange={handlePhoneChange}
                                                 placeholder="cth: 012-345 6789"
-                                                className={`w-full bg-black/60 border p-3 rounded-xl text-white placeholder-white/30 text-sm focus:outline-none transition ${
-                                                    errors.phone ? 'border-red-500' : 'border-white/15 focus:border-emerald-400'
+                                                className={`w-full bg-white border p-3 rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:outline-none transition ${
+                                                    errors.phone ? 'border-red-500' : 'border-slate-200 focus:border-emerald-400'
                                                 }`}
                                             />
                                             {errors.phone && <p className="text-red-400 text-xs mt-1">{errors.phone}</p>}
                                         </div>
                                         <div className="md:col-span-2">
-                                            <label className="block text-xs font-bold text-white/80 mb-1.5 uppercase font-mono">Alamat Lengkap Penghantaran *</label>
+                                            <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase font-mono">Alamat Lengkap Penghantaran *</label>
                                             <textarea
                                                 name="address"
                                                 value={formData.address}
                                                 rows={3}
                                                 onChange={handleInputChange}
                                                 placeholder="No rumah, jalan, taman perumahan..."
-                                                className={`w-full bg-black/60 border p-3 rounded-xl text-white placeholder-white/30 text-sm focus:outline-none resize-none transition ${
-                                                    errors.address ? 'border-red-500' : 'border-white/15 focus:border-emerald-400'
+                                                className={`w-full bg-white border p-3 rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:outline-none resize-none transition ${
+                                                    errors.address ? 'border-red-500' : 'border-slate-200 focus:border-emerald-400'
                                                 }`}
                                             />
                                             {errors.address && <p className="text-red-400 text-xs mt-1">{errors.address}</p>}
                                         </div>
                                         <div>
-                                            <label className="block text-xs font-bold text-white/80 mb-1.5 uppercase font-mono">Negeri *</label>
+                                            <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase font-mono">Negeri *</label>
                                             <select
                                                 name="city"
                                                 value={formData.city}
                                                 onChange={handleCityChange}
-                                                className={`w-full bg-black/60 border p-3 rounded-xl text-white text-sm focus:outline-none transition ${
-                                                    errors.city ? 'border-red-500' : 'border-white/15 focus:border-emerald-400'
+                                                className={`w-full bg-white border p-3 rounded-xl text-slate-900 text-sm focus:outline-none transition ${
+                                                    errors.city ? 'border-red-500' : 'border-slate-200 focus:border-emerald-400'
                                                 }`}
                                             >
-                                                <option value="" className="bg-[#060d11] text-white">-- Pilih Negeri --</option>
+                                                <option value="" className="bg-white text-slate-900">-- Pilih Negeri --</option>
                                                 {Object.keys(malaysiaStates).map(s => (
-                                                    <option key={s} value={s} className="bg-[#060d11] text-white">{s}</option>
+                                                    <option key={s} value={s} className="bg-white text-slate-900">{s}</option>
                                                 ))}
                                             </select>
                                             {errors.city && <p className="text-red-400 text-xs mt-1">{errors.city}</p>}
                                         </div>
                                         <div>
-                                            <label className="block text-xs font-bold text-white/80 mb-1.5 uppercase font-mono">Daerah *</label>
+                                            <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase font-mono">Daerah *</label>
                                             <select
                                                 name="district"
                                                 value={formData.district}
                                                 onChange={handleInputChange}
                                                 disabled={!formData.city}
-                                                className={`w-full bg-black/60 border p-3 rounded-xl text-white text-sm focus:outline-none transition disabled:opacity-40 ${
-                                                    errors.district ? 'border-red-500' : 'border-white/15 focus:border-emerald-400'
+                                                className={`w-full bg-white border p-3 rounded-xl text-slate-900 text-sm focus:outline-none transition disabled:opacity-40 ${
+                                                    errors.district ? 'border-red-500' : 'border-slate-200 focus:border-emerald-400'
                                                 }`}
                                             >
-                                                <option value="" className="bg-[#060d11] text-white">-- Pilih Daerah --</option>
+                                                <option value="" className="bg-white text-slate-900">-- Pilih Daerah --</option>
                                                 {districts.map(d => (
-                                                    <option key={d} value={d} className="bg-[#060d11] text-white">{d}</option>
+                                                    <option key={d} value={d} className="bg-white text-slate-900">{d}</option>
                                                 ))}
                                             </select>
                                             {errors.district && <p className="text-red-400 text-xs mt-1">{errors.district}</p>}
                                         </div>
                                         <div className="md:col-span-2">
-                                            <label className="block text-xs font-bold text-white/80 mb-1.5 uppercase font-mono">Poskod *</label>
+                                            <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase font-mono">Poskod *</label>
                                             <input
                                                 type="text"
                                                 name="zipCode"
                                                 value={formData.zipCode}
                                                 onChange={handleInputChange}
                                                 placeholder="cth: 09300"
-                                                className={`w-full bg-black/60 border p-3 rounded-xl text-white placeholder-white/30 text-sm focus:outline-none transition ${
-                                                    errors.zipCode ? 'border-red-500' : 'border-white/15 focus:border-emerald-400'
+                                                className={`w-full bg-white border p-3 rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:outline-none transition ${
+                                                    errors.zipCode ? 'border-red-500' : 'border-slate-200 focus:border-emerald-400'
                                                 }`}
                                             />
                                             {errors.zipCode && <p className="text-red-400 text-xs mt-1">{errors.zipCode}</p>}
@@ -467,24 +467,24 @@ export function CheckoutPage() {
 
                             {currentStep === 2 && (
                                 <div className="space-y-6">
-                                    <h2 className="text-lg font-black text-white pb-3 border-b border-white/10 font-mono">
+                                    <h2 className="text-lg font-black text-slate-900 pb-3 border-b border-slate-200 font-mono">
                                         Pengesahan Butiran Pesanan
                                     </h2>
 
-                                    <div className="bg-black/40 p-4 rounded-xl border border-white/10 space-y-2 text-xs text-white/80">
-                                        <div><strong className="text-white">Penerima:</strong> {formData.fullName} ({formData.phone})</div>
-                                        <div><strong className="text-white">E-mel:</strong> {formData.email}</div>
-                                        <div><strong className="text-white">Alamat:</strong> {formData.address}, {formData.zipCode} {formData.district}, {formData.city}</div>
+                                    <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2 text-xs text-slate-700">
+                                        <div><strong className="text-slate-900">Penerima:</strong> {formData.fullName} ({formData.phone})</div>
+                                        <div><strong className="text-slate-900">E-mel:</strong> {formData.email}</div>
+                                        <div><strong className="text-slate-900">Alamat:</strong> {formData.address}, {formData.zipCode} {formData.district}, {formData.city}</div>
                                     </div>
 
-                                    <label className="flex items-start gap-3 p-4 rounded-xl bg-white/[0.03] border border-white/10 cursor-pointer">
+                                    <label className="flex items-start gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
                                         <input
                                             type="checkbox"
                                             checked={agreements.salesAgreement}
                                             onChange={e => setAgreements({ salesAgreement: e.target.checked })}
                                             className="mt-1 accent-emerald-500 rounded"
                                         />
-                                        <span className="text-xs text-white/80 leading-relaxed">
+                                        <span className="text-xs text-slate-700 leading-relaxed">
                                             Saya mengesahkan bahawa butiran di atas adalah tepat dan saya bersetuju dengan{' '}
                                             <a href="/terma-syarat" target="_blank" className="text-emerald-400 underline font-bold">Terma Jualan</a>{' '}
                                             serta{' '}
@@ -497,7 +497,7 @@ export function CheckoutPage() {
                                         <button
                                             type="button"
                                             onClick={prevStep}
-                                            className="flex-1 border border-white/20 hover:bg-white/5 text-white font-mono font-bold py-3.5 rounded-xl transition cursor-pointer"
+                                            className="flex-1 border border-slate-300 hover:bg-slate-50 text-slate-900 font-mono font-bold py-3.5 rounded-xl transition cursor-pointer"
                                         >
                                             &larr; Kembali
                                         </button>
@@ -514,15 +514,15 @@ export function CheckoutPage() {
 
                             {currentStep === 3 && (
                                 <div className="space-y-6">
-                                    <h2 className="text-lg font-black text-white pb-3 border-b border-white/10 font-mono">
+                                    <h2 className="text-lg font-black text-slate-900 pb-3 border-b border-slate-200 font-mono">
                                         Pembayaran Terus FPX Bank Negara
                                     </h2>
 
-                                    <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-white/80 space-y-2">
+                                    <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-slate-700 space-y-2">
                                         <p className="font-bold text-emerald-300">
                                             Anda akan dihalakan ke gerbang ToyyibPay FPX rasmi untuk memilih bank perbankan dalam talian anda (Maybank2u, CIMB, Bank Islam, dsb.).
                                         </p>
-                                        <p className="text-white/60">
+                                        <p className="text-slate-500">
                                             Selepas pembayaran berjaya, status pesanan dan resit penjejakan kurier akan dikemukakan serta-merta.
                                         </p>
                                     </div>
@@ -549,7 +549,7 @@ export function CheckoutPage() {
                                     <button
                                         type="button"
                                         onClick={prevStep}
-                                        className="w-full border border-white/20 hover:bg-white/5 text-white/70 font-mono font-bold py-3 rounded-xl transition cursor-pointer"
+                                        className="w-full border border-slate-300 hover:bg-slate-50 text-slate-600 font-mono font-bold py-3 rounded-xl transition cursor-pointer"
                                     >
                                         &larr; Tukar Maklumat
                                     </button>
@@ -560,8 +560,8 @@ export function CheckoutPage() {
 
                     {/* Order Summary Sidebar */}
                     <div>
-                        <div className="bg-[#060d11] rounded-2xl border border-white/10 p-6 sticky top-28 shadow-2xl">
-                            <div className="flex items-center justify-between mb-4 pb-2 border-b border-white/10">
+                        <div className="bg-white rounded-2xl border border-slate-200 p-6 sticky top-28 shadow-2xl">
+                            <div className="flex items-center justify-between mb-4 pb-2 border-b border-slate-200">
                                 <h3 className="font-mono font-black text-sm uppercase tracking-wider text-emerald-400">
                                     Ringkasan Pesanan Kilang
                                 </h3>
@@ -569,7 +569,7 @@ export function CheckoutPage() {
                                     <button
                                         type="button"
                                         onClick={openSidebar}
-                                        className="text-[11px] font-mono text-white/50 hover:text-emerald-400 transition-colors flex items-center gap-1 cursor-pointer"
+                                        className="text-[11px] font-mono text-slate-400 hover:text-emerald-400 transition-colors flex items-center gap-1 cursor-pointer"
                                         title="Buka paparan penuh troli"
                                     >
                                         <ShoppingBag size={12} />
@@ -579,7 +579,7 @@ export function CheckoutPage() {
                             </div>
 
                             {/* Item List with Interactive Quantity & Delete Controls */}
-                            <div className="space-y-3 mb-6 max-h-72 overflow-y-auto pr-1 divide-y divide-white/5">
+                            <div className="space-y-3 mb-6 max-h-72 overflow-y-auto pr-1 divide-y divide-slate-100">
                                 {cartItems.map((item, idx) => {
                                     const itemPrice = Number(item.indirimliFiyat || item.fiyat) || 0;
                                     const lineTotal = itemPrice * (item.quantity || 1);
@@ -589,7 +589,7 @@ export function CheckoutPage() {
                                         <div key={itemKey || idx} className="pt-2.5 first:pt-0">
                                             <div className="flex items-start justify-between gap-2 text-xs">
                                                 <div className="min-w-0 flex-1">
-                                                    <div className="font-bold text-white leading-snug line-clamp-2">
+                                                    <div className="font-bold text-slate-900 leading-snug line-clamp-2">
                                                         {item.ad}
                                                     </div>
                                                     {item.selectedColor && (
@@ -597,7 +597,7 @@ export function CheckoutPage() {
                                                             {item.varyantBasligi || 'Pilihan'}: {item.selectedColor}
                                                         </div>
                                                     )}
-                                                    <div className="text-[10px] text-white/40 font-mono mt-0.5">
+                                                    <div className="text-[10px] text-slate-400 font-mono mt-0.5">
                                                         RM {itemPrice.toFixed(2)} seunit
                                                     </div>
                                                 </div>
@@ -608,8 +608,8 @@ export function CheckoutPage() {
                                             </div>
 
                                             {/* Baris Kawalan Kuantiti & Padam */}
-                                            <div className="flex items-center justify-between mt-2 pt-1.5 border-t border-white/[0.03]">
-                                                <div className="flex items-center border border-white/15 rounded-lg bg-black/60 overflow-hidden">
+                                            <div className="flex items-center justify-between mt-2 pt-1.5 border-t border-slate-100">
+                                                <div className="flex items-center border border-slate-200 rounded-lg bg-white overflow-hidden">
                                                     <button
                                                         type="button"
                                                         aria-label={item.quantity <= 1 ? "Padam barangan" : "Kurangkan kuantiti"}
@@ -617,20 +617,20 @@ export function CheckoutPage() {
                                                         className={`w-6 h-6 flex items-center justify-center transition-colors cursor-pointer ${
                                                             item.quantity <= 1
                                                                 ? 'text-rose-400 hover:bg-rose-500/20 hover:text-rose-300'
-                                                                : 'text-white/70 hover:bg-white/10 hover:text-white'
+                                                                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                                                         }`}
                                                         onClick={() => updateQuantity(itemKey, -1)}
                                                     >
                                                         {item.quantity <= 1 ? <Trash2 size={12} className="text-rose-400" /> : <Minus size={12} />}
                                                     </button>
-                                                    <span className="w-7 text-center font-bold text-xs text-white font-mono select-none">
+                                                    <span className="w-7 text-center font-bold text-xs text-slate-900 font-mono select-none">
                                                         {item.quantity}
                                                     </span>
                                                     <button
                                                         type="button"
                                                         aria-label="Tambah kuantiti"
                                                         title="Tambah 1"
-                                                        className="w-6 h-6 flex items-center justify-center hover:bg-white/10 text-white/70 hover:text-white transition-colors cursor-pointer"
+                                                        className="w-6 h-6 flex items-center justify-center hover:bg-slate-100 text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
                                                         onClick={() => updateQuantity(itemKey, 1)}
                                                     >
                                                         <Plus size={12} />
@@ -640,7 +640,7 @@ export function CheckoutPage() {
                                                 <button
                                                     type="button"
                                                     onClick={() => removeFromCart(itemKey)}
-                                                    className="flex items-center gap-1 text-[11px] text-white/40 hover:text-rose-400 hover:bg-rose-500/10 px-2 py-1 rounded-md transition-colors cursor-pointer font-mono"
+                                                    className="flex items-center gap-1 text-[11px] text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 px-2 py-1 rounded-md transition-colors cursor-pointer font-mono"
                                                     title="Padam barangan daripada pesanan"
                                                 >
                                                     <Trash2 size={12} />
@@ -653,7 +653,7 @@ export function CheckoutPage() {
                             </div>
 
                             {/* Kotak Kupon Diskaun (cth: TIKTOK10) */}
-                            <div className="mb-4 p-3.5 rounded-xl bg-black/40 border border-white/10">
+                            <div className="mb-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                                 <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-400 mb-2">
                                     Kod Kupon / Baucar Diskaun
                                 </label>
@@ -661,7 +661,7 @@ export function CheckoutPage() {
                                     <div className="flex items-center justify-between bg-emerald-500/10 border border-emerald-500/30 rounded-lg px-3 py-2 text-xs">
                                         <div>
                                             <span className="font-mono font-black text-emerald-400">{appliedCoupon.code}</span>
-                                            <span className="text-white/70 ml-2">(-{appliedCoupon.percent}%)</span>
+                                            <span className="text-slate-600 ml-2">(-{appliedCoupon.percent}%)</span>
                                         </div>
                                         <button
                                             type="button"
@@ -678,7 +678,7 @@ export function CheckoutPage() {
                                             value={couponInput}
                                             onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
                                             placeholder="cth: TIKTOK10"
-                                            className="flex-1 bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-xs text-white placeholder-white/30 font-mono uppercase focus:outline-none focus:border-emerald-400"
+                                            className="flex-1 bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 placeholder-slate-400 font-mono uppercase focus:outline-none focus:border-emerald-400"
                                         />
                                         <button
                                             type="button"
@@ -702,10 +702,10 @@ export function CheckoutPage() {
                                 onRedeem={(pts) => setAppliedPoints(prev => prev + pts)}
                             />
 
-                            <div className="space-y-2.5 text-xs text-white/70 pt-4">
+                            <div className="space-y-2.5 text-xs text-slate-600 pt-4">
                                 <div className="flex justify-between">
                                     <span>Jumlah Kecil</span>
-                                    <span className="font-mono font-bold text-white">RM {subTotal.toFixed(2)}</span>
+                                    <span className="font-mono font-bold text-slate-900">RM {subTotal.toFixed(2)}</span>
                                 </div>
                                 {couponDiscount > 0 && (
                                     <div className="flex justify-between text-emerald-400">
@@ -720,7 +720,7 @@ export function CheckoutPage() {
                                             <span className="text-[10px] text-emerald-400/90 font-medium">{shippingNote}</span>
                                         )}
                                     </div>
-                                    <span className="font-mono font-bold text-white">
+                                    <span className="font-mono font-bold text-slate-900">
                                         {shippingFee === 0 ? <span className="text-emerald-400">PERCUMA</span> : `RM ${shippingFee.toFixed(2)}`}
                                     </span>
                                 </div>
@@ -730,7 +730,7 @@ export function CheckoutPage() {
                                         <span className="font-mono font-bold">- RM {appliedPoints.toFixed(2)}</span>
                                     </div>
                                 )}
-                                <div className="flex justify-between font-black text-base pt-3 border-t border-white/10 text-white">
+                                <div className="flex justify-between font-black text-base pt-3 border-t border-slate-200 text-slate-900">
                                     <span>Jumlah Bersih</span>
                                     <span className="text-emerald-400 font-mono tracking-tight text-xl">
                                         RM {displayTotal.toFixed(2)}

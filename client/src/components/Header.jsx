@@ -55,7 +55,7 @@ export function Header() {
             )}
 
             {/* ── ANNOUNCEMENT BAR — gaya Kasihku, strip ink ── */}
-            <div className="bg-slate-900 text-white text-[10px] sm:text-[11px] font-bold py-1.5 sm:py-2 px-3 sm:px-4 text-center tracking-wide flex items-center justify-center gap-2">
+            <div className="bg-emerald-700 text-white text-[10px] sm:text-[11px] font-bold py-1.5 sm:py-2 px-3 sm:px-4 text-center tracking-wide flex items-center justify-center gap-2">
                 <Truck className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-400 shrink-0" />
                 <span className="truncate">
                     {cms?.announcement_bar?.text || "PENGHANTARAN PERCUMA untuk pesanan atas RM100 • 100% Halal Kilang Kuala Ketil"}

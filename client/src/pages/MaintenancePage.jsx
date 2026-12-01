@@ -3,23 +3,23 @@ import { Settings, Hammer, AlertTriangle } from 'lucide-react';
 
 export function MaintenancePage() {
     return (
-        <div className="min-h-screen bg-corporate-black flex flex-col items-center justify-center p-4 text-center relative overflow-hidden">
+        <div className="min-h-screen bg-[#faf9f6] flex flex-col items-center justify-center p-4 text-center relative overflow-hidden">
             {/* Background Pattern */}
             <div className="absolute inset-0 opacity-5 pointer-events-none">
                 <div className="absolute top-10 left-10 transform -rotate-12">
-                    <Hammer size={120} className="text-white" />
+                    <Hammer size={120} className="text-emerald-600" />
                 </div>
                 <div className="absolute bottom-10 right-10 transform rotate-12">
-                    <Settings size={120} className="text-white" />
+                    <Settings size={120} className="text-emerald-600" />
                 </div>
             </div>
 
-            <div className="z-10 max-w-2xl w-full bg-white/5 backdrop-blur-lg rounded-3xl p-8 md:p-12 border border-white/10 shadow-2xl">
+            <div className="z-10 max-w-2xl w-full bg-slate-100 backdrop-blur-lg rounded-3xl p-8 md:p-12 border border-slate-200 shadow-2xl">
                 <div className="w-24 h-24 bg-brand-primary rounded-full flex items-center justify-center mx-auto mb-8 shadow-lg shadow-indigo-500/20 animate-pulse">
-                    <Settings size={48} className="text-corporate-black animate-spin-slow" />
+                    <Settings size={48} className="text-emerald-600 animate-spin-slow" />
                 </div>
 
-                <h1 className="text-4xl md:text-5xl font-black text-white mb-6 tracking-tight">
+                <h1 className="text-4xl md:text-5xl font-black text-slate-900 mb-6 tracking-tight">
                     MOD <span className="text-indigo-600">PENYELENGGARAAN</span>
                 </h1>
 
@@ -33,11 +33,11 @@ export function MaintenancePage() {
                     <span className="font-bold text-sm">Anggaran Masa: 15-30 Minit</span>
                 </div>
 
-                <div className="mt-12 pt-8 border-t border-white/10 flex flex-col items-center gap-4">
+                <div className="mt-12 pt-8 border-t border-slate-200 flex flex-col items-center gap-4">
                     <p className="text-sm text-gray-400">Untuk sebarang pertanyaan kecemasan atau bantuan:</p>
                     <a
                         href="mailto:support@dinoempire.my"
-                        className="text-indigo-600 font-bold hover:text-white transition-colors text-lg"
+                        className="text-indigo-600 font-bold hover:text-slate-900 transition-colors text-lg"
                     >
                         support@dinoempire.my
                     </a>

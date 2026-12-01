@@ -30,7 +30,7 @@ export function LegalPage({ title, contentKey }) {
             default:
                 return (
                     <div className="text-center py-12">
-                        <p className="text-white/50">Kandungan sedang dikemas kini...</p>
+                        <p className="text-slate-500">Kandungan sedang dikemas kini...</p>
                         <Link to="/hubungi" className="mt-4 text-emerald-400 font-bold hover:underline inline-block">
                             Hubungi Khidmat Pelanggan Kami
                         </Link>
@@ -40,7 +40,7 @@ export function LegalPage({ title, contentKey }) {
     };
 
     return (
-        <div className="bg-[#020507] text-white min-h-screen py-12 md:py-16 font-sans">
+        <div className="bg-[#faf9f6] text-slate-900 min-h-screen py-12 md:py-16 font-sans">
             <SEO
                 title={`${title} - DIN'O EMPIRE`}
                 description={`${title} - Maklumat perundangan dan dasar pembelian rasmi DIN'O EMPIRE.`}
@@ -52,13 +52,13 @@ export function LegalPage({ title, contentKey }) {
                         <ShieldCheck size={14} />
                         DASAR & PERLINDUNGAN PENGGUNA
                     </div>
-                    <h1 className="text-3xl sm:text-4xl font-black text-white mb-3 tracking-tight">{title}</h1>
+                    <h1 className="text-3xl sm:text-4xl font-black text-slate-900 mb-3 tracking-tight">{title}</h1>
                     <div className="w-20 h-1 bg-emerald-500 mx-auto rounded-full" />
                 </div>
 
                 {/* Content Card */}
-                <div className="bg-[#060d11] rounded-2xl border border-white/10 p-6 md:p-10 shadow-2xl">
-                    <div className="prose prose-invert max-w-none prose-headings:text-white prose-p:text-white/80 prose-li:text-white/80 prose-a:text-emerald-400 hover:prose-a:text-emerald-300">
+                <div className="bg-white rounded-2xl border border-slate-200 p-6 md:p-10 shadow-2xl">
+                    <div className="prose  max-w-none prose-headings:text-slate-900 prose-p:text-slate-700 prose-li:text-slate-700 prose-a:text-emerald-400 hover:prose-a:text-emerald-600">
                         {getContent()}
                     </div>
                 </div>
