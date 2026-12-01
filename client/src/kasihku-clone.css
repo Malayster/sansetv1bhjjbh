@@ -173,3 +173,23 @@
 @media (min-width: 768px) { .kc-tabbar { display: none; } }
 .kc-tab { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--kc-muted); text-decoration: none; background: none; border: none; cursor: pointer; font: inherit; }
 .kc-tab:hover, .kc-tab.is-active { color: var(--kc-red); }
+
+/* PELARASAN: ticker seg, moments, review marquee */
+.kc-ticker__seg { display: flex; gap: 28px; }
+
+.kc-mom-grid { display: grid; gap: 16px; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 768px) { .kc-mom-grid { grid-template-columns: repeat(4, 1fr); } }
+.kc-mom { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 3/4; display: block; }
+.kc-mom img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--kc-ease); }
+.kc-mom:hover img { transform: scale(1.06); }
+.kc-mom::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(15,23,42,.72), transparent 50%); }
+.kc-mom__body { position: absolute; z-index: 1; left: 16px; right: 16px; bottom: 16px; color: #fff; text-align: left; }
+.kc-mom__body b { display: block; font: 800 1.1rem var(--kc-display); }
+.kc-mom__body em { font-style: normal; font-size: .8rem; color: #e2e8f0; }
+
+.kc-reviewmarq { overflow: hidden; margin-top: 21px; }
+.kc-reviewmarq .kc-ticker__track { color: var(--kc-ink); font-size: 1.2rem; }
+.kc-reviewmarq .kc-ticker__dot { color: var(--kc-gold); }
+.kc-tab svg { width: 20px; height: 20px; }
+.kc-tab { position: relative; }
+.kc-tab__count { position: absolute; top: 4px; left: calc(50% + 10px); min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--kc-red); color: #fff; font-size: .6875rem; display: flex; align-items: center; justify-content: center; }

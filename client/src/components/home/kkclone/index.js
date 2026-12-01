@@ -5,6 +5,7 @@ export { KkTicker } from './KkTicker';
 export { KkBelief } from './KkBelief';
 export { KkCategories } from './KkCategories';
 export { KkHeroes } from './KkHeroes';
+export { KkMoments } from './KkMoments';
 export { KkAwards } from './KkAwards';
 export { KkBulk } from './KkBulk';
 export { KkHeritage } from './KkHeritage';
