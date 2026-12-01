@@ -193,3 +193,14 @@
 .kc-tab svg { width: 20px; height: 20px; }
 .kc-tab { position: relative; }
 .kc-tab__count { position: absolute; top: 4px; left: calc(50% + 10px); min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--kc-red); color: #fff; font-size: .6875rem; display: flex; align-items: center; justify-content: center; }
+
+/* MOBILE POLISH — jarak section lebih padat, imej moment 2->1 kolum di telefon sempit */
+@media (max-width: 640px) {
+    :root { --kc-pad: 56px; }
+    .kc-mom-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .kc-hero { padding-top: 24px; }
+    .kc-h2 { font-size: clamp(1.5rem, 7vw, 2rem); }
+    .kc-btn { width: 100%; }
+    .kc-btns { width: 100%; }
+    .kc-cats { grid-template-columns: 1fr; }
+}

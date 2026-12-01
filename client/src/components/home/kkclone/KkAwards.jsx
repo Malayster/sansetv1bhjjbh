@@ -3,8 +3,7 @@ const CERTS = [
     { ci: '✅', b: 'ISO 22000', s: 'Keselamatan makanan' },
     { ci: '🛡️', b: 'HACCP', s: 'Proses' },
     { ci: '⚙️', b: 'GMP', s: 'Amalan kilang' },
-    { ci: '🏅', b: 'MeSTI', s: 'Makanan selamat' },
-    { ci: '📜', b: 'SSM', s: 'Berdaftar' }
+
 ];
 
 export function KkAwards() {
