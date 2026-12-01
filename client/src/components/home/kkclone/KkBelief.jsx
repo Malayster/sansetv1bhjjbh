@@ -1,4 +1,4 @@
-export function KkBelief() {
+export function KkBelief({ beliefText }) {
     return (
         <section className="kc-sec kc-sec--red kc-belief" id="kepercayaan">
             <div className="kc-in">
@@ -12,7 +12,7 @@ export function KkBelief() {
                     <span>&amp; Sentiasa Juara.</span>
                 </div>
                 <div className="kc-belief__copy">
-                    <p>Tiada siapa lahir sebagai pakar. Kami buang teka-teki pembelian berkualiti — anda ambil pujian sahaja.</p>
+                    <p>{beliefText || 'Tiada siapa lahir sebagai pakar. Kami buang teka-teki pembelian berkualiti — anda ambil pujian sahaja.'}</p>
                 </div>
             </div>
         </section>

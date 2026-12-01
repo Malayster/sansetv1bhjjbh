@@ -10,9 +10,16 @@ import {
 
 export function EnterpriseHomePage() {
     const { cartItems, addToCart, setIsSidebarOpen, toggleSidebar } = useCart();
-    const { settings } = useSettings();
+    const { settings, cms } = useSettings();
     const [products, setProducts] = useState([]);
     const [categories, setCategories] = useState([]);
+    const v2 = { ...(cms?.homepage_config || {}), ...(cms?.homepage_v2 || {}) };
+    // Editor CMS simpan: marquee (array), tentangKami.teks, heroGrid, tentangKami.imej
+    const marquee = Array.isArray(v2.marquee) ? v2.marquee
+        : (v2.marqueeTeks || '').split('|').map(x => x.trim()).filter(Boolean);
+    const aboutTeks = v2.aboutTeks || v2.tentangKami?.teks || '';
+    const heroGrid = Array.isArray(v2.heroGrid) ? v2.heroGrid : [];
+    const aboutImej = Array.isArray(v2.tentangKami?.imej) ? v2.tentangKami.imej : [];
 
     useEffect(() => {
         Promise.all([
@@ -47,15 +54,15 @@ export function EnterpriseHomePage() {
                 canonical="https://dinoempire.my/" />
 
             <KkNavbar cartCount={cartCount} onCartClick={openCart} />
-            <KkHero featured={featured} onAdd={handleAdd} />
-            <KkTicker />
-            <KkBelief />
+            <KkHero featured={featured} onAdd={handleAdd} v2={v2} heroGrid={heroGrid} />
+            <KkTicker items={marquee} />
+            <KkBelief beliefText={v2.beliefText} />
             <KkProducts products={products} categories={categories} onAdd={handleAdd} />
             <KkStats products={products} categories={categories} />
-            <KkHeritage />
+            <KkHeritage aboutTeks={aboutTeks} aboutImej={aboutImej} heroGrid={heroGrid} />
             <KkReviews />
             <KkFaq />
-            <KkCta phone={phone} />
+            <KkCta phone={phone} ctaPrimaryText={v2.ctaPrimaryText} />
             <KkFooter />
             <KkTabbar onOpenCart={openCart} cartCount={cartCount} />
         </div>

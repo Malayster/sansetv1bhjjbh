@@ -10,7 +10,7 @@ export function KkProducts({ products = [], onAdd }) {
             <div className="kc-in">
                 <p className="kc-lbl">Terlaris di kilang</p>
                 <h2 className="kc-h2">Produk kami.</h2>
-                <p className="kc-sub">Semua produk, terus dari kilang — harga pengeluar tanpa orang tengah.</p>
+                <p className="kc-sub">Semua produk terus dari kilang — harga pengeluar tanpa orang tengah.</p>
 
                 <div className="kc-prod-grid" style={{ marginTop: 15 }}>
                     {products.length === 0 ? (

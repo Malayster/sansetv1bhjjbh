@@ -5,7 +5,9 @@ export function KkFooter() {
     const { settings } = useSettings();
     const site = settings?.siteAdi || "DIN'O EMPIRE";
     const phone = settings?.telefon || '016-6911020';
-    const wa = settings?.whatsappNumarasi || phone;
+    const raw = settings?.whatsappNumarasi || settings?.telefon || '016-6911020';
+    const wa = String(raw).replace(/[^0-9]/g, '');
+    const waIntl = wa.startsWith('60') ? wa : wa.startsWith('0') ? '60' + wa.slice(1) : '60' + wa;
 
     return (
         <footer className="kc-footer">
@@ -14,7 +16,7 @@ export function KkFooter() {
                     <div className="kc-footer__brand">
                         <b>{site}</b>
                         <p>Barangan premium gred kilang, 100% halal, terus dari Kuala Ketil.</p>
-                        <a href={`https://wa.me/6${String(wa).replace(/[^0-9]/g, '')}`} target="_blank" rel="noreferrer" className="kc-btn kc-btn--primary">Hubungi WhatsApp</a>
+                        <a href={`https://wa.me/${waIntl}`} target="_blank" rel="noreferrer" className="kc-btn kc-btn--primary">Hubungi WhatsApp</a>
                     </div>
                     <div className="kc-footer__col">
                         <b>Kedai</b>

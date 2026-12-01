@@ -94,7 +94,7 @@ function AppLayout() {
 
     return (
         <div
-            className={`min-h-screen flex flex-col transition-colors duration-300 ${isAdminRoute ? `dino-admin-root ${isAdminThemed ? 'dino-themed' : ''}` : `dino-website-root ${isWebThemed ? 'dino-themed' : ''}`}`}
+            className={`min-h-screen flex flex-col transition-colors duration-300 ${isAdminRoute ? `dino-admin-root ${isAdminThemed ? 'dino-themed' : ''}` : `dino-website-root`}`}
             style={isHomeRoute ? {
                 backgroundColor: '#ffffff',
                 color: '#14182B',

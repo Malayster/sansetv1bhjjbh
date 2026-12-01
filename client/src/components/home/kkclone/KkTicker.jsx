@@ -1,6 +1,7 @@
-const ITEMS = ['Sentiasa Bersamamu', 'Sentiasa Jadi', '100% Halal Jakim', 'Terus Dari Kilang', 'Rangup Dikemas', 'Sejak 2020'];
+const DEF = ['Sentiasa Bersamamu', 'Sentiasa Jadi', '100% Halal Jakim', 'Terus Dari Kilang', 'Rangup Dikemas', 'Sejak 2020'];
 
-export function KkTicker() {
+export function KkTicker({ items }) {
+    const ITEMS = (items && items.length) ? items : DEF;
     return (
         <div className="kc-ticker" aria-hidden="true">
             <div className="kc-ticker__track">

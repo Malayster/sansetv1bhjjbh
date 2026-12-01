@@ -184,7 +184,12 @@ export function HomepageV2Tab() {
                 <h3 className="text-sm font-bold text-amber-400 flex items-center gap-2"><ImageIcon size={16} /> Teks Laman Utama</h3>
                 <div>
                     <label className="block text-xs font-bold text-slate-300 mb-1.5">Tajuk Besar</label>
-                    <input value={form.heroHeadline} onChange={set('heroHeadline')} placeholder="Kualiti kilang tanpa kompromi."
+                    <input value={form.heroHeadline} onChange={set('heroHeadline')} placeholder="Barangan kilang"
+                        className="w-full px-3.5 py-2.5 glass-input rounded-xl text-white text-sm" />
+                </div>
+                <div>
+                    <label className="block text-xs font-bold text-slate-300 mb-1.5">Tagline Kecil (atas tajuk)</label>
+                    <input value={form.heroBadge} onChange={set('heroBadge')} placeholder="Produk segar harian · Terus dari kilang Kuala Ketil"
                         className="w-full px-3.5 py-2.5 glass-input rounded-xl text-white text-sm" />
                 </div>
                 <div>
@@ -194,10 +199,21 @@ export function HomepageV2Tab() {
                         className="w-full px-3.5 py-2.5 glass-input rounded-xl text-white text-sm resize-none" />
                 </div>
                 <div>
+                    <label className="block text-xs font-bold text-slate-300 mb-1.5">Teks Kepercayaan (belief)</label>
+                    <textarea value={form.beliefText} onChange={set('beliefText')} rows={2}
+                        placeholder="Tiada siapa lahir sebagai pakar..."
+                        className="w-full px-3.5 py-2.5 glass-input rounded-xl text-white text-sm resize-none" />
+                </div>
+                <div>
                     <label className="block text-xs font-bold text-slate-300 mb-1.5">Ayat Tagline (atas sekali)</label>
                     <input value={form.marqueeTeks} onChange={set('marqueeTeks')} placeholder="Sentiasa Bersamamu | Sentiasa Jadi"
                         className="w-full px-3.5 py-2.5 glass-input rounded-xl text-white text-sm" />
                     <p className="text-[11px] text-slate-500 mt-1">Pisahkan setiap ayat dengan tanda |</p>
+                </div>
+                <div>
+                    <label className="block text-xs font-bold text-slate-300 mb-1.5">Teks Butang Utama (CTA)</label>
+                    <input value={form.ctaPrimaryText} onChange={set('ctaPrimaryText')} placeholder="Belanja Sekarang"
+                        className="w-full px-3.5 py-2.5 glass-input rounded-xl text-white text-sm" />
                 </div>
             </div>
 
