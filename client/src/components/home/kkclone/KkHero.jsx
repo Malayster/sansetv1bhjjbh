@@ -1,10 +1,7 @@
 import { ShoppingBag } from 'lucide-react';
 
-/**
- * Hero — teks Melayu bersih, gambar produk DIN'O, headline natural.
- */
 export function KkHero({ featured, onAdd }) {
-    const p = featured || { ad: "Pek Kilang DIN'O Special", indirimliFiyat: 28, fiyat: 35, resimUrl: '/kk/hero-family.webp' };
+    const p = featured || { ad: "Tepung Din O", indirimliFiyat: 12.9, fiyat: 0, resimUrl: '' };
     return (
         <section className="kc-hero">
             <div className="kc-hero__copy">
@@ -13,7 +10,7 @@ export function KkHero({ featured, onAdd }) {
                     Barangan kilang, <span className="kc-script">mesti jadi.</span>
                 </h1>
                 <p className="kc-hero__sub kc-rise kc-d2">
-                    Produk berkualiti gred kilang, 100% halal JAKIM, dihantar terus dari Kuala Ketil ke depan pintu anda. Jimat sehingga 35% tanpa orang tengah.
+                    Produk berkualiti gred kilang, 100% halal JAKIM, dihantar terus dari Kuala Ketil ke depan pintu anda. Jimat tanpa orang tengah.
                 </p>
                 <div className="kc-btns kc-rise kc-d3">
                     <button onClick={() => onAdd?.(p)} className="kc-btn kc-btn--primary">
@@ -22,9 +19,11 @@ export function KkHero({ featured, onAdd }) {
                     <a href="#produk" className="kc-btn kc-btn--line">Lihat Semua Produk</a>
                 </div>
             </div>
-            <div className="kc-hero__photo">
-                <img src={p.resimUrl} alt={p.ad} loading="eager" />
-            </div>
+            {p.resimUrl && (
+                <div className="kc-hero__photo">
+                    <img src={p.resimUrl} alt={p.ad} loading="eager" />
+                </div>
+            )}
         </section>
     );
 }
