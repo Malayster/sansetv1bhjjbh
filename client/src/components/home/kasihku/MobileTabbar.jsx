@@ -8,19 +8,19 @@ export function MobileTabbar({ cartCount, onOpenCart }) {
         { label: 'Bina Box', slug: '/bina-box' }
     ];
     return (
-        <nav className="kk2-tabbar" aria-label="Navigasi pantas">
+        <nav className="gl-tabbar" aria-label="Navigasi pantas">
             {tabs.map((t) => (
-                <a key={t.slug} href={t.slug} className="kk2-tab is-active" onClick={(e) => { e.preventDefault(); window.location.hash = ''; window.dispatchEvent(new CustomEvent('kk2:navigate', { detail: t.slug })); }}>
+                <a key={t.slug} href={t.slug} className="gl-tab is-active" onClick={(e) => { e.preventDefault(); window.location.hash = ''; window.dispatchEvent(new CustomEvent('kk2:navigate', { detail: t.slug })); }}>
                     <TabIcon slug={t.slug} />
                     <span>{t.label}</span>
                 </a>
             ))}
-            <button onClick={onOpenCart} className="kk2-tab" type="button">
+            <button onClick={onOpenCart} className="gl-tab" type="button">
                 <TabIcon slug="troli" />
                 <span>Troli</span>
-                {cartCount > 0 && <b className="kk2-tab__count">{cartCount}</b>}
+                {cartCount > 0 && <b className="gl-tab__count">{cartCount}</b>}
             </button>
-            <a href="#hubungi" className="kk2-tab" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('kk2:navigate', { detail: '/hubungi' })); }}>
+            <a href="#hubungi" className="gl-tab" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('kk2:navigate', { detail: '/hubungi' })); }}>
                 <TabIcon slug="hubungi" />
                 <span>Hubungi</span>
             </a>

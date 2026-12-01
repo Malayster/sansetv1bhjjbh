@@ -16,7 +16,7 @@ import { GlassFooter } from '../components/home/glass/GlassFooter';
 import { MobileTabbar } from '../components/home/kasihku/MobileTabbar';
 
 export function EnterpriseHomePage() {
-    const { cartItems, addToCart } = useCart();
+    const { cartItems, addToCart, setIsSidebarOpen, toggleSidebar } = useCart();
     const { cms } = useSettings();
 
     const [products, setProducts] = useState([]);
@@ -47,7 +47,7 @@ export function EnterpriseHomePage() {
     };
 
     return (
-        <div className="min-h-screen overflow-x-hidden gl-root" style={{ background: '#0f0c29' }}>
+        <div className="min-h-screen overflow-x-hidden gl-root" style={{ background: '#0f0c29', paddingBottom: 56 }}>
             <SEO
                 title="DIN'O EMPIRE | Barangan Premium Terus Dari Kilang Kuala Ketil"
                 description="Beli pek makanan & barangan eksklusif berkualiti tinggi terus dari barisan pengeluaran Kilang Kuala Ketil. Jimat harga tanpa orang tengah, 100% Halal, pos pantas seluruh Malaysia."
@@ -72,7 +72,10 @@ export function EnterpriseHomePage() {
 
             <GlassFooter />
 
-            <MobileTabbar cartCount={cartItems.reduce((s, i) => s + (i.quantity || 1), 0)} />
+            <MobileTabbar
+                cartCount={cartItems.reduce((s, i) => s + (i.quantity || 1), 0)}
+                onOpenCart={() => (typeof setIsSidebarOpen === 'function' ? setIsSidebarOpen(true) : toggleSidebar?.())}
+            />
         </div>
     );
 }

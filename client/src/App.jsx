@@ -53,7 +53,8 @@ function AppLayout() {
     const { settings } = useSettings();
     const isAdminRoute = isAdminDomain || location.pathname.startsWith('/admin') || location.pathname === '/login';
     const isBioRoute = location.pathname === '/tt' || location.pathname === '/bio';
-    const isCustomLayout = isAdminRoute || isBioRoute;
+    const isHomeRoute = location.pathname === '/' || location.pathname === '/enterprise';
+    const isCustomLayout = isAdminRoute || isBioRoute || isHomeRoute;  // homepage: chrome sendiri (GlassNavbar/Footer)
 
     const activeTheme = settings?.parsedTheme || {};
     const themeScope = activeTheme.scope || 'both';
@@ -89,12 +90,16 @@ function AppLayout() {
     const themeBg = activeTheme.bg || '#090f1a';
     const themeText = activeTheme.text || '#f8fafc';
     // Halaman website root guna tema klon Kasihku: putih + DM Sans (font asal)
-    const isCloneTheme = !isAdminRoute;
+    const isCloneTheme = !isAdminRoute && !isHomeRoute;  // homepage guna tema glass gelap
 
     return (
         <div
             className={`min-h-screen flex flex-col transition-colors duration-300 ${isAdminRoute ? `dino-admin-root ${isAdminThemed ? 'dino-themed' : ''}` : `dino-website-root ${isWebThemed ? 'dino-themed' : ''}`}`}
-            style={isCloneTheme ? {
+            style={isHomeRoute ? {
+                backgroundColor: '#0f0c29',
+                color: '#f4f4fb',
+                fontFamily: "'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif"
+            } : isCloneTheme ? {
                 backgroundColor: '#FFFFFF',
                 color: '#14182B',
                 fontFamily: "'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif"
