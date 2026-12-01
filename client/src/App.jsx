@@ -97,11 +97,9 @@ function AppLayout() {
             className={`min-h-screen flex flex-col transition-colors duration-300 ${isAdminRoute ? `dino-admin-root ${isAdminThemed ? 'dino-themed' : ''}` : `dino-website-root`}`}
             style={isHomeRoute ? {
                 backgroundColor: '#ffffff',
-                color: '#14182B',
                 fontFamily: "'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif"
             } : isCloneTheme ? {
                 backgroundColor: '#FFFFFF',
-                color: '#14182B',
                 fontFamily: "'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif"
             } : {
                 backgroundColor: themeBg,
