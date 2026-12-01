@@ -38,9 +38,13 @@ const YouTubeIcon = () => (
 export function Footer() {
     const { settings } = useSettings();
     const siteTitle = settings.siteAdi || "DIN'O EMPIRE";
-    const email = settings.iletisimEmail || 'dinoempire.my@gmail.com';
-    const rawNum = settings.whatsappNumarasi || '60132359647';
-    const cleanNum = rawNum.replace(/[^0-9]/g, '') || '60132359647';
+    const email = settings.iletisimEmail || 'dinoempire@gmail.com';
+    const rawNum = settings.whatsappNumarasi || settings.telefon || '016-6911020';
+    const digits = rawNum.replace(/[^0-9]/g, '');
+    const cleanNum = digits && /^60/.test(digits) ? digits
+        : digits && /^0/.test(digits) ? '60' + digits.slice(1)
+        : '60' + digits;
+    const displayNum = cleanNum.replace(/^60/, '+60 ');
     const waText = encodeURIComponent(`Salam, saya dari laman web ${siteTitle}.`);
 
     return (
@@ -100,13 +104,13 @@ export function Footer() {
                     <div className="kk2-footer__contact">
                         <h2>Hubungi Kami</h2>
                         <address style={{ fontStyle: 'normal' }}>
-                            <strong>DIN'O EMPIRE ENTERPRISE</strong><br />
+                            <strong>{siteTitle}</strong><br />
                             Kawasan Perusahaan Kuala Ketil,<br />
                             09300 Kuala Ketil, Kedah, Malaysia
                         </address>
                         <div className="kk2-footer__mails" style={{ marginTop: 8 }}>
                             <p>Emel: <a href={`mailto:${email}`}>{email}</a></p>
-                            <p>WhatsApp: <a href={`https://wa.me/${cleanNum}?text=${waText}`} target="_blank" rel="noopener noreferrer">+{cleanNum}</a></p>
+                            <p>WhatsApp: <a href={`https://wa.me/${cleanNum}?text=${waText}`} target="_blank" rel="noopener noreferrer">{displayNum}</a></p>
                         </div>
                     </div>
                     <div style={{ marginTop: 18 }}>
