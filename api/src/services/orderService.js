@@ -61,30 +61,6 @@ async function awardPoints(db, eposta, amount, orderNumber) {
     }
 }
 
-async function deductPoints(db, eposta, amount, orderNumber) {
-    if (!eposta || amount <= 0) return;
-    const client = db || prisma;
-    try {
-        await client.points.update({
-            where: { eposta },
-            data: {
-                baki: { decrement: amount },
-                jumlahDigunakan: { increment: amount }
-            }
-        });
-        await client.pointsLog.create({
-            data: {
-                eposta,
-                jumlah: -amount,
-                jenis: 'GUNA',
-                nota: `Redeem order ${orderNumber}`,
-                rujukan: orderNumber
-            }
-        });
-    } catch (err) {
-        console.error('[Points] Failed to deduct:', err.message);
-    }
-}
 
 export class OrderService {
     constructor(orderRepository, productService, paymentService, emailService) {
@@ -141,7 +117,7 @@ export class OrderService {
         return this.orderRepository.updateOrderDetails(id, updatePayload);
     }
 
-    async processCheckout(checkoutData) {
+    async processCheckout(checkoutData, { sessionEmail = null } = {}) {
         const { items, guestInfo: customerInfo, pointsToRedeem = 0, couponCode } = checkoutData;
         const db = this.orderRepository?.prisma || prisma;
 
@@ -281,6 +257,7 @@ export class OrderService {
             } catch { /* abaikan JSON rosak */ }
             const matched = dynamicCoupons.find(cp => cp?.code && cp.code.toUpperCase() === cleanCode && cp.aktif !== false);
             let pct = matched ? Number(matched.percent || 0) : 0;
+            pct = Math.min(Math.max(pct, 0), 90); // cap: ralat tetapan admin tidak boleh beri 100%+
             if (pct <= 0) {
                 const legacyCoupons = { 'TIKTOK10': 10, 'WELCOME10': 10, 'DINO10': 10, 'KILANG15': 15 };
                 pct = legacyCoupons[cleanCode] || 0;
@@ -294,8 +271,12 @@ export class OrderService {
         let toplamTutar = Math.max(0, subTotal - couponDiscount + shippingFee);
 
         let pointsUsed = 0;
-        if (pointsToRedeem > 0 && customerInfo.email) {
-            const pts = await db.points.findUnique({ where: { eposta: customerInfo.email } });
+        // Tebusan mata hanya untuk pemilik akaun yang log masuk — email sesi mesti
+        // sepadan dengan email checkout, jika tidak sesiapa boleh bakar mata orang lain.
+        const ownsPoints = sessionEmail && customerInfo.email
+            && sessionEmail.toLowerCase() === customerInfo.email.toLowerCase();
+        if (pointsToRedeem > 0 && ownsPoints) {
+            const pts = await db.points.findUnique({ where: { eposta: customerInfo.email.toLowerCase() } });
             if (pts && pts.baki >= pointsToRedeem) {
                 pointsUsed = Math.min(pointsToRedeem, Math.floor(toplamTutar));
                 toplamTutar = Math.max(0, toplamTutar - pointsUsed);
@@ -454,6 +435,25 @@ export class OrderService {
             }
         }
 
+        const db = this.orderRepository?.prisma || prisma;
+        const epostaLc = (siparis.eposta || '').toLowerCase();
+
+        // Tebusan points ditolak secara ATOMIK sebelum order ditanda dibayar —
+        // beberapa checkout selari tidak boleh double-spend baki yang sama.
+        if (siparis.pointsEarned < 0) {
+            const needed = Math.abs(siparis.pointsEarned);
+            const held = await db.points.updateMany({
+                where: { eposta: epostaLc, baki: { gte: needed } },
+                data: { baki: { decrement: needed }, jumlahDigunakan: { increment: needed } }
+            });
+            if (held.count !== 1) {
+                return await rejectWithRefund('Baki points tidak mencukupi untuk pengesahan pesanan ini.');
+            }
+            await db.pointsLog.create({
+                data: { eposta: epostaLc, jumlah: -needed, jenis: 'GUNA', nota: siparis.siparisNumarasi }
+            }).catch(() => {});
+        }
+
         const claimed = await this.orderRepository.markOrderPaid(siparis.id, odemeId);
         if (!claimed) {
             const current = await this.orderRepository.getOrderById(siparis.id);
@@ -463,12 +463,7 @@ export class OrderService {
 
         await this.orderRepository.adjustStock(siparis.kalemler, -1);
 
-        const db = this.orderRepository?.prisma || prisma;
-        if (siparis.pointsEarned < 0) {
-            await deductPoints(db, siparis.eposta, Math.abs(siparis.pointsEarned), siparis.siparisNumarasi);
-        }
-
-        await awardPoints(db, siparis.eposta, Number(siparis.toplamTutar), siparis.siparisNumarasi);
+        await awardPoints(db, epostaLc, Number(siparis.toplamTutar), siparis.siparisNumarasi);
 
         const freshOrder = await this.orderRepository.getOrderById(siparis.id);
         if (freshOrder) {
@@ -514,13 +509,26 @@ export class OrderService {
                 await this.paymentService.cancelPayment(order.odemeId, reason, Number(order.toplamTutar));
                 refundStatus = 'SUCCESS';
             } catch (error) {
-                throw new Error('Refund could not be completed.');
+                // Provider tiada refund automatik (cth. ToyyibPay) — pesanan tetap
+                // dibatalkan; balik tunai diproses manual oleh admin.
+                refundStatus = 'MANUAL';
             }
         }
 
         await this.orderRepository.cancelOrder(order.id, { refunded: refundStatus === 'SUCCESS' });
-        if (refundStatus === 'SUCCESS') {
+        if (order.odemeDurumu === 'SUCCESS') {
             await this.orderRepository.adjustStock(order.kalemler, 1);
+        }
+
+        // Pulangkan points yang telah ditolak semasa pengesahan bayaran
+        if (order.odemeDurumu === 'SUCCESS' && order.pointsEarned < 0 && order.eposta) {
+            const db = this.orderRepository?.prisma || prisma;
+            const amt = Math.abs(order.pointsEarned);
+            const epostaLc = order.eposta.toLowerCase();
+            await db.points.updateMany({
+                where: { eposta: epostaLc },
+                data: { baki: { increment: amt }, jumlahDigunakan: { decrement: amt } }
+            }).catch(() => {});
         }
 
         if (order.eposta) {

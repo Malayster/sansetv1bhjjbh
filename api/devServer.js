@@ -1,3 +1,4 @@
+// LEGACY — tidak digunakan oleh `npm run dev` (wrangler dev). Jangan tambah ciri baharu di sini.
 import http from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';

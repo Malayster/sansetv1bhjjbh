@@ -24,6 +24,7 @@ import { SettingsProvider, useSettings } from './context/SettingsContext';
 import { Shop } from './pages/Shop';
 import { BoxBuilderPage } from './pages/BoxBuilderPage';
 import { MySubscriptionsPage } from './pages/MySubscriptionsPage';
+import { LoginPage } from './pages/LoginPage';
 import { WhatsAppButton } from './components/WhatsAppButton';
 import { AdminLoginPage } from './pages/admin/AdminLoginPage';
 import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
@@ -41,7 +42,7 @@ function AdminExternalRedirect() {
         <div className="min-h-screen bg-slate-950 text-slate-300 flex items-center justify-center p-6 text-center font-sans">
             <div className="space-y-3">
                 <div className="w-10 h-10 border-2 border-amber-500 border-t-transparent rounded-full animate-spin mx-auto" />
-                <p className="text-sm font-bold text-white">Mengarahkan ke Portal Keselamatan Pentadbir (Cloudflare Access)...</p>
+                <p className="text-sm font-bold text-white">Mengarahkan ke Portal Pentadbir...</p>
                 <p className="text-xs text-slate-400">https://admin.dinoempire.my</p>
             </div>
         </div>
@@ -75,8 +76,8 @@ function AppLayout() {
             >
                 <main className="flex-1 min-h-0">
                     <Routes>
-                        <Route path="/login" element={<Navigate to="/" replace />} />
-                        <Route path="/admin/login" element={<Navigate to="/" replace />} />
+                        <Route path="/login" element={<AdminLoginPage />} />
+                        <Route path="/admin/login" element={<AdminLoginPage />} />
                         <Route path="/" element={<AdminDashboardPage />} />
                         <Route path="/admin" element={<AdminDashboardPage />} />
                         <Route path="/admin/*" element={<AdminDashboardPage />} />
@@ -122,6 +123,7 @@ function AppLayout() {
                     <Route path="/kedai" element={<Shop />} />
                     <Route path="/bina-box" element={<BoxBuilderPage />} />
                     <Route path="/langganan" element={<MySubscriptionsPage />} />
+                    <Route path="/log-masuk" element={<LoginPage />} />
                     <Route path="/produk/:slug" element={<ProductDetailPage />} />
                     <Route path="/product/:id" element={<ProductDetailPage />} />
                     <Route path="/checkout" element={<CheckoutPage />} />

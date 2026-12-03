@@ -6,7 +6,9 @@ Anda adalah agent Gemini yang bekerja dalam Antigravity / VSCodium pada repo **M
 
 ---
 
-## 0. TUGAS KRITIKAL (BUAT SEKARANG)
+## 0. TUGAS LAMA (SELESAI — JANGAN ULANG)
+
+Seksyen pemulihan AdminDashboardPage / logout Cloudflare Access di bawah adalah arahan lapuk (Okt 2026) dan telah selesai. **Jangan jalankan semula** — auth kini Better Auth (Google OAuth), lihat seksyen 3.
 
 ### 0.1 Pulihkan AdminDashboardPage.jsx
 Fail `client/src/pages/admin/AdminDashboardPage.jsx` terpotong secara tidak sengaja. Pulihkan dari commit yang betul:
@@ -72,23 +74,27 @@ npm run deploy
 
 ---
 
-## 3. Cloudflare Access (Sudah Disahkan)
+## 3. Pengesahan — Better Auth (Google OAuth)
+
+Pengesahan pelanggan & admin kini **Better Auth** (`api/src/auth.js`, route `/api/auth/*`):
 
 | Item | Nilai |
 |------|-------|
-| Team Domain | `https://dinoempire.cloudflareaccess.com` |
-| POLICY_AUD | `136dc03441caed4570bc9f028a51490534d542013a7c200830b08e5f0e801adc` |
-| Domain | `admin.dinoempire.my` |
+| Login | Google OAuth sahaja (`signIn.social`) |
+| Callback | `https://api.dinoempire.my/api/auth/callback/google` |
+| Cookie | `.dinoempire.my` (kongsi storefront + admin), sesi 7 hari |
+| Admin allowlist | `SUPERADMIN_EMAILS` / `STAFF_EMAILS` dalam `api/wrangler.toml` [vars] |
+| Secrets | `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` |
+| Jadual D1 | `user`, `session`, `account`, `verification` (migration 0017) |
 
-Jika belum diset:
+PIN/OTP lama dibuang. Cloudflare Access (team `dinoempire.cloudflareaccess.com`) kekal sebagai **fallback pilihan** jika `ACCESS_TEAM_DOMAIN` + `ACCESS_AUD` diset; aplikasi Access di admin domain boleh dibuang dari Zero Trust selepas cutover disahkan.
+
 ```bash
 cd api
-npx wrangler secret put TEAM_DOMAIN
-# https://dinoempire.cloudflareaccess.com
-
-npx wrangler secret put POLICY_AUD
-# 136dc03441caed4570bc9f028a51490534d542013a7c200830b08e5f0e801adc
-
+npx wrangler secret put BETTER_AUTH_SECRET   # openssl rand -base64 32
+npx wrangler secret put GOOGLE_CLIENT_ID
+npx wrangler secret put GOOGLE_CLIENT_SECRET
+npx wrangler d1 migrations apply dino-empire-db --remote
 npx wrangler deploy
 ```
 

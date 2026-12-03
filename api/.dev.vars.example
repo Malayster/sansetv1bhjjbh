@@ -1,5 +1,21 @@
 # Copy to .dev.vars for `wrangler dev` (never commit the real file).
-# Admin routes use Cloudflare Access and return 503 locally unless these are set.
+# .dev.vars overrides [vars] in wrangler.toml — production values there
+# (BETTER_AUTH_URL, COOKIE_DOMAIN) MUST be overridden for local dev.
+
+# ── Better Auth (Google OAuth) ──
+BETTER_AUTH_SECRET=""          # openssl rand -base64 32
+GOOGLE_CLIENT_ID=""            # Google Cloud Console OAuth client (redirect: http://localhost:8787/api/auth/callback/google)
+GOOGLE_CLIENT_SECRET=""
+BETTER_AUTH_URL="http://localhost:8787"
+COOKIE_DOMAIN=""               # empty = host-only localhost cookies
+SUPERADMIN_EMAILS=""           # your Google email(s), comma-separated
+STAFF_EMAILS=""
+ALLOW_LEGACY_SUBSCRIPTION_TOKENS="true"
+
+# Optional: bypass admin auth locally (never set in production)
+# DEV_AUTH_BYPASS="local-dev-only"
+
+# ── Cloudflare Access (optional fallback for admin routes) ──
 ACCESS_TEAM_DOMAIN=""
 ACCESS_AUD=""
 # Optional: only when EMAIL_PROVIDER = "resend"

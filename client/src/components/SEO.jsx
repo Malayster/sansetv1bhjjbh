@@ -72,10 +72,11 @@ export const SEO = ({
             <meta name="twitter:description" content={metaDescription} />
             <meta name="twitter:image" content={metaImage} />
 
-            {/* Structured Data (JSON-LD) */}
+            {/* Structured Data (JSON-LD) — '<' diescape supaya kandungan '}' dalam
+                string tidak boleh memecahkan <script> (JSON injection XSS) */}
             {structuredData && (
                 <script type="application/ld+json">
-                    {JSON.stringify(structuredData)}
+                    {JSON.stringify(structuredData).replace(/</g, '\\u003c')}
                 </script>
             )}
         </Helmet>

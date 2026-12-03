@@ -41,7 +41,9 @@ export const adapt = (expressMethod) => {
             body: reqBody,
             headers: c.req.header(),
             method: c.req.method,
-            url: c.req.url
+            url: c.req.url,
+            user: c.get('customerUser') || null,
+            env: c.env
         };
 
         const res = {

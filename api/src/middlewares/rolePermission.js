@@ -1,40 +1,41 @@
 /**
  * Role-based permission middleware.
  *
- * Roles (via env):
+ * Roles (via env, exact email match):
  * - SUPERADMIN_EMAILS: full access
  * - STAFF_EMAILS: limited access
- * - Default: admin
+ * - Unknown email: no role (403)
  *
  * Permissions are resource:action (e.g. products:read, products:write).
  */
 
 const ROLE_PERMISSIONS = {
   superadmin: ['*'],
-  admin: ['*'],
   staff: [
-    'orders:read', 'orders:write', 'orders',
-    'returns:read', 'returns:write', 'returns',
-    'subscriptions:read', 'subscriptions:write', 'subscriptions',
-    'analytics:read', 'analytics',
-    'notifications:read', 'notifications'
+    'orders:read', 'orders:write',
+    'returns:read', 'returns:write',
+    'subscriptions:read', 'subscriptions:write',
+    'analytics:read',
+    'notifications:read', 'notifications:write'
   ]
 };
 
 function getRole(email, env = {}) {
+  if (env.DEV_AUTH_BYPASS === 'local-dev-only') return 'superadmin';
   const e = (email || '').toLowerCase();
-  const superadmins = (env.SUPERADMIN_EMAILS || 'admin@dinoempire.my').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+  const superadmins = (env.SUPERADMIN_EMAILS || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
   const staff = (env.STAFF_EMAILS || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
-  if (superadmins.includes(e) || e === 'admin@dinoempire.my' || e.includes('admin')) return 'superadmin';
+  if (superadmins.includes(e)) return 'superadmin';
   if (staff.includes(e)) return 'staff';
-  return 'admin';
+  return null;
 }
 
 function can(role, resource, action = 'read') {
   const perms = ROLE_PERMISSIONS[role] || [];
   if (perms.includes('*')) return true;
-  const key = `${resource}:${action}`;
-  return perms.includes(key) || perms.includes(resource) || perms.includes(`${resource}:write`) || perms.includes(`${resource}:read`);
+  // 'read' diluluskan oleh nama resource lama; write/delete perlu entri eksplisit.
+  if (action === 'read') return perms.includes(resource) || perms.includes(`${resource}:read`);
+  return perms.includes(`${resource}:${action}`);
 }
 
 export function requirePermission(resource, action = 'read') {

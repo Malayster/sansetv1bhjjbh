@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { PointsRedeem } from '../components/PointsRedeem';
 import { useCart } from '../context/CartContext';
 import api from '../lib/axios';
+import { authClient } from '../lib/authClient';
 import malaysiaStates from '../data/malaysiaStates.json';
 import { MapPin, CreditCard, CheckCircle, ChevronRight, Truck, ShieldCheck, Lock, ArrowLeft, Building2, Sparkles, AlertCircle, Plus, Minus, Trash2, ShoppingBag } from 'lucide-react';
 import { FeaturesSection } from '../components/FeaturesSection';
@@ -48,11 +49,18 @@ function StepIndicator({ currentStep }) {
 
 export function CheckoutPage() {
     const { cartItems, cartTotal, removeFromCart, updateQuantity, openSidebar } = useCart();
+    const { data: session } = authClient.useSession();
     const [currentStep, setCurrentStep] = useState(1);
     const [formData, setFormData] = useState({
         fullName: '', email: '', phone: '', address: '', city: '', district: '', zipCode: '',
         notes: '', isCorporate: false, companyName: '', taxOffice: '', taxNumber: ''
     });
+
+    useEffect(() => {
+        if (session?.user?.email) {
+            setFormData(prev => prev.email ? prev : { ...prev, email: session.user.email });
+        }
+    }, [session]);
     const [loading, setLoading] = useState(false);
     const [districts, setDistricts] = useState([]);
     const [errors, setErrors] = useState({});
@@ -697,10 +705,15 @@ export function CheckoutPage() {
                             </div>
 
                             <PointsRedeem
-                                email={formData.email}
+                                email={session?.user?.email || ''}
                                 appliedPoints={appliedPoints}
                                 onRedeem={(pts) => setAppliedPoints(prev => prev + pts)}
                             />
+                            {!session && (
+                                <p className="text-[11px] text-slate-500 mb-4">
+                                    <a href="/log-masuk?redirect=/checkout" className="text-emerald-500 font-bold hover:underline">Log masuk</a> untuk guna points ganjaran anda.
+                                </p>
+                            )}
 
                             <div className="space-y-2.5 text-xs text-slate-600 pt-4">
                                 <div className="flex justify-between">

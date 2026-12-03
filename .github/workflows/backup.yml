@@ -3,10 +3,8 @@ name: D1 Database Backup
 # Exports the production D1 database, encrypts it and uploads it to Google Drive.
 # See docs/google_drive_backup.md.
 on:
-  # Scheduled run disabled for the demo environment to avoid nightly failure emails.
-  # Re-enable by uncommenting the schedule trigger below once backups are needed.
-  # schedule:
-  #   - cron: '0 0 * * *' # Every night at 00:00 UTC
+  schedule:
+    - cron: '0 0 * * *' # Every night at 00:00 UTC
   workflow_dispatch:
 
 permissions:
@@ -14,7 +12,7 @@ permissions:
 
 env:
   WRANGLER_VERSION: 4.145.0
-  D1_DATABASE: ecommerceflaredev-d1-production
+  D1_DATABASE: dino-empire-db
 
 jobs:
   db-backup:

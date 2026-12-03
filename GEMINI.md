@@ -58,6 +58,17 @@ cd api && npx wrangler d1 migrations apply dino-empire-db --remote
 - Service: `api/src/services/easyParcelService.js`
 - Callback: `/api/v1/easyparcel/callback`
 
+## Pengesahan (Better Auth — Google OAuth)
+
+- **Satu sistem** untuk pelanggan & admin: Better Auth (`api/src/auth.js`), mount di `/api/auth/*`.
+- Login **Google sahaja**. Sesi cookie 7 hari; cookie kongsi antara subdomain (`COOKIE_DOMAIN=.dinoempire.my`).
+- Jadual auth: `user`, `session`, `account`, `verification` (migration `0017_better_auth.sql`).
+- **Admin** = email dalam allowlist `SUPERADMIN_EMAILS` / `STAFF_EMAILS` (padanan tepat, case-insensitive). Email luar allowlist → 403.
+- PIN/OTP lama sudah **dibuang** (`adminSession.js` dipadam, `adminPin` di-null). Cloudflare Access kekal sebagai fallback pilihan sahaja.
+- Secrets: `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` (wrangler secret put).
+- Dev lokal: isi `api/.dev.vars` (lihat `.dev.vars.example`) — `BETTER_AUTH_URL=http://localhost:8787`, `COOKIE_DOMAIN=""`. `DEV_AUTH_BYPASS=local-dev-only` untuk bypass admin semasa dev.
+- Pelanggan: `/log-masuk` (storefront), portal `/langganan` berasaskan sesi; langganan & points lama auto-claim ikut email Google yang sama.
+
 ## Perintah Berguna
 
 ```bash

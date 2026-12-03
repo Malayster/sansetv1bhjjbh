@@ -23,6 +23,7 @@ import easyParcelCallback from './routes/easyParcelCallback.js';
 import enterpriseRoutes from './routes/enterpriseRoutes.js';
 import { feedController } from './container.js';
 import { adapt } from './utils/honoAdapter.js';
+import { createAuth } from './auth.js';
 import { processDueSubscriptions } from './services/subscriptionBillingService.js';
 import { readCms } from './services/cmsService.js';
 
@@ -43,7 +44,7 @@ app.use('*', cors({
 app.use('*', secureHeaders({ crossOriginResourcePolicy: 'cross-origin' }));
 
 app.use('/api/*', rateLimit('API_RATE_LIMITER', 'api'));
-for (const path of ['/api/v1/orders/*', '/api/v1/payment/*', '/api/v1/returns/*', '/api/v1/subscriptions/*', '/api/v1/points/*']) {
+for (const path of ['/api/v1/orders/*', '/api/v1/payment/*', '/api/v1/returns/*', '/api/v1/subscriptions/*', '/api/v1/points/*', '/api/auth/*']) {
     app.use(path, rateLimit('SENSITIVE_RATE_LIMITER', 'sensitive'));
 }
 
@@ -52,6 +53,8 @@ app.use('*', async (c, next) => {
     getPrisma(c.env);
     await next();
 });
+
+app.all('/api/auth/*', (c) => createAuth(c.env).handler(c.req.raw));
 
 app.get('/api/v1/health', (c) => {
     return c.json({ status: 'UP', timestamp: new Date() });

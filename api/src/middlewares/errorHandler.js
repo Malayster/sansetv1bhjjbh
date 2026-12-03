@@ -32,6 +32,11 @@ export const errorHandler = (err, c) => {
         }
     }
 
+    // Jangan bocorkan butiran ralat dalaman (Prisma/network) di produksi.
+    if (statusCode >= 500 && config.nodeEnv !== 'development') {
+        message = 'Ralat pelayan dalaman. Sila cuba lagi.';
+    }
+
     console.error('[Error] %s - %s %s: %s', statusCode, c.req.method, c.req.path, message);
     if (config.nodeEnv === 'development' && !(err instanceof ZodError)) {
         console.error(err.stack);

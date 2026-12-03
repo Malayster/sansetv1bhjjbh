@@ -21,7 +21,7 @@ export class OrderController {
      * @param {import('express').NextFunction} next - Express next fonksiyonu.
      */
     createCheckoutSession = asyncHandler(async (req, res, next) => {
-        const result = await this.orderService.processCheckout(req.body);
+        const result = await this.orderService.processCheckout(req.body, { sessionEmail: req.user?.email || null });
         res.json(result);
     });
 
@@ -49,7 +49,10 @@ export class OrderController {
             status: 'success',
             data: {
                 siparisNumarasi: order.siparisNumarasi,
-                takipTokeni: order.takipTokeni,
+                // Token pembatalan hanya dipulangkan jika pemanggil sudah
+                // mempunyai token itu (carian terus dengannya) — elak
+                // pencurian token melalui nombor pesanan/AWB sahaja.
+                takipTokeni: order.takipTokeni === query ? order.takipTokeni : null,
                 durum: order.durum,
                 olusturulmaTarihi: order.olusturulmaTarihi,
                 kargoTakipNo: order.kargoTakipNo || null,

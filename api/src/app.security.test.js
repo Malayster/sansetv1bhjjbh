@@ -213,9 +213,46 @@ describe('points endpoints locked down', () => {
         expect([401, 503]).toContain(res.status);
     });
 
-    it('still serves the customer balance lookup (no auth gate; 500 = test env has no DB)', async () => {
+    it('rejects unauthenticated customer balance lookup (was: open email lookup)', async () => {
         const res = await call('/api/v1/points/balance?eposta=a@b.com');
-        expect([200, 500]).toContain(res.status);
+        expect(res.status).toBe(401);
+    });
+});
+
+describe('admin role allowlist', () => {
+    it('no longer grants superadmin to emails merely containing "admin"', async () => {
+        const { getUserRole } = await import('./middlewares/rolePermission.js');
+        const env = { SUPERADMIN_EMAILS: 'owner@example.com' };
+        expect(getUserRole('xadminx@example.com', env)).toBeNull();
+        expect(getUserRole('admin@dinoempire.my', env)).toBeNull();
+        expect(getUserRole('owner@example.com', env)).toBe('superadmin');
+        expect(getUserRole('staff@example.com', { ...env, STAFF_EMAILS: 'staff@example.com' })).toBe('staff');
+    });
+
+    it('rejects an Access-authenticated email outside the allowlist', async () => {
+        const { adminAuth, resetAccessKeyCache } = await import('./middlewares/adminAuth.js');
+        const app = new Hono();
+        app.use('*', adminAuth);
+        app.get('/whoami', (c) => c.json(c.get('adminUser')));
+        const env = { ACCESS_TEAM_DOMAIN: TEAM, ACCESS_AUD: AUD, SUPERADMIN_EMAILS: 'owner@example.com' };
+        const pair = await rsaKey('kid-allowlist');
+        resetAccessKeyCache();
+        vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ keys: [pair.publicJwk] }))));
+        try {
+            const token = await sign({
+                iss: `https://${TEAM}`, aud: [AUD], email: 'intruder@example.com', sub: 'user-x',
+                exp: Math.floor(Date.now() / 1000) + 300,
+            }, pair.privateJwk, 'RS256');
+            const res = await app.request('/whoami', { headers: { 'Cf-Access-Jwt-Assertion': token } }, env);
+            expect(res.status).toBe(403);
+        } finally {
+            vi.unstubAllGlobals();
+        }
+    });
+
+    it('rejects requests without a session when Better Auth is configured', async () => {
+        const env = { ...baseEnv, BETTER_AUTH_SECRET: 'test-secret', SUPERADMIN_EMAILS: 'owner@example.com' };
+        expect((await call('/api/v1/admin/orders', {}, env)).status).toBe(401);
     });
 });
 

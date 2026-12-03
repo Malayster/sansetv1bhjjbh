@@ -13,6 +13,15 @@ API_URL = "https://api.dinoempire.my"
 ORDER_NOTIFICATION_EMAIL = "afalfarizy@gmail.com"
 CDN_URL = "https://cdn.dinoempire.my"
 
+# ── Better Auth (Google OAuth) ──
+# Secrets (jangan commit): BETTER_AUTH_SECRET, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET
+#   npx wrangler secret put BETTER_AUTH_SECRET
+BETTER_AUTH_URL = "https://api.dinoempire.my"
+COOKIE_DOMAIN = ".dinoempire.my"
+SUPERADMIN_EMAILS = "afalfarizy@gmail.com"
+STAFF_EMAILS = ""
+ALLOW_LEGACY_SUBSCRIPTION_TOKENS = "true"
+
 # ── Pembayaran ToyyibPay ──
 # TOYYIBPAY_USER_SECRET_KEY mesti diset sebagai secret:
 #   npx wrangler secret put TOYYIBPAY_USER_SECRET_KEY
@@ -35,6 +44,16 @@ migrations_dir = "migrations"
 [[r2_buckets]]
 binding = "IMAGES_BUCKET"
 bucket_name = "dino-empire-assets"
+
+[[ratelimits]]
+name = "API_RATE_LIMITER"
+namespace_id = "dinoapi01"
+simple = { limit = 300, period = 60 }
+
+[[ratelimits]]
+name = "SENSITIVE_RATE_LIMITER"
+namespace_id = "dinoap002"
+simple = { limit = 30, period = 60 }
 
 [[send_email]]
 name = "EMAIL"

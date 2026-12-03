@@ -2,12 +2,11 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // Logout handler: Arahkan terus ke titik tamat rasmi Cloudflare Access (/cdn-cgi/access/logout)
-    // supaya Cloudflare Edge membatalkan sesi di admin.dinoempire.my dan dinoempire.cloudflareaccess.com
+    // Logout: client memanggil authClient.signOut() dahulu; sini sekadar arah ke halaman login.
     if (url.pathname === '/logout') {
       const headers = new Headers();
       headers.append('Cache-Control', 'no-store, no-cache, must-revalidate');
-      headers.append('Location', 'https://admin.dinoempire.my/cdn-cgi/access/logout');
+      headers.append('Location', '/login');
       return new Response(null, { status: 302, headers });
     }
 

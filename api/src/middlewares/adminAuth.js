@@ -1,16 +1,15 @@
-import { verifyAdminSession, isSessionConfigured } from '../utils/adminSession.js';
+import { createAuth, getAdminAllowlist } from '../auth.js';
 
 /**
  * Pengesahan pentadbir. Dua kaedah diterima:
  *
- * 1. Cloudflare Access — hostname admin berada di belakang aplikasi Access yang
- *    menambah header `Cf-Access-Jwt-Assertion`. JWT disahkan terhadap JWKS pasukan
- *    menggunakan Web Crypto asli (RSASSA-PKCS1-v1_5 SHA-256).
- *    Secrets: ACCESS_TEAM_DOMAIN (cth. `pasukan.cloudflareaccess.com`) dan ACCESS_AUD.
- *    (Nama lama TEAM_DOMAIN / POLICY_AUD masih disokong.)
+ * 1. Sesi Better Auth (cookie) — login Google OAuth melalui /api/auth/*.
+ *    Email mesti dalam allowlist SUPERADMIN_EMAILS / STAFF_EMAILS (padanan tepat).
+ *    Secret: BETTER_AUTH_SECRET.
  *
- * 2. Sesi PIN / OTP — `Authorization: Bearer <jwt>` yang dikeluarkan oleh
- *    /api/v1/admin/login atau /verify-otp dan ditandatangani dengan ADMIN_SESSION_SECRET.
+ * 2. Cloudflare Access (fallback pilihan) — header `Cf-Access-Jwt-Assertion`,
+ *    JWT RS256 disahkan terhadap JWKS pasukan. Secrets: ACCESS_TEAM_DOMAIN + ACCESS_AUD.
+ *    Allowlist turut dikenakan jika diset.
  *
  * Jika kedua-duanya tidak dikonfigurasi, semua laluan admin ditolak (503).
  */
@@ -106,22 +105,28 @@ export const adminAuth = async (c, next) => {
     }
 
     const access = accessConfig(env);
-    const sessionEnabled = isSessionConfigured(env);
+    const betterAuthEnabled = Boolean(env.BETTER_AUTH_SECRET);
 
-    if (!access && !sessionEnabled) {
+    if (!access && !betterAuthEnabled) {
         return c.json({
             status: 'error',
-            errorMessage: 'Pengesahan pentadbir belum dikonfigurasi. Sila tetapkan ADMIN_SESSION_SECRET (atau ACCESS_TEAM_DOMAIN + ACCESS_AUD).'
+            errorMessage: 'Pengesahan pentadbir belum dikonfigurasi. Sila tetapkan BETTER_AUTH_SECRET (atau ACCESS_TEAM_DOMAIN + ACCESS_AUD).'
         }, 503);
     }
 
-    // 1) Sesi PIN / OTP (Authorization: Bearer <jwt>)
-    const authHeader = c.req.header('Authorization') || '';
-    const bearer = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
-    if (bearer && sessionEnabled) {
-        const user = await verifyAdminSession(env, bearer);
-        if (user) {
-            c.set('adminUser', { email: user.email, sub: user.sub });
+    const allowlist = getAdminAllowlist(env);
+
+    // 1) Sesi Better Auth (cookie login Google)
+    if (betterAuthEnabled) {
+        const session = await createAuth(env).api
+            .getSession({ headers: c.req.raw.headers })
+            .catch(() => null);
+        const email = (session?.user?.email || '').toLowerCase();
+        if (email) {
+            if (!allowlist.includes(email)) {
+                return c.json({ status: 'error', errorMessage: 'Akaun ini tiada kebenaran pentadbir.' }, 403);
+            }
+            c.set('adminUser', { email, sub: session.user.id, name: session.user.name, image: session.user.image });
             return next();
         }
     }
@@ -131,7 +136,12 @@ export const adminAuth = async (c, next) => {
     if (assertion && access) {
         const user = await verifyAccessJwt(assertion, access);
         if (user) {
-            c.set('adminUser', { email: user.email, sub: user.sub });
+            const email = (user.email || '').toLowerCase();
+            // Tanpa allowlist eksplisit, polisi Access sendiri menjadi senarai kebenaran.
+            if (allowlist.length > 0 && !allowlist.includes(email)) {
+                return c.json({ status: 'error', errorMessage: 'Akaun ini tiada kebenaran pentadbir.' }, 403);
+            }
+            c.set('adminUser', { email, sub: user.sub });
             return next();
         }
     }

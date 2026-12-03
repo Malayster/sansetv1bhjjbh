@@ -5,9 +5,9 @@ name: DevSecOps Delivery Pipeline
 # Poisoned Pipeline Execution from forked PRs.
 on:
   push:
-    branches: [production, staging]
+    branches: [main, production, staging]
   pull_request:
-    branches: [production, staging]
+    branches: [main, production, staging]
   workflow_dispatch:
 
 permissions:

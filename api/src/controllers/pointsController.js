@@ -6,10 +6,7 @@ export class PointsController {
   }
 
   getBalance = asyncHandler(async (req, res) => {
-    const { eposta } = req.query;
-    if (!eposta) {
-      return res.status(400).json({ status: 'error', errorMessage: 'E-mel diperlukan.' });
-    }
+    const eposta = req.user.email.toLowerCase();
 
     let points = await this.prisma.points.findUnique({ where: { eposta } });
     if (!points) {

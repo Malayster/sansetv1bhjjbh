@@ -11,7 +11,7 @@ export function PointsRedeem({ email, onRedeem, appliedPoints = 0 }) {
 
   useEffect(() => {
     if (!email) return;
-    fetch(`${API}/api/v1/points/balance?eposta=${encodeURIComponent(email)}`)
+    fetch(`${API}/api/v1/points/balance`, { credentials: 'include' })
       .then(r => r.json())
       .then(d => {
         if (d.status === 'success') setBalance(d.data?.baki || 0);

@@ -160,6 +160,16 @@ export class ToyyibPayService {
         }
     }
 
+    async _amountFromBillTransactions(billCode) {
+        if (!billCode) return 0;
+        const res = await this.getBillTransactions(billCode).catch(() => null);
+        const list = Array.isArray(res) ? res : (res?.data || []);
+        const paid = list.find((t) => String(t.status_id ?? t.status) === '1');
+        const raw = Number(paid?.amount || paid?.total_amount || 0);
+        const n = raw > 1000 ? raw / 100 : raw;
+        return Number.isFinite(n) ? n : 0;
+    }
+
     async verifyCallback(callbackData) {
         if (!this.verifyHash(callbackData)) {
             return {
@@ -170,11 +180,17 @@ export class ToyyibPayService {
             };
         }
 
-        const statusId = String(callbackData.status_id || callbackData.status || '');
+        // Status muktamad MESTI medan yang sama digunakan verifyHash — keutamaan
+        // songsang membolehkan hash untuk status=0 dimainkan semula dengan status_id=1.
+        const statusId = String(callbackData.status || callbackData.status_id || '');
         const refNo = callbackData.refno || callbackData.billcode;
         const siparisNumarasi = callbackData.order_id || callbackData.billExternalReferenceNo;
-        const rawAmount = callbackData.amount || callbackData.billAmount;
-        const amount = rawAmount ? (Number(rawAmount) > 1000 ? Number(rawAmount) / 100 : Number(rawAmount)) : 0;
+        const rawAmount = callbackData.amount || callbackData.billAmount || callbackData.total_amount || callbackData.order_amount;
+
+        let amount = rawAmount ? (Number(rawAmount) > 1000 ? Number(rawAmount) / 100 : Number(rawAmount)) : 0;
+        if (!Number.isFinite(amount) || amount <= 0) {
+            amount = await this._amountFromBillTransactions(callbackData.billCode || callbackData.billId);
+        }
 
         if (statusId === '1') {
             return {
@@ -182,7 +198,9 @@ export class ToyyibPayService {
                 paymentId: refNo,
                 siparisNumarasi,
                 amount,
-                amountBoundAtInit: true
+                // Jumlah tidak diikat semasa init — orderService mesti menyahaknya
+                // terhadap jumlah sebenar pesanan.
+                amountBoundAtInit: false
             };
         }
 
@@ -195,10 +213,9 @@ export class ToyyibPayService {
     }
 
     async cancelPayment(paymentId, reason, amount) {
-        return {
-            status: 'success',
-            message: 'Permohonan pembatalan diterima.'
-        };
+        // ToyyibPay TIDAK mempunyai API refund awam. Jangan mengaku refund
+        // berjaya — admin perlu memproses balik tunai manual di dashboard.
+        throw new Error('Refund ToyyibPay perlu diproses secara manual di dashboard ToyyibPay.');
     }
 
     async getInstallmentOptions(bin, amount) {

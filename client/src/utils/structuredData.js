@@ -83,12 +83,12 @@ export const generateProductSchema = (product) => {
     return {
         '@context': 'https://schema.org',
         '@type': 'Product',
-        name: product.ad,
+        name: sanitizeDescription(product.ad) || 'Produk',
         description: sanitizedDescription || product.ad,
         image: product.resimUrl || product.resimler?.[0]?.url,
         brand: product.marka ? {
             '@type': 'Brand',
-            name: product.marka.ad
+            name: sanitizeDescription(product.marka.ad) || ''
         } : undefined,
         offers: {
             '@type': 'Offer',

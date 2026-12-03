@@ -2,17 +2,16 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useProducts } from '../hooks/useProducts';
-import { Plus, Minus, Package, ShoppingBag, AlertCircle, Repeat, Copy, Check } from 'lucide-react';
+import { Plus, Minus, Package, ShoppingBag, AlertCircle, Repeat } from 'lucide-react';
 import SEO from '../components/SEO';
-import { getApiUrl } from '../lib/axios';
+import api from '../lib/axios';
+import { authClient } from '../lib/authClient';
 
 const TIERS = [
   { min: 50, discount: 5, label: '5% off' },
   { min: 100, discount: 10, label: '10% off' },
   { min: 150, discount: 15, label: '15% off' },
 ];
-
-const API = getApiUrl();
 
 function getCurrentTier(total) {
   let current = null;
@@ -29,14 +28,22 @@ export function BoxBuilderPage() {
   const navigate = useNavigate();
   const { addToCart } = useCart();
   const { products, loading } = useProducts({});
+  const { data: session } = authClient.useSession();
   const [boxItems, setBoxItems] = useState({});
   const [showSubForm, setShowSubForm] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [tokenModal, setTokenModal] = useState(null);
-  const [copied, setCopied] = useState(false);
+  const [successModal, setSuccessModal] = useState(false);
   const [subForm, setSubForm] = useState({
-    eposta: '', ad: '', soyad: '', telefon: '', alamat: '', sehir: '', poskod: '', frekuensi: 'BULANAN'
+    ad: '', soyad: '', telefon: '', alamat: '', sehir: '', poskod: '', frekuensi: 'BULANAN'
   });
+
+  const openSubscribe = () => {
+    if (!session) {
+      navigate('/log-masuk?redirect=/bina-box');
+      return;
+    }
+    setShowSubForm(true);
+  };
 
   const updateQty = (productId, delta) => {
     setBoxItems(prev => {
@@ -87,42 +94,22 @@ export function BoxBuilderPage() {
 
   const createSubscription = async (e) => {
     e.preventDefault();
-    if (boxProducts.length === 0) return;
+    if (boxProducts.length === 0 || !session) return;
     setSubmitting(true);
     try {
       const items = boxProducts.map(p => ({ urunId: p.id, kuantiti: p.quantity }));
-      const res = await fetch(`${API}/api/v1/subscriptions`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...subForm, items })
-      });
-      const data = await res.json();
-      if (data.status === 'success') {
-        const token = data.data?.accessToken || '';
-        setTokenModal({ email: subForm.eposta, token });
+      const res = await api.post('/api/v1/subscriptions', { ...subForm, items });
+      if (res.data.status === 'success') {
+        setSuccessModal(true);
         setBoxItems({});
         setShowSubForm(false);
       } else {
-        alert(data.errorMessage || 'Ralat mencipta langganan');
+        alert(res.data.errorMessage || 'Ralat mencipta langganan');
       }
-    } catch {
-      alert('Ralat sambungan');
+    } catch (err) {
+      alert(err?.response?.data?.errorMessage || 'Ralat sambungan');
     } finally {
       setSubmitting(false);
-    }
-  };
-
-  const copyToken = () => {
-    if (tokenModal?.token) {
-      navigator.clipboard.writeText(tokenModal.token);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    }
-  };
-
-  const goToPortal = () => {
-    if (tokenModal) {
-      navigate(`/langganan?email=${encodeURIComponent(tokenModal.email)}&token=${encodeURIComponent(tokenModal.token)}`);
     }
   };
 
@@ -214,7 +201,7 @@ export function BoxBuilderPage() {
               <button onClick={addBoxToCart} disabled={boxProducts.length === 0} className="mt-5 w-full bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-200 disabled:text-slate-400 text-black font-extrabold py-3.5 rounded-xl flex items-center justify-center gap-2 transition shadow-[0_0_20px_rgba(16,185,129,0.35)] cursor-pointer">
                 <ShoppingBag size={18} /> Tambah ke Troli & Bayar
               </button>
-              <button onClick={() => setShowSubForm(true)} disabled={boxProducts.length === 0} className="mt-2.5 w-full border border-emerald-500/40 text-emerald-400 hover:bg-emerald-500/10 disabled:opacity-40 font-bold py-3 rounded-xl flex items-center justify-center gap-2 transition cursor-pointer">
+              <button onClick={openSubscribe} disabled={boxProducts.length === 0} className="mt-2.5 w-full border border-emerald-500/40 text-emerald-400 hover:bg-emerald-500/10 disabled:opacity-40 font-bold py-3 rounded-xl flex items-center justify-center gap-2 transition cursor-pointer">
                 <Repeat size={18} /> Langgan Kotak Berkala
               </button>
             </div>
@@ -226,7 +213,9 @@ export function BoxBuilderPage() {
             <div className="bg-white border border-slate-200 rounded-2xl p-6 max-w-md w-full max-h-[90vh] overflow-y-auto text-slate-900" onClick={e => e.stopPropagation()}>
               <h3 className="font-black text-lg mb-4 text-slate-900">Jadikan Langganan Berkala</h3>
               <form onSubmit={createSubscription} className="space-y-3">
-                <input required className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-slate-900 placeholder-slate-400 text-sm focus:border-emerald-500" placeholder="E-mel" type="email" value={subForm.eposta} onChange={e => setSubForm({ ...subForm, eposta: e.target.value })} />
+                <div className="w-full bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5 text-sm text-emerald-700 font-mono">
+                  {session?.user?.email}
+                </div>
                 <div className="grid grid-cols-2 gap-2">
                   <input required className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-slate-900 placeholder-slate-400 text-sm focus:border-emerald-500" placeholder="Nama" value={subForm.ad} onChange={e => setSubForm({ ...subForm, ad: e.target.value })} />
                   <input className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-slate-900 placeholder-slate-400 text-sm focus:border-emerald-500" placeholder="Nama Akhir" value={subForm.soyad} onChange={e => setSubForm({ ...subForm, soyad: e.target.value })} />
@@ -250,18 +239,14 @@ export function BoxBuilderPage() {
           </div>
         )}
 
-        {tokenModal && (
+        {successModal && (
           <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
             <div className="bg-white border border-slate-200 rounded-2xl p-6 max-w-md w-full text-slate-900">
               <h3 className="font-black text-lg mb-2 text-slate-900">Langganan Berjaya!</h3>
-              <p className="text-sm text-slate-600 mb-4">Simpan token akses anda. Anda perlukan token ini untuk urus langganan.</p>
-              <div className="bg-slate-100 border border-slate-200 rounded-xl p-3 mb-4 flex items-center justify-between gap-2">
-                <code className="text-xs break-all flex-1 text-emerald-400 font-mono">{tokenModal.token}</code>
-                <button onClick={copyToken} className="shrink-0 p-2 hover:bg-slate-100 rounded-lg text-slate-900 cursor-pointer">
-                  {copied ? <Check size={16} className="text-emerald-400" /> : <Copy size={16} />}
-                </button>
-              </div>
-              <button onClick={goToPortal} className="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold py-3 rounded-xl cursor-pointer">Pergi ke Akaun Saya</button>
+              <p className="text-sm text-slate-600 mb-4">
+                Box anda akan dihantar secara berkala. Urus langganan bila-bila masa di portal akaun anda.
+              </p>
+              <button onClick={() => navigate('/langganan')} className="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold py-3 rounded-xl cursor-pointer">Pergi ke Akaun Saya</button>
             </div>
           </div>
         )}

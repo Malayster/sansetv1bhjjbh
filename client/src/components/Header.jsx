@@ -4,6 +4,7 @@ import { ShoppingBag, Search, Menu, X, Lock, Truck, User } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useSettings } from '../context/SettingsContext';
 import { NavigationSidebar } from './NavigationSidebar';
+import { authClient } from '../lib/authClient';
 
 /**
  * Navbar gaya Tema (klon kk-header) — putih, tiga breakpoint:
@@ -19,6 +20,8 @@ export function Header() {
     const [showSearch, setShowSearch] = useState(false);
     const [isNavSidebarOpen, setIsNavSidebarOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
+    const [accountOpen, setAccountOpen] = useState(false);
+    const { data: session } = authClient.useSession();
 
     // Bayang halus bila halaman discroll
     useEffect(() => {
@@ -154,16 +157,46 @@ export function Header() {
                             </button>
                         )}
 
-                        {/* Akaun/Pentadbir — ikon gaya kk-header__icons */}
-                        <a
-                            href={adminHref}
-                            target={adminHref.startsWith('http') ? '_blank' : undefined}
-                            rel="noreferrer"
-                            className="kk2-iconbtn hidden md:flex"
-                            title="Akaun / Pentadbir"
-                        >
-                            <User size={20} />
-                        </a>
+                        {/* Akaun pelanggan — log masuk / menu akaun */}
+                        {session ? (
+                            <div className="relative hidden md:block">
+                                <button
+                                    onClick={() => setAccountOpen(o => !o)}
+                                    className="kk2-iconbtn"
+                                    title={session.user.email}
+                                    aria-label="Menu akaun"
+                                >
+                                    {session.user.image
+                                        ? <img src={session.user.image} alt="" className="w-6 h-6 rounded-full" referrerPolicy="no-referrer" />
+                                        : <User size={20} />}
+                                </button>
+                                {accountOpen && (
+                                    <div className="absolute right-0 top-full mt-2 w-56 bg-white border border-slate-200 rounded-xl shadow-xl z-50 py-2 text-sm">
+                                        <div className="px-4 py-2 border-b border-slate-100">
+                                            <div className="font-bold text-slate-900 truncate">{session.user.name}</div>
+                                            <div className="text-xs text-slate-500 truncate">{session.user.email}</div>
+                                        </div>
+                                        <Link
+                                            to="/langganan"
+                                            onClick={() => setAccountOpen(false)}
+                                            className="block px-4 py-2 text-slate-700 hover:bg-slate-50"
+                                        >
+                                            Akaun Saya
+                                        </Link>
+                                        <button
+                                            onClick={async () => { setAccountOpen(false); await authClient.signOut(); }}
+                                            className="w-full text-left px-4 py-2 text-rose-600 hover:bg-rose-50 cursor-pointer"
+                                        >
+                                            Log keluar
+                                        </button>
+                                    </div>
+                                )}
+                            </div>
+                        ) : (
+                            <Link to="/log-masuk" className="kk2-iconbtn hidden md:flex" title="Log Masuk">
+                                <User size={20} />
+                            </Link>
+                        )}
 
                         {/* Troli — ikon gaya Tema dgn badge */}
                         <button

@@ -45,7 +45,7 @@ Hasil audit mendapati **14 titik kegagalan sistem, percanggahan komunikasi, dan 
 - **Fail:** [api/src/services/easyParcelService.js](file:///c:/Users/pi1mc/.gemini/antigravity/scratch/sansetv1bhjjbh/api/src/services/easyParcelService.js#L23) dan [api/src/routes/easyParcelCallback.js](file:///c:/Users/pi1mc/.gemini/antigravity/scratch/sansetv1bhjjbh/api/src/routes/easyParcelCallback.js#L14)
 - **Kod Bermasalah:**
   ```javascript
-  this.clientSecret = env.EASYPARCEL_CLIENT_SECRET || '06311766-68d5-4b1b-8264-7cd5a8462333';
+  this.clientSecret = env.EASYPARCEL_CLIENT_SECRET || '[DIROUTASI-JANGAN-COMMIT-NILAI-SEBENAR]';
   ```
 - **Kesan:** Kunci rahsia EasyParcel terdedah secara langsung dalam repositori git.
 - **Penyelesaian:** Buang nilai sandaran teks biasa. Gunakan `env.EASYPARCEL_CLIENT_SECRET || ''` dan pastikan secret dimasukkan melalui Cloudflare Workers secret (`npx wrangler secret put EASYPARCEL_CLIENT_SECRET`).

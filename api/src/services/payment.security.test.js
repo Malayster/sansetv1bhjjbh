@@ -224,11 +224,12 @@ describe('OrderService payment completion', () => {
         expect(repo.adjustStock).toHaveBeenCalledWith(order.kalemler, 1);
     });
 
-    it('keeps a paid order when the refund fails', async () => {
+    it('cancels the order with manual refund when the gateway refund fails', async () => {
         order = { ...order, durum: 'HAZIRLANIYOR', odemeDurumu: 'SUCCESS', odemeId: 'paytr-123456' };
         payments.cancelPayment.mockRejectedValue(new Error('gateway down'));
-        await expect(service.cancelOrder('track-1', 'x')).rejects.toThrow(/Refund could not be completed/);
-        expect(repo.cancelOrder).not.toHaveBeenCalled();
+        await service.cancelOrder('track-1', 'x');
+        expect(repo.cancelOrder).toHaveBeenCalledWith('order-1', { refunded: false });
+        expect(repo.adjustStock).toHaveBeenCalledWith(order.kalemler, 1);
     });
 });
 
@@ -315,8 +316,24 @@ describe('ToyyibPayService.verifyCallback (Security Hardening)', () => {
             paymentId: refno,
             siparisNumarasi: orderId,
             amount: 28.00,
-            amountBoundAtInit: true
+            amountBoundAtInit: false
         });
+    });
+
+    it('rejects status replay: hash for status=0 must not pass decision with status_id=1', async () => {
+        const orderId = 'DINO-1001';
+        const refno = 'TP112233';
+        const hashForFail = createValidToyyibHash('0', orderId, refno);
+
+        const result = await toyyib.verifyCallback({
+            status: '0',
+            status_id: '1',
+            order_id: orderId,
+            refno: refno,
+            amount: '2800',
+            hash: hashForFail
+        });
+        expect(result.status).toBe('failure');
     });
 
     it('fails when status is not successful (status_id = 3)', async () => {

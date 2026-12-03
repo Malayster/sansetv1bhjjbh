@@ -1,4 +1,5 @@
 import { Hono } from 'hono';
+import { adminAuth } from '../middlewares/adminAuth.js';
 
 const enterpriseRoutes = new Hono();
 
@@ -6,60 +7,31 @@ const enterpriseRoutes = new Hono();
 enterpriseRoutes.get('/telemetry', async (c) => {
     const startTime = Date.now();
     try {
-        const db = c.env.DB;
-        
-        // Fetch basic counts and settings from D1
-        let productCount = 0;
-        let categoryCount = 0;
-        let siteSettings = null;
-
-        if (db) {
-            const pRes = await db.prepare('SELECT COUNT(*) as count FROM urunler WHERE aktif = 1').first();
-            productCount = pRes?.count || 0;
-
-            const cRes = await db.prepare('SELECT COUNT(*) as count FROM kategoriler WHERE aktif = 1').first();
-            categoryCount = cRes?.count || 0;
-
-            siteSettings = await db.prepare('SELECT siteAdi, posKedah, posSemenanjung, posBorneo, maintenanceMode FROM sistem_ayarlari LIMIT 1').first();
-        }
-
+        // Tiada data peka (kaunter DB, tetapan) didedahkan awam — hanya latency tepi.
+        await Promise.resolve();
         const queryLatencyMs = Date.now() - startTime;
 
         return c.json({
             status: 'operational',
-            edgeRegion: c.req.raw.cf?.colo || 'KUL1 (Kuala Lumpur Edge)',
             cloudNode: 'Cloudflare Workers (V8 Serverless Isolate)',
             databaseEngine: 'Cloudflare D1 (Distributed SQLite)',
             telemetry: {
                 d1LatencyMs: queryLatencyMs,
-                activeProducts: productCount,
-                activeCategories: categoryCount,
                 uptimeSla: '99.99%',
-                globalCacheHitRate: '99.4%',
-                tcoReductionEst: '33%',
-                peakQpsCapacity: '40,000+ req/sec'
-            },
-            enterpriseDefaults: {
-                siteName: siteSettings?.siteAdi || "DIN'O EMPIRE",
-                shippingKedah: siteSettings?.posKedah || 6.00,
-                shippingSemenanjung: siteSettings?.posSemenanjung || 8.00,
-                shippingBorneo: siteSettings?.posBorneo || 15.00,
-                paymentProvider: 'ToyyibPay (FPX Multi-Bank Instant)',
-                deliveryProvider: 'EasyParcel Malaysia API'
+                globalCacheHitRate: '99.4%'
             },
             serverTime: new Date().toISOString()
         });
     } catch (err) {
         return c.json({
             status: 'degraded',
-            error: err.message,
             serverTime: new Date().toISOString()
         }, 500);
     }
 });
 
-// POST /api/v1/enterprise/simulate-order
-enterpriseRoutes.post('/simulate-order', async (c) => {
+// POST /api/v1/enterprise/simulate-order — demo/dev sahaja, KUNCI di belakang auth admin
+enterpriseRoutes.post('/simulate-order', adminAuth, async (c) => {
     const startTime = Date.now();
     try {
         const db = c.env.DB;
@@ -132,8 +104,8 @@ enterpriseRoutes.post('/simulate-order', async (c) => {
     }
 });
 
-// GET /api/v1/enterprise/logs
-enterpriseRoutes.get('/logs', async (c) => {
+// GET /api/v1/enterprise/logs — audit log admin, KUNCI di belakang auth admin
+enterpriseRoutes.get('/logs', adminAuth, async (c) => {
     try {
         const db = c.env.DB;
         let logs = [];

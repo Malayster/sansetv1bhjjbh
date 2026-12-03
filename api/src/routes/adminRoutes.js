@@ -16,26 +16,10 @@ import {
 import { ShippingController } from '../controllers/shippingController.js';
 import { EasyParcelService } from '../services/easyParcelService.js';
 import { SubscriptionController } from '../controllers/subscriptionController.js';
-import { EmailService } from '../services/emailService.js';
 import { readCms, writeCms } from '../services/cmsService.js';
 import { getPrisma } from '../prisma.js';
-import { config } from '../config.js';
-import {
-    signAdminSession,
-    isSessionConfigured,
-    verifyPin,
-    hashPin,
-    generateOtp
-} from '../utils/adminSession.js';
-import { timingSafeEqual } from '../utils/timingSafeEqual.js';
 
 const router = new Hono();
-
-const OTP_TTL_MS = 10 * 60 * 1000;
-const OTP_MAX_ATTEMPTS = 5;
-const PIN_MAX_FAILS = 5;
-const PIN_LOCK_MS = 15 * 60 * 1000;
-const NOT_CONFIGURED = 'Log masuk pentadbir belum dikonfigurasi. Set ADMIN_SESSION_SECRET melalui wrangler secret put.';
 
 // ── Helpers ──
 
@@ -43,201 +27,16 @@ async function readBody(c) {
     try { return await c.req.json(); } catch { return {}; }
 }
 
-async function kvGet(db, key) {
-    const row = await db.prepare(`SELECT kandunganJson FROM cms_kandungan WHERE kunci = ?`).bind(key).first();
-    if (!row) return null;
-    try { return JSON.parse(row.kandunganJson); } catch { return null; }
-}
-
-async function kvSet(db, key, value) {
-    await db.prepare(`INSERT OR REPLACE INTO cms_kandungan (kunci, kandunganJson, guncellenmeTarihi) VALUES (?, ?, CURRENT_TIMESTAMP)`)
-        .bind(key, JSON.stringify(value)).run();
-}
-
-async function kvDelete(db, key) {
-    await db.prepare(`DELETE FROM cms_kandungan WHERE kunci = ?`).bind(key).run();
-}
-
-async function getAdminSettings(db) {
-    return db.prepare(`SELECT adminPin, adminEmail FROM sistem_ayarlari WHERE id = 'global-settings'`).first();
-}
-
-/** E-mel yang dibenarkan log masuk melalui OTP: adminEmail dalam tetapan + SUPERADMIN_EMAILS + STAFF_EMAILS. */
-async function allowedAdminEmails(c) {
-    const list = new Set();
-    const row = await getAdminSettings(c.env.DB).catch(() => null);
-    if (row?.adminEmail) list.add(row.adminEmail.toLowerCase().trim());
-    for (const v of [c.env.SUPERADMIN_EMAILS, c.env.STAFF_EMAILS]) {
-        (v || '').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean).forEach((e) => list.add(e));
-    }
-    return list;
-}
-
-async function sendOtpEmail(email, otp, purpose) {
-    const emailService = new EmailService(config.email);
-    await emailService.sendOtp(email, otp, purpose);
-}
-
-/** Simpan OTP baharu (dengan kiraan cubaan). */
-async function issueOtp(db, key) {
-    const otp = generateOtp();
-    await kvSet(db, key, { otp, expires: Date.now() + OTP_TTL_MS, attempts: 0 });
-    return otp;
-}
-
-/** Semak OTP; padam selepas berjaya, tamat tempoh atau terlalu banyak cubaan. */
-async function consumeOtp(db, key, otp) {
-    const data = await kvGet(db, key);
-    if (!data || Date.now() > data.expires) {
-        if (data) await kvDelete(db, key);
-        return false;
-    }
-    if (typeof otp === 'string' && timingSafeEqual(data.otp, otp.trim())) {
-        await kvDelete(db, key);
-        return true;
-    }
-    data.attempts = (data.attempts || 0) + 1;
-    if (data.attempts >= OTP_MAX_ATTEMPTS) await kvDelete(db, key);
-    else await kvSet(db, key, data);
-    return false;
-}
-
-// ── Laluan awam: log masuk ──
-
-router.post('/send-otp', async (c) => {
-    if (!isSessionConfigured(c.env)) return c.json({ status: 'error', errorMessage: NOT_CONFIGURED }, 503);
-    const { email } = await readBody(c);
-    const normalized = (email || '').toLowerCase().trim();
-    if (!normalized) return c.json({ status: 'error', errorMessage: 'Sila masukkan e-mel.' }, 400);
-
-    const allowed = await allowedAdminEmails(c);
-    if (!allowed.has(normalized)) {
-        return c.json({ status: 'error', errorMessage: 'E-mel ini tidak berdaftar sebagai pentadbir.' }, 403);
-    }
-
-    try {
-        const otp = await issueOtp(c.env.DB, 'otp_' + normalized);
-        await sendOtpEmail(normalized, otp, 'log masuk pentadbir');
-    } catch (e) {
-        console.error('[OTP] Gagal:', e);
-        return c.json({ status: 'error', errorMessage: 'Gagal menghantar kod OTP. Semak konfigurasi e-mel.' }, 500);
-    }
-    return c.json({ status: 'success', message: `Kod OTP telah dihantar ke ${normalized}.` });
-});
-
-router.post('/verify-otp', async (c) => {
-    if (!isSessionConfigured(c.env)) return c.json({ status: 'error', errorMessage: NOT_CONFIGURED }, 503);
-    const { email, otp } = await readBody(c);
-    const normalized = (email || '').toLowerCase().trim();
-    if (!normalized || !otp) return c.json({ status: 'error', errorMessage: 'E-mel dan kod OTP diperlukan.' }, 400);
-
-    const ok = await consumeOtp(c.env.DB, 'otp_' + normalized, String(otp)).catch(() => false);
-    if (!ok) return c.json({ status: 'error', errorMessage: 'Kod OTP tidak sah atau tamat tempoh.' }, 401);
-
-    const session = await signAdminSession(c.env, normalized, 'otp');
-    return c.json({ status: 'success', token: session, user: { email: normalized, role: getUserRole(normalized, c.env) } });
-});
-
-router.post('/login', async (c) => {
-    if (!isSessionConfigured(c.env)) return c.json({ status: 'error', errorMessage: NOT_CONFIGURED }, 503);
-    const { pin, password } = await readBody(c);
-    const inputPin = String(pin || password || '');
-    const db = c.env.DB;
-
-    const lock = (await kvGet(db, 'pin_fail').catch(() => null)) || { count: 0, since: Date.now() };
-    if (lock.lockedUntil && Date.now() < lock.lockedUntil) {
-        return c.json({ status: 'error', errorMessage: 'Terlalu banyak cubaan. Cuba lagi selepas 15 minit atau guna OTP.' }, 429);
-    }
-
-    const row = await getAdminSettings(db).catch(() => null);
-    const ok = row?.adminPin ? await verifyPin(row.adminPin, inputPin) : false;
-
-    if (!ok) {
-        const fresh = Date.now() - (lock.since || 0) > PIN_LOCK_MS ? { count: 0, since: Date.now() } : lock;
-        fresh.count = (fresh.count || 0) + 1;
-        if (fresh.count >= PIN_MAX_FAILS) fresh.lockedUntil = Date.now() + PIN_LOCK_MS;
-        await kvSet(db, 'pin_fail', fresh).catch(() => {});
-        return c.json({ status: 'error', errorMessage: 'PIN keselamatan tidak sah.' }, 401);
-    }
-
-    await kvDelete(db, 'pin_fail').catch(() => {});
-    const email = (row.adminEmail || 'admin@dinoempire.my').toLowerCase();
-    const session = await signAdminSession(c.env, email, 'pin');
-    return c.json({ status: 'success', token: session, user: { email, role: getUserRole(email, c.env) } });
-});
-
-router.post('/logout', async (c) => {
-    c.header('Set-Cookie', 'token=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=Lax', { append: true });
-    c.header('Set-Cookie', 'CF_Authorization=; Path=/; Domain=.dinoempire.my; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=Lax', { append: true });
-    c.header('Set-Cookie', 'CF_Authorization=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=Lax', { append: true });
-    c.header('Set-Cookie', 'CF_AppSession=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=Lax', { append: true });
-    return c.json({ status: 'success', message: 'Berjaya log keluar.' });
-});
-
-router.get('/logout', async (c) => {
-    c.header('Set-Cookie', 'token=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=Lax', { append: true });
-    c.header('Set-Cookie', 'CF_Authorization=; Path=/; Domain=.dinoempire.my; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=Lax', { append: true });
-    c.header('Set-Cookie', 'CF_Authorization=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=Lax', { append: true });
-    c.header('Set-Cookie', 'CF_AppSession=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=Lax', { append: true });
-    return c.redirect('https://dinoempire.my');
-});
-
-// ── Semua laluan di bawah memerlukan sesi pentadbir yang sah ──
+// ── Semua laluan memerlukan sesi pentadbir yang sah (Better Auth / Access) ──
 router.use('*', adminAuth);
 
 router.get('/me', (c) => {
     const user = c.get('adminUser');
     const role = getUserRole(user?.email, c.env);
-    return c.json({ status: 'success', data: { email: user?.email, role } });
+    return c.json({ status: 'success', data: { email: user?.email, role, name: user?.name || null, image: user?.image || null } });
 });
 
-router.post('/change-pin', requirePermission('settings'), async (c) => {
-    const { currentPin, newPin } = await readBody(c);
-    if (!newPin || String(newPin).length < 6) {
-        return c.json({ status: 'error', errorMessage: 'PIN baharu mesti sekurang-kurangnya 6 aksara.' }, 400);
-    }
-    try {
-        const row = await getAdminSettings(c.env.DB);
-        if (!row?.adminPin || !(await verifyPin(row.adminPin, String(currentPin || '')))) {
-            return c.json({ status: 'error', errorMessage: 'PIN semasa tidak tepat.' }, 400);
-        }
-        const hashed = await hashPin(String(newPin));
-        await c.env.DB.prepare(`UPDATE sistem_ayarlari SET adminPin = ?, updatedAt = CURRENT_TIMESTAMP WHERE id = 'global-settings'`).bind(hashed).run();
-        return c.json({ status: 'success', message: 'PIN keselamatan berjaya dikemas kini.' });
-    } catch (e) {
-        console.error('[change-pin]', e);
-        return c.json({ status: 'error', errorMessage: 'Gagal mengemas kini PIN.' }, 500);
-    }
-});
-
-router.post('/request-email-change', requirePermission('settings'), async (c) => {
-    const { newEmail } = await readBody(c);
-    const normalized = (newEmail || '').toLowerCase().trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized)) {
-        return c.json({ status: 'error', errorMessage: 'E-mel baharu tidak sah.' }, 400);
-    }
-    try {
-        const otp = await issueOtp(c.env.DB, 'email_change_' + normalized);
-        await sendOtpEmail(normalized, otp, 'tukar e-mel pentadbir');
-    } catch (e) {
-        console.error('[email-change]', e);
-        return c.json({ status: 'error', errorMessage: 'Gagal menghantar kod pengesahan.' }, 500);
-    }
-    return c.json({ status: 'success', message: `Kod OTP telah dihantar ke ${normalized}.` });
-});
-
-router.post('/verify-email-change', requirePermission('settings'), async (c) => {
-    const { newEmail, otp } = await readBody(c);
-    const normalized = (newEmail || '').toLowerCase().trim();
-    const ok = await consumeOtp(c.env.DB, 'email_change_' + normalized, String(otp || '')).catch(() => false);
-    if (!ok) return c.json({ status: 'error', errorMessage: 'Kod pengesahan tidak sah atau tamat tempoh.' }, 400);
-
-    await c.env.DB.prepare(`UPDATE sistem_ayarlari SET adminEmail = ?, iletisimEmail = ?, updatedAt = CURRENT_TIMESTAMP WHERE id = 'global-settings'`)
-        .bind(normalized, normalized).run();
-    return c.json({ status: 'success', message: `E-mel rasmi berjaya ditukar kepada ${normalized}.`, newEmail: normalized });
-});
-
-router.post('/upload', requirePermission('upload'), async (c) => {
+router.post('/upload', requirePermission('upload', 'write'), async (c) => {
   const env = c.env;
   if (!env.IMAGES_BUCKET) {
     return c.json({ status: 'error', errorMessage: 'R2 bucket tidak dikonfigurasi.' }, 500);
@@ -318,14 +117,12 @@ router.post('/upload', requirePermission('upload'), async (c) => {
     ext = 'jpg'; mime = 'image/jpeg';
   } else if (head.length >= 8 && head[0] === 0x89 && ascii(1, 4) === 'PNG') {
     ext = 'png'; mime = 'image/png';
-  } else if (headText.includes('<svg') || (mimeHint && mimeHint.includes('svg'))) {
-    ext = 'svg'; mime = 'image/svg+xml';
-  } else if ((head[0] === 0x00 && head[1] === 0x00 && head[2] === 0x01 && head[3] === 0x00) || (mimeHint && mimeHint.includes('icon'))) {
+  } else if (head.length >= 3 && head[0] === 0x00 && head[1] === 0x00 && head[2] === 0x01 && head[3] === 0x00) {
     ext = 'ico'; mime = 'image/x-icon';
   }
 
   if (!ext) {
-    return c.json({ status: 'error', errorMessage: 'Hanya WebP, JPEG, PNG, SVG atau ICO dibenarkan.' }, 415);
+    return c.json({ status: 'error', errorMessage: 'Hanya WebP, JPEG, PNG atau ICO dibenarkan.' }, 415);
   }
 
   const folder = ['products', 'cms', 'branding', 'categories', 'guide'].includes(folderRaw) ? folderRaw : 'products';
@@ -337,10 +134,10 @@ router.post('/upload', requirePermission('upload'), async (c) => {
 });
 
 router.get('/products', requirePermission('products'), adapt(productController.adminGetProducts));
-router.post('/products', requirePermission('products'), adapt(productController.adminCreateProduct));
-router.put('/products/:id', requirePermission('products'), adapt(productController.adminUpdateProduct));
-router.delete('/products/:id', requirePermission('products'), adapt(productController.adminDeleteProduct));
-router.patch('/products/:id/stock', requirePermission('products'), async (c) => {
+router.post('/products', requirePermission('products', 'write'), adapt(productController.adminCreateProduct));
+router.put('/products/:id', requirePermission('products', 'write'), adapt(productController.adminUpdateProduct));
+router.delete('/products/:id', requirePermission('products', 'delete'), adapt(productController.adminDeleteProduct));
+router.patch('/products/:id/stock', requirePermission('products', 'write'), async (c) => {
   const id = c.req.param('id');
   const body = await readBody(c);
   const prisma = getPrisma(c.env);
@@ -365,19 +162,19 @@ router.patch('/products/:id/stock', requirePermission('products'), async (c) => 
 });
 
 router.get('/categories', requirePermission('categories'), adapt(categoryController.adminGetCategories));
-router.post('/categories', requirePermission('categories'), adapt(categoryController.adminCreateCategory));
-router.put('/categories/:id', requirePermission('categories'), adapt(categoryController.adminUpdateCategory));
-router.delete('/categories/:id', requirePermission('categories'), adapt(categoryController.adminDeleteCategory));
+router.post('/categories', requirePermission('categories', 'write'), adapt(categoryController.adminCreateCategory));
+router.put('/categories/:id', requirePermission('categories', 'write'), adapt(categoryController.adminUpdateCategory));
+router.delete('/categories/:id', requirePermission('categories', 'delete'), adapt(categoryController.adminDeleteCategory));
 
 router.get('/brands', requirePermission('brands'), adapt(brandController.adminGetBrands));
-router.post('/brands', requirePermission('brands'), adapt(brandController.adminCreateBrand));
-router.put('/brands/:id', requirePermission('brands'), adapt(brandController.adminUpdateBrand));
-router.delete('/brands/:id', requirePermission('brands'), adapt(brandController.adminDeleteBrand));
+router.post('/brands', requirePermission('brands', 'write'), adapt(brandController.adminCreateBrand));
+router.put('/brands/:id', requirePermission('brands', 'write'), adapt(brandController.adminUpdateBrand));
+router.delete('/brands/:id', requirePermission('brands', 'delete'), adapt(brandController.adminDeleteBrand));
 
 router.get('/orders', requirePermission('orders'), adapt(orderController.adminGetOrders));
 router.get('/orders/:id', requirePermission('orders'), adapt(orderController.adminGetOrder));
-router.put('/orders/:id', requirePermission('orders'), adapt(orderController.adminUpdateOrder));
-router.delete('/orders/:id', requirePermission('orders'), adapt(orderController.adminDeleteOrder));
+router.put('/orders/:id', requirePermission('orders', 'write'), adapt(orderController.adminUpdateOrder));
+router.delete('/orders/:id', requirePermission('orders', 'delete'), adapt(orderController.adminDeleteOrder));
 
 function getMalaysiaStateCode(stateName = '') {
   const s = String(stateName || '').toLowerCase().trim();
@@ -400,7 +197,7 @@ function getMalaysiaStateCode(stateName = '') {
   return 'MY-02';
 }
 
-router.post('/orders/:id/easyparcel-book', requirePermission('orders'), async (c) => {
+router.post('/orders/:id/easyparcel-book', requirePermission('orders', 'write'), async (c) => {
   const id = c.req.param('id');
   const prisma = getPrisma(c.env);
   const order = await prisma.siparis.findUnique({
@@ -485,16 +282,16 @@ router.post('/orders/:id/easyparcel-book', requirePermission('orders'), async (c
 });
 
 router.get('/returns', requirePermission('returns'), adapt(returnController.adminGetAllReturns));
-router.put('/returns/:id', requirePermission('returns'), adapt(returnController.adminUpdateReturnRequest));
+router.put('/returns/:id', requirePermission('returns', 'write'), adapt(returnController.adminUpdateReturnRequest));
 
 router.get('/settings', requirePermission('settings'), adapt(settingsController.getSettings));
-router.put('/settings', requirePermission('settings'), adapt(settingsController.updateSettings));
+router.put('/settings', requirePermission('settings', 'write'), adapt(settingsController.updateSettings));
 
 router.get('/cms', requirePermission('settings'), async (c) => {
   const data = await readCms(c.env.DB, { includePrivate: true }).catch(() => ({}));
   return c.json({ status: 'success', data });
 });
-router.put('/cms', requirePermission('settings'), async (c) => {
+router.put('/cms', requirePermission('settings', 'write'), async (c) => {
   try {
     const saved = await writeCms(c.env.DB, await readBody(c));
     return c.json({ status: 'success', saved });
@@ -615,14 +412,14 @@ router.get('/audit-logs', requirePermission('settings'), adapt(auditController.l
 // ── Langganan (pentadbir) ──
 const subscriptionCtrl = (c) => new SubscriptionController(getPrisma(c.env));
 router.get('/subscriptions', requirePermission('subscriptions'), (c) => adapt(subscriptionCtrl(c).adminList)(c));
-router.post('/subscriptions/:id/skip', requirePermission('subscriptions'), (c) => adapt(subscriptionCtrl(c).adminSkip)(c));
-router.post('/subscriptions/:id/cancel', requirePermission('subscriptions'), (c) => adapt(subscriptionCtrl(c).adminCancel)(c));
+router.post('/subscriptions/:id/skip', requirePermission('subscriptions', 'write'), (c) => adapt(subscriptionCtrl(c).adminSkip)(c));
+router.post('/subscriptions/:id/cancel', requirePermission('subscriptions', 'write'), (c) => adapt(subscriptionCtrl(c).adminCancel)(c));
 
-router.post('/shipping/quotations', requirePermission('orders'), async (c) => {
+router.post('/shipping/quotations', requirePermission('orders', 'write'), async (c) => {
   const ctrl = new ShippingController(c.env);
   return adapt(ctrl.getQuotations)(c);
 });
-router.post('/shipping/submit', requirePermission('orders'), async (c) => {
+router.post('/shipping/submit', requirePermission('orders', 'write'), async (c) => {
   const ctrl = new ShippingController(c.env);
   return adapt(ctrl.submitOrder)(c);
 });

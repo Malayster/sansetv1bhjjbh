@@ -56,10 +56,12 @@ import {
     Palmtree,
     MapPin,
     MessageSquare,
-    Bell
+    Bell,
+    Repeat
 } from 'lucide-react';
 import SEO from '../../components/SEO';
 import api from '../../lib/axios';
+import { authClient } from '../../lib/authClient';
 import { applyThemeToDocument } from '../../lib/colorTemplates';
 
 // Komponen Modul Tambahan Pentadbir DIN'O EMPIRE
@@ -76,6 +78,7 @@ import { OrderPrintSlipModal } from '../../components/admin/OrderPrintSlipModal'
 import { ElderlyUserGuideModal } from '../../components/admin/ElderlyUserGuideModal';
 import { GuideImagesTab } from '../../components/admin/GuideImagesTab';
 import { HomepageV2Tab } from '../../components/admin/HomepageV2Tab';
+import { SubscriptionsTab } from '../../components/admin/SubscriptionsTab';
 import ImageUploader from '../../components/common/ImageUploader';
 
 export function AdminDashboardPage() {
@@ -93,46 +96,23 @@ export function AdminDashboardPage() {
         setIsMobileDrawerOpen(false);
     };
 
-    // Semak pengesahan admin:
-    // Di admin.dinoempire.my -> 1x Login sahaja menerusi Cloudflare Zero Trust Access (tiada login kedua di /login)
+    // Semak pengesahan admin melalui sesi Better Auth (cookie login Google).
     useEffect(() => {
         let isMounted = true;
         const checkAuth = async () => {
-            const isAdminSubdomain = typeof window !== 'undefined' && window.location.hostname === 'admin.dinoempire.my';
-
-            if (isAdminSubdomain) {
-                try {
-                    const res = await api.get('/api/v1/admin/me');
-                    if (res?.data?.status === 'success') {
-                        if (isMounted) setIsAuthVerified(true);
-                        return;
-                    }
-                } catch {
-                    // Jika sesi Cloudflare Access tidak sah, arahkan ke logout Cloudflare Access supaya minta PIN semula
-                    window.location.replace('https://admin.dinoempire.my/cdn-cgi/access/logout');
-                    return;
-                }
-                if (isMounted) setIsAuthVerified(true);
-                return;
-            }
-
-            // Untuk pembangunan tempatan (localhost)
             try {
                 const res = await api.get('/api/v1/admin/me');
                 if (res?.data?.status === 'success') {
                     if (isMounted) setIsAuthVerified(true);
                     return;
                 }
-            } catch {
-                // Abaikan
+            } catch (err) {
+                if (err?.response?.status === 403) {
+                    navigate('/login?error=forbidden', { replace: true });
+                    return;
+                }
             }
-
-            const hasLocalAuth = sessionStorage.getItem('dino_admin_auth') === 'true' || localStorage.getItem('dino_admin_auth') === 'true';
-            if (!hasLocalAuth) {
-                navigate('/login', { replace: true });
-            } else if (isMounted) {
-                setIsAuthVerified(true);
-            }
+            navigate('/login', { replace: true });
         };
 
         checkAuth();
@@ -350,18 +330,16 @@ export function AdminDashboardPage() {
     }, [isAuthVerified, loadAllData]);
 
     const handleLogout = async () => {
-        // 1. Bersihkan semua auth state di client browser (sessionStorage & localStorage)
-        sessionStorage.clear();
-        localStorage.removeItem('dino_admin_auth');
-        localStorage.removeItem('dino_admin_email');
-        localStorage.removeItem('token');
-        localStorage.removeItem('dino_admin_login_time');
         setIsAuthVerified(false);
+        showNotif('Menamatkan sesi...');
 
-        // 2. Beri maklum balas visual kepada admin
-        showNotif('Menamatkan sesi Cloudflare Access...');
+        try {
+            await authClient.signOut();
+        } catch {
+            // abaikan jika ralat rangkaian
+        }
 
-        // 3. Bersihkan sebarang Service Worker & Cache Storage lama
+        // Bersihkan sebarang Service Worker & Cache Storage lama
         try {
             if ('serviceWorker' in navigator) {
                 const regs = await navigator.serviceWorker.getRegistrations();
@@ -373,20 +351,6 @@ export function AdminDashboardPage() {
             }
         } catch {
             // abaikan
-        }
-
-        // 4. Maklumkan backend API untuk batalkan token sesi D1
-        try {
-            await api.post('/api/v1/admin/logout');
-        } catch {
-            // abaikan jika ralat rangkaian
-        }
-
-        // 5. Di admin.dinoempire.my, arahkan pelayar terus ke endpoint rasmi Cloudflare Access Logout
-        // supaya sesi di admin.dinoempire.my DAN dinoempire.cloudflareaccess.com ditamatkan sepenuhnya!
-        if (typeof window !== 'undefined' && window.location.hostname === 'admin.dinoempire.my') {
-            window.location.replace('https://admin.dinoempire.my/cdn-cgi/access/logout');
-            return;
         }
 
         navigate('/login', { replace: true });
@@ -1139,7 +1103,7 @@ export function AdminDashboardPage() {
         return (
             <div className="min-h-screen bg-slate-950 text-slate-300 flex flex-col items-center justify-center p-6 text-center">
                 <div className="w-10 h-10 border-2 border-amber-500 border-t-transparent rounded-full animate-spin mb-3" />
-                <p className="text-sm font-bold text-white">Mengesahkan Sesi Keselamatan Cloudflare Access...</p>
+                <p className="text-sm font-bold text-white">Mengesahkan sesi...</p>
                 <p className="text-xs text-slate-500 mt-1">DIN'O EMPIRE Executive Portal</p>
             </div>
         );
@@ -1291,6 +1255,7 @@ export function AdminDashboardPage() {
                                     { id: 'categories', label: 'Kategori', icon: Layers, badge: categories.length },
                                     { id: 'coupons', label: 'Kupon & Promosi', icon: Tag, badge: couponsList.length },
                                     { id: 'returns', label: 'Pemulangan', icon: RotateCcw },
+                                    { id: 'subscriptions', label: 'Langganan', icon: Repeat },
                                     { id: 'settings', label: 'Tetapan & Mod Cuti', icon: Settings, badge: holidayMode.active ? 'Cuti Aktif' : null },
                                     { id: 'audit', label: 'Jejak Audit', icon: ShieldCheck },
                                     { id: 'guideimages', label: 'Imej Manual', icon: Images },
@@ -1397,6 +1362,7 @@ export function AdminDashboardPage() {
                         { id: 'categories', label: 'Kategori', icon: Layers, badge: categories.length },
                         { id: 'coupons', label: 'Kupon & Promosi', icon: Tag, badge: couponsList.length },
                         { id: 'returns', label: 'Pemulangan', icon: RotateCcw },
+                        { id: 'subscriptions', label: 'Langganan', icon: Repeat },
                         { id: 'settings', label: 'Tetapan & Mod Cuti', icon: Settings, badge: holidayMode.active ? 'Cuti Aktif' : null },
                         { id: 'audit', label: 'Jejak Audit', icon: ShieldCheck },
                         { id: 'guideimages', label: 'Imej Manual', icon: Images },
@@ -2917,6 +2883,11 @@ export function AdminDashboardPage() {
                             </div>
                         )}
                     </div>
+                )}
+
+                {/* Tab Langganan */}
+                {activeTab === 'subscriptions' && (
+                    <SubscriptionsTab />
                 )}
 
                 {/* Tab Pemulangan */}

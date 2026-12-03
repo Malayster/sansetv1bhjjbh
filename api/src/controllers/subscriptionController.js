@@ -19,15 +19,21 @@ function generateToken() {
   return crypto.randomBytes(16).toString('hex');
 }
 
+// Fallback transisi untuk pautan email+token lama; buang selepas semua pelanggan beralih ke akaun.
+function legacyTokensAllowed(req) {
+  return req.env?.ALLOW_LEGACY_SUBSCRIPTION_TOKENS === 'true';
+}
+
 export class SubscriptionController {
   constructor(prisma) {
     this.prisma = prisma;
   }
 
   createSubscription = asyncHandler(async (req, res) => {
-    const { eposta, ad, soyad, telefon, alamat, sehir, poskod, frekuensi, items } = req.body;
+    const eposta = req.user.email.toLowerCase();
+    const { ad, soyad, telefon, alamat, sehir, poskod, frekuensi, items } = req.body;
 
-    if (!eposta || !ad || !items || !Array.isArray(items) || items.length === 0) {
+    if (!ad || !items || !Array.isArray(items) || items.length === 0) {
       return res.status(400).json({ status: 'error', errorMessage: 'Maklumat tidak lengkap.' });
     }
 
@@ -85,13 +91,17 @@ export class SubscriptionController {
   });
 
   getMySubscriptions = asyncHandler(async (req, res) => {
-    const { eposta, token } = req.query;
-    if (!eposta || !token) {
-      return res.status(400).json({ status: 'error', errorMessage: 'E-mel dan token diperlukan.' });
+    let where;
+    if (req.user) {
+      where = { eposta: req.user.email.toLowerCase(), status: { not: 'DIBATALKAN' } };
+    } else if (legacyTokensAllowed(req) && req.query.eposta && req.query.token) {
+      where = { eposta: req.query.eposta.toLowerCase(), paymentToken: req.query.token, status: { not: 'DIBATALKAN' } };
+    } else {
+      return res.status(401).json({ status: 'error', errorMessage: 'Sila log masuk dahulu.' });
     }
 
     const list = await this.prisma.langganan.findMany({
-      where: { eposta, paymentToken: token, status: { not: 'DIBATALKAN' } },
+      where,
       include: { items: { include: { urun: true } } },
       orderBy: { olusturulmaTarihi: 'desc' }
     });
@@ -101,14 +111,12 @@ export class SubscriptionController {
 
   skipNext = asyncHandler(async (req, res) => {
     const { id } = req.params;
-    const { token } = req.body;
-    if (!token) {
-      return res.status(400).json({ status: 'error', errorMessage: 'Token diperlukan.' });
+    if (!req.user && !legacyTokensAllowed(req)) {
+      return res.status(401).json({ status: 'error', errorMessage: 'Sila log masuk dahulu.' });
     }
-
-    const existing = await this.prisma.langganan.findFirst({ where: { id, paymentToken: token } });
+    const existing = await this.findOwned(req, id);
     if (!existing) {
-      return res.status(403).json({ status: 'error', errorMessage: 'Token tidak sah.' });
+      return res.status(403).json({ status: 'error', errorMessage: 'Langganan ini bukan milik anda.' });
     }
 
     const updated = await this.prisma.langganan.update({
@@ -120,14 +128,12 @@ export class SubscriptionController {
 
   cancel = asyncHandler(async (req, res) => {
     const { id } = req.params;
-    const { token } = req.body;
-    if (!token) {
-      return res.status(400).json({ status: 'error', errorMessage: 'Token diperlukan.' });
+    if (!req.user && !legacyTokensAllowed(req)) {
+      return res.status(401).json({ status: 'error', errorMessage: 'Sila log masuk dahulu.' });
     }
-
-    const existing = await this.prisma.langganan.findFirst({ where: { id, paymentToken: token } });
+    const existing = await this.findOwned(req, id);
     if (!existing) {
-      return res.status(403).json({ status: 'error', errorMessage: 'Token tidak sah.' });
+      return res.status(403).json({ status: 'error', errorMessage: 'Langganan ini bukan milik anda.' });
     }
 
     const updated = await this.prisma.langganan.update({
@@ -136,6 +142,16 @@ export class SubscriptionController {
     });
     res.json({ status: 'success', data: updated });
   });
+
+  findOwned(req, id) {
+    if (req.user) {
+      return this.prisma.langganan.findFirst({ where: { id, eposta: req.user.email.toLowerCase() } });
+    }
+    if (legacyTokensAllowed(req) && req.body?.token) {
+      return this.prisma.langganan.findFirst({ where: { id, paymentToken: req.body.token } });
+    }
+    return null;
+  }
 
   adminList = asyncHandler(async (req, res) => {
     const list = await this.prisma.langganan.findMany({

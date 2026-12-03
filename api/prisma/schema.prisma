@@ -203,7 +203,7 @@ model SistemAyarlari {
   logoUrl               String?
   logoMode              String?  @default("image")
   faviconUrl            String?
-  adminPin              String?  @default("dino1234")
+  adminPin              String?
   adminEmail            String?  @default("dinoempireenterprise@gmail.com")
   posKedah              Float?   @default(6.00)
   posSemenanjung        Float?   @default(8.00)

@@ -36,7 +36,7 @@ TOYYIBPAY_CATEGORY_CODE = "b4gn1lj7"
 
 ```bash
 cd api
-echo "buy5h8p1-0jls-u5h6-66yk-1nybygutf16y" | npx wrangler secret put TOYYIBPAY_USER_SECRET_KEY
+echo "[DIROUTASI-JANGAN-COMMIT-NILAI-SEBENAR]" | npx wrangler secret put TOYYIBPAY_USER_SECRET_KEY
 ```
 
 | Nama Kunci Rahsia | Jenis | Penerangan |
@@ -109,7 +109,7 @@ Untuk menyemak status perkhidmatan ToyyibPay dan kesahihan kunci rahsia:
 ```bash
 # Semak kesahihan Category Code & Secret Key terus ke ToyyibPay API
 curl -s -X POST https://toyyibpay.com/index.php/api/getCategoryDetails \
-  -d "userSecretKey=buy5h8p1-0jls-u5h6-66yk-1nybygutf16y&categoryCode=b4gn1lj7"
+  -d "userSecretKey=[DIROUTASI-JANGAN-COMMIT-NILAI-SEBENAR]&categoryCode=b4gn1lj7"
 ```
 
 Respon yang sah:

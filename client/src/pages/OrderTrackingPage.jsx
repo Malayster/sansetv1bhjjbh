@@ -89,9 +89,9 @@ export function OrderTrackingPage() {
     };
 
     const submitReturnRequest = async () => {
-        const activeToken = order?.takipTokeni || token;
+        const activeToken = order?.takipTokeni;
         if (!activeToken) {
-            alert('Ralat: Token keselamatan pesanan diperlukan untuk mohon pemulangan.');
+            alert('Gunakan pautan dari e-mel pesanan anda (bukan cari nombor) untuk mohon pemulangan.');
             return;
         }
         try {
@@ -116,9 +116,9 @@ export function OrderTrackingPage() {
     };
 
     const confirmCancel = async () => {
-        const activeToken = order?.takipTokeni || token;
+        const activeToken = order?.takipTokeni;
         if (!activeToken) {
-            alert('Ralat: Token keselamatan pesanan diperlukan untuk membatalkan pesanan.');
+            alert('Gunakan pautan dari e-mel pesanan anda (bukan cari nombor) untuk batalkan pesanan.');
             return;
         }
         try {

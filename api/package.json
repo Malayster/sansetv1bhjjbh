@@ -19,7 +19,10 @@
   "dependencies": {
     "@prisma/adapter-d1": "^7.10.0",
     "@prisma/client": "^7.10.0",
+    "better-auth": "^1.7.29",
     "hono": "^4.13.0",
+    "kysely": "^0.29.9",
+    "kysely-d1": "^0.4.0",
     "zod": "^4.4.3"
   },
   "devDependencies": {
