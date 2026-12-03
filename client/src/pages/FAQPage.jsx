@@ -66,7 +66,7 @@ export function FAQPage() {
     return (
         <div className="bg-[#faf9f6] text-slate-900 min-h-screen py-12 md:py-16 font-sans">
             <SEO
-                title="Soalan Lazim (FAQ) - DIN'O EMPIRE"
+                title="Soalan Lazim - DIN'O EMPIRE"
                 description="Jawapan kepada persoalan lazim mengenai kadar pos, cara pembayaran FPX toyyibPay, dan kualiti produk DIN'O EMPIRE."
             />
 
@@ -78,7 +78,7 @@ export function FAQPage() {
                     </div>
                     <h1 className="text-3xl sm:text-4xl font-black text-slate-900 mb-3 tracking-tight flex items-center justify-center gap-2">
                         <HelpCircle className="text-emerald-400" size={32} />
-                        Soalan Lazim (FAQ)
+                        Soalan Lazim
                     </h1>
                     <div className="w-20 h-1 bg-emerald-500 mx-auto rounded-full mb-4" />
                     <p className="text-slate-600 max-w-xl mx-auto text-sm leading-relaxed">

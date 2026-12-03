@@ -212,7 +212,7 @@ export function BoxBuilderPage() {
                 <div className="flex justify-between font-black text-lg text-slate-900 pt-2 border-t border-slate-200"><span>Jumlah</span><span className="text-emerald-400 font-mono">RM {finalTotal.toFixed(2)}</span></div>
               </div>
               <button onClick={addBoxToCart} disabled={boxProducts.length === 0} className="mt-5 w-full bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-200 disabled:text-slate-400 text-black font-extrabold py-3.5 rounded-xl flex items-center justify-center gap-2 transition shadow-[0_0_20px_rgba(16,185,129,0.35)] cursor-pointer">
-                <ShoppingBag size={18} /> Tambah ke Troli & Checkout
+                <ShoppingBag size={18} /> Tambah ke Troli & Bayar
               </button>
               <button onClick={() => setShowSubForm(true)} disabled={boxProducts.length === 0} className="mt-2.5 w-full border border-emerald-500/40 text-emerald-400 hover:bg-emerald-500/10 disabled:opacity-40 font-bold py-3 rounded-xl flex items-center justify-center gap-2 transition cursor-pointer">
                 <Repeat size={18} /> Langgan Kotak Berkala
