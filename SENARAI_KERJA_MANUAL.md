@@ -5,23 +5,21 @@
 
 | Semakan | Keputusan |
 |---|---|
+| **Login PIN admin** | ✅ **DIBUANG DARI PRODUKSI (13:41 UTC)** — migration 0017+0018 remote applied (adminPin=NULL, jadual auth wujud), `ADMIN_SESSION_SECRET` dipadam. Disahkan: `dino1234` → 401, send-otp → 503. Admin masuk melalui **Cloudflare Access** (TEAM_DOMAIN/POLICY_AUD masih aktif) sampai Google OAuth siap |
 | Repo GitHub | **AWAM** (`Malayster/sansetv1bhjjbh`, isPrivate:false) |
-| **Admin login produksi** | 🔴 **PIN `dino1234` BERJAYA login (HTTP 200 + token)** — lubang AKTIF; PIN ini tertulis dalam dokumen awam repo |
-| XSS EasyParcel callback | 🔴 Masih memaparkan input mentah di api.dinoempire.my (belum patched) |
-| Enterprise simulate-order | 🔴 Masih tulis tanpa auth (200) — *probe audit saya menambah 1 baris noise `AUDIT-CHECK-NOISE` dalam admin_audit_log/notifikasi, perlu dipadam* |
-| Points balance tanpa login | 🔴 Masih terbuka (kod lama) |
-| Migration D1 remote | ⏳ `0017` & `0018` BELUM applied → adminPin `dino1234` masih wujud dalam DB produksi |
-| Secrets produksi | ✅ Sesi wrangler aktif; `TOYYIBPAY_USER_SECRET_KEY`, `EASYPARCEL_*`, `TEAM_DOMAIN`, `POLICY_AUD` wujud; **BETTER_AUTH_SECRET / GOOGLE_CLIENT_* belum** |
-| Push git | ⏳ 3 commit ahead dari origin/main, belum dipush |
-| Checkbox A–H | 0 ditanda — tiada kerja manual dibuat lagi |
+| XSS EasyParcel callback | 🔴 Masih reflect input mentah di api.dinoempire.my (patch ada dalam commit — **perlu deploy kod**) |
+| Enterprise simulate-order | 🔴 Masih tulis tanpa auth (200) — *probe audit menambah 1 baris noise `AUDIT-CHECK-NOISE`, perlu dipadam semasa deploy* |
+| Points balance tanpa login | 🔴 Masih terbuka (kod lama deployed) |
+| Migration D1 remote | ✅ 0016 ditanda (drift), 0017 & 0018 applied |
+| Secrets produksi | `TOYYIBPAY_USER_SECRET_KEY`, `EASYPARCEL_*`, `TEAM_DOMAIN`, `POLICY_AUD` ada; `ADMIN_SESSION_SECRET` dipadam; **BETTER_AUTH_SECRET / GOOGLE_CLIENT_* belum** |
+| Push git | ⏳ 4 commit ahead dari origin/main, belum dipush |
 
-## 🚀 JEJAK PEMITIGAN TERPANTAS (cadangan: hari ini juga)
+## 🚀 JEJAK PEMITIGAN (status dikemas kini 2026-12-03)
 
-1. **Rotate ToyyibPay** di toyyibpay.com (±5 min, anda) → kemudian jalankan sendiri dalam sesi ini:
-   `! cd api && npx wrangler secret put TOYYIBPAY_USER_SECRET_KEY` (paste kunci baru)
-2. **Deploy pembetulan sekarang** (cakap "go" dan saya buat): `d1 migrations apply --remote` (0017 mem-NULL-kan PIN!) + `wrangler deploy` API → **PIN dino1234 MATI serta-merta**, XSS & enterprise hole tutup. Admin tetap boleh masuk melalui **Cloudflare Access** sedia ada (allowlist Zero Trust) walaupun Google OAuth belum siap.
-3. **Semak log/admin audit produksi** untuk aktiviti luar biasa sejak beberapa bulan (pesanan berubah status, tetapan berubah, refund) — kerana PIN masih berfungsi, mungkin sudah disalahguna.
-4. Selepas itu siapkan seksyen C (Google OAuth) → secrets → deploy client/admin → A4 (padam ADMIN_SESSION_SECRET).
+1. ⏳ **Rotate ToyyibPay** di toyyibpay.com (±5 min, anda) — satu-satunya kunci yang masih sah & terdedah. Selepas itu: `! cd api && npx wrangler secret put TOYYIBPAY_USER_SECRET_KEY` (paste kunci baru) ATAP bila ciri Integrasi sudah live: dashboard → tab Integrasi.
+2. ✅ SEPARUH — migration remote + secret padam sudah (PIN/OTP mati). **Baki: deploy kod worker** untuk menutup XSS/enterprise/points (cakap "go" untuk saya push+deploy API; admin tidak terjejas kerana Cloudflare Access masih jadi gerbang).
+3. **Semak log/admin audit produksi** — sebelum hari ini sesiapa dengan `dino1234` boleh masuk; cari aktiviti pelik (pesanan berubah status, perubahan tetapan). Padam baris noise `AUDIT-CHECK-NOISE` hasil probe audit.
+4. Siapkan seksyen C (Google OAuth) → set `BETTER_AUTH_SECRET` + `GOOGLE_CLIENT_ID` + `GOOGLE_CLIENT_SECRET` → deploy API+client+admin → login Google hidup, Access boleh dibuang jika anda mahu.
 
 ---
 
@@ -52,11 +50,7 @@ Kunci produksi berikut terdedah dalam sejarah git repo ini (dan repo berada di G
      # (dan EASYPARCEL_CLIENT_ID jika turut dijana semula)
      ```
 - [ ] **A3. Audit pesanan selepas rotate** — semak dashboard ToyyibPay & senarai admin: cari pesanan ditanda "dibayar" tanpa transaksi sepadan (lubang hash-bypass mungkin sudah disalah guna sebelum ini). Buat refund/penyesuaian jika perlu.
-- [ ] **A4. Padam secret lama Cloudflare** (selepas deploy & login Google disahkan berfungsi):
-  ```bash
-  cd api && npx wrangler secret delete ADMIN_SESSION_SECRET
-  # jika tidak mahu lagi fallback CF Access: npx wrangler secret delete TEAM_DOMAIN POLICY_AUD
-  ```
+- [x] **A4. Padam secret lama Cloudflare** — SELESAI 2026-12-03: `ADMIN_SESSION_SECRET` dipadam dari worker produksi; PIN/OTP login mati (Access fallback masih aktif). `TEAM_DOMAIN`/`POLICY_AUD` kekal sampai OAuth Google siap.
 
 ## B. 🔴 SEJARAH GIT (perlukan keputusan anda)
 
