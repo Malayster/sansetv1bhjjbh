@@ -23,7 +23,8 @@ import { SettingsProvider, useSettings } from './context/SettingsContext';
 
 import { Shop } from './pages/Shop';
 import { BoxBuilderPage } from './pages/BoxBuilderPage';
-import { MySubscriptionsPage } from './pages/MySubscriptionsPage';
+import { AccountDashboardPage } from './pages/AccountDashboardPage';
+import { ReceiptPage } from './pages/ReceiptPage';
 import { WhatsAppButton } from './components/WhatsAppButton';
 import { LoginModal } from './components/LoginModal';
 import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
@@ -141,7 +142,9 @@ function AppLayout() {
                     {/* Routes Melayu */}
                     <Route path="/kedai" element={<Shop />} />
                     <Route path="/bina-box" element={<BoxBuilderPage />} />
-                    <Route path="/langganan" element={<MySubscriptionsPage />} />
+                    <Route path="/langganan" element={<AccountDashboardPage />} />
+                    <Route path="/akaun" element={<AccountDashboardPage />} />
+                    <Route path="/resit/:token" element={<ReceiptPage />} />
                     <Route path="/log-masuk" element={<LoginRedirect />} />
                     <Route path="/produk/:slug" element={<ProductDetailPage />} />
                     <Route path="/product/:id" element={<ProductDetailPage />} />
@@ -189,6 +192,20 @@ function AppLayout() {
 }
 
 function App() {
+    // Tangkap kod rujukan (?ref=KOD) sebelum routing bersih
+    useEffect(() => {
+        try {
+            const p = new URLSearchParams(window.location.search);
+            const ref = (p.get('ref') || '').trim();
+            if (ref && /^[A-Za-z0-9_-]{4,16}$/.test(ref)) {
+                localStorage.setItem('dino_ref', ref.toUpperCase());
+                p.delete('ref');
+                const q = p.toString();
+                window.history.replaceState({}, '', window.location.pathname + (q ? `?${q}` : ''));
+            }
+        } catch { /* pelayar lama */ }
+    }, []);
+
     return (
         <ErrorBoundary>
             <HelmetProvider>

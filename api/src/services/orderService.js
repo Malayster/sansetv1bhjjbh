@@ -550,6 +550,37 @@ export class OrderService {
         return this.orderRepository.findOrderByQuery(query);
     }
 
+    /** Pesanan milik pelanggan (dashboard akaun) — ringkas tetapi lengkap untuk paparan + resit. */
+    async findOrdersByEmail(eposta) {
+        const db = this.orderRepository?.prisma || prisma;
+        const list = await db.siparis.findMany({
+            where: { eposta: (eposta || '').toLowerCase() },
+            include: { kalemler: true },
+            orderBy: { olusturulmaTarihi: 'desc' },
+            take: 50
+        });
+        return list.map(o => ({
+            id: o.id,
+            siparisNumarasi: o.siparisNumarasi,
+            takipTokeni: o.takipTokeni,
+            durum: o.durum,
+            odemeDurumu: o.odemeDurumu,
+            toplamTutar: o.toplamTutar,
+            kargoUcreti: o.kargoUcreti,
+            pointsEarned: o.pointsEarned,
+            kargoTakipNo: o.kargoTakipNo || null,
+            kargoFirmasi: o.kargoFirmasi || null,
+            olusturulmaTarihi: o.olusturulmaTarihi,
+            kalemler: (o.kalemler || []).map(k => ({
+                urunId: k.urunId,
+                urunAd: k.urunAdSnapshot,
+                adet: k.adet,
+                toplamFiyat: k.toplamFiyat,
+                secilenRenk: k.secilenRenk || null
+            }))
+        }));
+    }
+
     async getInstallmentOptions(bin, amount) {
         return this.paymentService.getInstallmentOptions(bin, amount);
     }

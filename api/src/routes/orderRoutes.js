@@ -4,9 +4,12 @@ import { adapt } from '../utils/honoAdapter.js';
 import { validateRequest } from '../middlewares/validationMiddleware.js';
 import { checkoutSchema } from '../validators/orderValidator.js';
 import { turnstileGuard } from '../middlewares/turnstileMiddleware.js';
-import { attachCustomer } from '../middlewares/customerAuth.js';
+import { attachCustomer, requireCustomer } from '../middlewares/customerAuth.js';
 
 const router = new Hono();
+
+// Pesanan milik pelanggan yang log masuk (dashboard akaun)
+router.get('/me', requireCustomer, adapt(orderController.getMyOrders));
 
 // The checkout body is validated before it reaches the service; the adapter hands
 // the parsed (coerced) body to the controller instead of the raw JSON.

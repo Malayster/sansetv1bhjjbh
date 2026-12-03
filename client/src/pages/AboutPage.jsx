@@ -100,6 +100,32 @@ export function AboutPage() {
                         </div>
                     </div>
                 </div>
+
+                {/* Lawati Kilang — peta OSM Kuala Ketil */}
+                <div className="mt-12">
+                    <h2 className="text-xl font-black text-slate-900 mb-1">Lawati Kilang Kami</h2>
+                    <p className="text-xs text-slate-500 mb-4">Kedai kilang terbuka untuk pelanggan — lihat sendiri proses produksi kami di Kuala Ketil.</p>
+                    <div className="rounded-2xl overflow-hidden border border-slate-200">
+                        <iframe
+                            title="Peta kilang DIN'O EMPIRE — Kuala Ketil, Kedah"
+                            src="https://www.openstreetmap.org/export/embed.html?bbox=100.4700%2C5.6600%2C100.5300%2C5.7100&layer=mapnik&marker=5.6850%2C100.5000"
+                            style={{ width: '100%', height: 340, border: 0 }}
+                            loading="lazy"
+                            referrerPolicy="no-referrer-when-downgrade"
+                        />
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-3 mt-3">
+                        <p className="text-xs text-slate-500">Kawasan Perusahaan Kuala Ketil, 09300 Kuala Ketil, Kedah</p>
+                        <a
+                            href="https://www.google.com/maps/dir/?api=1&destination=5.6850%2C100.5000"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-900 transition"
+                        >
+                            Dapatkan Arah (Google Maps) →
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
     );

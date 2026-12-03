@@ -256,6 +256,17 @@ model LanggananItem {
 }
 
 // === Points / Loyalty ===
+model Wishlist {
+  id                String   @id @default(uuid())
+  eposta            String
+  urunId            String
+  olusturulmaTarihi DateTime @default(now())
+
+  @@unique([eposta, urunId])
+  @@index([eposta])
+  @@map("wishlist")
+}
+
 model Points {
   id          String   @id @default(uuid())
   eposta      String   @unique

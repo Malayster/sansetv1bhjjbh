@@ -18,8 +18,15 @@ export function Header() {
     const [searchQuery, setSearchQuery] = useState('');
     const [isNavSidebarOpen, setIsNavSidebarOpen] = useState(false);
     const [accountOpen, setAccountOpen] = useState(false);
+    const [isScrolled, setIsScrolled] = useState(false);
     const [categories, setCategories] = useState([]);
     const { data: session } = authClient.useSession();
+
+    useEffect(() => {
+        const onScroll = () => setIsScrolled(window.scrollY > 6);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => window.removeEventListener('scroll', onScroll);
+    }, []);
 
     useEffect(() => {
         let alive = true;
@@ -68,7 +75,7 @@ export function Header() {
     const isActive = (to) => location.pathname === to || (to !== '/' && location.pathname.startsWith(to + '/'));
 
     return (
-        <header>
+        <>
             {/* BANNER MOD CUTI */}
             {settings?.holidayMode?.active && (
                 <div style={{ background: 'var(--d-danger)', color: '#fff' }} className="text-[11px] sm:text-xs font-bold py-2 px-4 text-center truncate">
@@ -86,8 +93,8 @@ export function Header() {
                 </span>
             </div>
 
-            {/* BAR UTAMA */}
-            <div className="site-header">
+            {/* BAR UTAMA — elemen sticky sebenar (range penuh, bukan clamp dalam <header>) */}
+            <header className={`site-header ${isScrolled ? 'is-scrolled' : ''}`}>
                 <div className="container-x">
                     <div className="site-header__bar">
                         <button
@@ -206,13 +213,13 @@ export function Header() {
                         </div>
                     </div>
                 </div>
-            </div>
+            </header>
 
             <NavigationSidebar
                 isOpen={isNavSidebarOpen}
                 onClose={() => setIsNavSidebarOpen(false)}
                 categories={categories}
             />
-        </header>
+        </>
     );
 }

@@ -18,6 +18,8 @@ import seoRoutes from './routes/seoRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
 import metricsRoutes from './routes/metricsRoutes.js';
 import subscriptionRoutes from './routes/subscriptionRoutes.js';
+import accountRoutes from './routes/accountRoutes.js';
+import wishlistRoutes from './routes/wishlistRoutes.js';
 import pointsRoutes from './routes/pointsRoutes.js';
 import easyParcelCallback from './routes/easyParcelCallback.js';
 import enterpriseRoutes from './routes/enterpriseRoutes.js';
@@ -81,6 +83,8 @@ app.route('/api/v1/settings', settingsRoutes);
 app.route('/api/v1/feeds', feedRoutes);
 app.route('/api/v1/subscriptions', subscriptionRoutes);
 app.route('/api/v1/points', pointsRoutes);
+app.route('/api/v1/account', accountRoutes);
+app.route('/api/v1/wishlist', wishlistRoutes);
 app.get('/api/v1/cms', async (c) => {
     const data = await readCms(c.env.DB, { includePrivate: false }).catch(() => ({}));
     return c.json({ status: 'success', data });

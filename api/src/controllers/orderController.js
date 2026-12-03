@@ -25,6 +25,12 @@ export class OrderController {
         res.json(result);
     });
 
+    /** Senarai pesanan milik pelanggan yang log masuk (dashboard akaun). */
+    getMyOrders = asyncHandler(async (req, res, next) => {
+        const orders = await this.orderService.findOrdersByEmail(req.user.email);
+        res.json({ status: 'success', data: orders });
+    });
+
     /**
      * Provides order tracking using a secure token.
      *

@@ -27,6 +27,14 @@ export function createAuth(env) {
                 prompt: 'select_account',
             },
         },
+        user: {
+            additionalFields: {
+                phone: { type: 'string', required: false, defaultValue: null, input: true },
+                alamat: { type: 'string', required: false, defaultValue: null, input: true },
+                rujukanKod: { type: 'string', required: false, defaultValue: null, input: false },
+                dirujukOleh: { type: 'string', required: false, defaultValue: null, input: false },
+            },
+        },
         trustedOrigins,
         advanced: {
             ipAddress: { ipAddressHeaders: ['cf-connecting-ip'] },

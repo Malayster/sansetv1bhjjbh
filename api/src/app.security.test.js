@@ -272,6 +272,33 @@ describe('integration keys endpoints locked', () => {
     });
 });
 
+describe('customer dashboard endpoints locked', () => {
+    it('GET /orders/me requires customer session', async () => {
+        expect((await call('/api/v1/orders/me')).status).toBe(401);
+    });
+
+    it('GET /account/overview requires customer session', async () => {
+        expect((await call('/api/v1/account/overview')).status).toBe(401);
+    });
+
+    it('GET /account/referral requires customer session', async () => {
+        expect((await call('/api/v1/account/referral')).status).toBe(401);
+    });
+
+    it('POST /account/referral/claim requires session and valid code', async () => {
+        const res = await call('/api/v1/account/referral/claim', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ kod: 'ABC123' })
+        });
+        expect(res.status).toBe(401);
+    });
+
+    it('GET /wishlist requires customer session', async () => {
+        expect((await call('/api/v1/wishlist')).status).toBe(401);
+    });
+});
+
 describe('admin dev bypass removed', () => {
     it('NODE_ENV=development no longer bypasses admin authentication', async () => {
         const res = await call('/api/v1/admin/orders', {}, { ...baseEnv, NODE_ENV: 'development' });

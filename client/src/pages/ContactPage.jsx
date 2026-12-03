@@ -171,23 +171,33 @@ export function ContactPage() {
                     </div>
                 </div>
 
-                {/* Lokasi & Peta — OpenStreetMap */}
+                {/* Lokasi & Peta — OpenStreetMap (Kuala Ketil, Kedah) */}
                 <div className="mt-10">
                     <h2 className="text-xl font-black text-slate-900 mb-1">Lokasi Kami</h2>
                     <p className="text-xs text-slate-500 mb-4">Datang terus ke kilang kami di Kuala Ketil, Kedah.</p>
                     <div className="rounded-2xl overflow-hidden border border-slate-200">
                         <iframe
                             title="Peta lokasi DIN'O EMPIRE — Kuala Ketil, Kedah"
-                            src="https://www.openstreetmap.org/export/embed.html?bbox=101.8250%2C5.9800%2C101.8650%2C6.0200&layer=mapnik&marker=5.9965%2C101.8450"
-                            style={{ width: '100%', height: 360, border: 0 }}
+                            src="https://www.openstreetmap.org/export/embed.html?bbox=100.4700%2C5.6600%2C100.5300%2C5.7100&layer=mapnik&marker=5.6850%2C100.5000"
+                            style={{ width: '100%', height: 380, border: 0 }}
                             loading="lazy"
                             referrerPolicy="no-referrer-when-downgrade"
                         />
                     </div>
-                    <p className="text-xs text-slate-400 mt-2">
-                        <MapPin size={12} className="inline mr-1 text-emerald-400" />
-                        Kawasan Perusahaan Kuala Ketil, 09300 Kuala Ketil, Kedah
-                    </p>
+                    <div className="flex flex-wrap items-center justify-between gap-3 mt-3">
+                        <p className="text-xs text-slate-500">
+                            <MapPin size={12} className="inline mr-1 text-emerald-500" />
+                            Kawasan Perusahaan Kuala Ketil, 09300 Kuala Ketil, Kedah
+                        </p>
+                        <a
+                            href="https://www.google.com/maps/dir/?api=1&destination=5.6850%2C100.5000"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-900 transition"
+                        >
+                            Dapatkan Arah (Google Maps) →
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
