@@ -111,7 +111,7 @@ Sistem login baru (pelanggan + admin) **belum boleh digunakan** sehingga ini sia
   Jika gagal → beritahu saya, saya longgarkan fallback.
 - [ ] **D6. Deploy storefront:** `cd client && npm run build && npx wrangler deploy`
 - [ ] **D7. Deploy admin:** `cd admin && npm run deploy`
-- [ ] **D8. Uji login produksi:** `https://dinoempire.my/log-masuk` dan `https://admin.dinoempire.my/login` (Google) — di **Chrome DAN Safari**; pastikan sesi juga kelihatan di admin (cookie `.dinoempire.my`).
+- [ ] **D8. Uji login produksi:** buka `https://dinoempire.my/?login=1` (atau ikon akaun di mana-mana halaman) → Google → kembali log masuk. **Semua login kini melalui modal di frontend utama — `/log-masuk` & halaman login admin berdiri sendiri telah dibuang.** Untuk admin: log masuk dulu di dinoempire.my, kemudian buka `admin.dinoempire.my` (cookie dikongsi `.dinoempire.my`). ⚠️ Selagi aplikasi **Cloudflare Access** masih aktif pada admin.dinoempire.my, ia akan minta login Access dahulu — untuk 100% login dari frontend, buang aplikasi Access admin di Zero Trust dashboard (langkah E3).
 - [ ] **D9. Uji auto-claim:** log masuk dengan email Google yang sama dengan pelanggan lama → langganan + points mesti muncul.
 - [ ] **D10. Push commit `7c530e0` ke GitHub** (setelah anda selesa — saya boleh buat bila anda kata "push").
 - [ ] **D11. Key-in kunci di dashboard:** selepas login admin → tab **Integrasi** → masukkan ToyyibPay User Secret Key + Category Code → **Uji Sambungan** → OK; sama untuk EasyParcel (Client ID/Secret + "Sambung EasyParcel"). Ini menggantikan keperluan CLI untuk rotate kunci pada masa depan.

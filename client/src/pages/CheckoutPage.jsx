@@ -711,7 +711,7 @@ export function CheckoutPage() {
                             />
                             {!session && (
                                 <p className="text-[11px] text-slate-500 mb-4">
-                                    <a href="/log-masuk?redirect=/checkout" className="text-emerald-500 font-bold hover:underline">Log masuk</a> untuk guna points ganjaran anda.
+                                    <a href="/?login=1&redirect=/checkout" className="text-emerald-500 font-bold hover:underline">Log masuk</a> untuk guna points ganjaran anda.
                                 </p>
                             )}
 

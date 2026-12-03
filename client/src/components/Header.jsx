@@ -193,7 +193,7 @@ export function Header() {
                                 )}
                             </div>
                         ) : (
-                            <Link to="/log-masuk" className="kk2-iconbtn hidden md:flex" title="Log Masuk">
+                            <Link to="/?login=1&redirect=/langganan" className="kk2-iconbtn hidden md:flex" title="Log Masuk">
                                 <User size={20} />
                             </Link>
                         )}

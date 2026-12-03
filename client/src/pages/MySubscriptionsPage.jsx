@@ -124,7 +124,7 @@ export function MySubscriptionsPage() {
               Langganan dan points ganjaran anda dipautkan automatik kepada e-mel akaun Google anda.
             </p>
             <Link
-              to="/log-masuk?redirect=/langganan"
+              to="/?login=1&redirect=/langganan"
               className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-black font-black uppercase font-mono tracking-wider px-8 py-3.5 rounded-xl transition shadow-[0_0_15px_rgba(16,185,129,0.35)]"
             >
               <LogIn size={16} /> Log Masuk
@@ -147,7 +147,7 @@ export function MySubscriptionsPage() {
         {isLegacy && (
           <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs mb-6 font-mono flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <span>Mod lama (e-mel + token). Log masuk untuk akses penuh akaun anda.</span>
-            <Link to="/log-masuk?redirect=/langganan" className="font-bold underline whitespace-nowrap">Log masuk sekarang</Link>
+            <Link to="/?login=1&redirect=/langganan" className="font-bold underline whitespace-nowrap">Log masuk sekarang</Link>
           </div>
         )}
 

@@ -39,7 +39,7 @@ export function BoxBuilderPage() {
 
   const openSubscribe = () => {
     if (!session) {
-      navigate('/log-masuk?redirect=/bina-box');
+      navigate('/?login=1&redirect=/bina-box');
       return;
     }
     setShowSubForm(true);

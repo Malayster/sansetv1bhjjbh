@@ -85,6 +85,18 @@ import ImageUploader from '../../components/common/ImageUploader';
 
 export function AdminDashboardPage() {
     const navigate = useNavigate();
+
+    // Semua login melalui modal di frontend utama (dinoempire.my) — tiada halaman login admin sendiri.
+    const goMainLogin = (error) => {
+        const host = typeof window !== 'undefined' ? window.location.hostname : '';
+        const isLocal = host === 'localhost' || host === '127.0.0.1';
+        const suffix = error ? `&error=${encodeURIComponent(error)}` : '';
+        if (isLocal) {
+            navigate(`/?login=1&redirect=${encodeURIComponent('/admin')}${suffix}`, { replace: true });
+        } else {
+            window.location.assign(`https://dinoempire.my/?login=1&redirect=${encodeURIComponent('https://admin.dinoempire.my/')}${suffix}`);
+        }
+    };
     const [activeTab, setActiveTab] = useState('dashboard');
     const [notification, setNotification] = useState('');
     const [isLoadingData, setIsLoadingData] = useState(true);
@@ -114,11 +126,11 @@ export function AdminDashboardPage() {
                 }
             } catch (err) {
                 if (err?.response?.status === 403) {
-                    navigate('/login?error=forbidden', { replace: true });
+                    goMainLogin('forbidden');
                     return;
                 }
             }
-            navigate('/login', { replace: true });
+            goMainLogin();
         };
 
         checkAuth();
@@ -359,7 +371,7 @@ export function AdminDashboardPage() {
             // abaikan
         }
 
-        navigate('/login', { replace: true });
+        goMainLogin();
     };
 
     // Keadaan Modal Tambah / Sunting Produk

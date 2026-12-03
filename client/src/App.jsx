@@ -16,7 +16,7 @@ import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { ScrollToTop } from './components/ScrollToTop';
 import ErrorBoundary from './components/ErrorBoundary';
-import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation, useSearchParams, Navigate } from 'react-router-dom';
 import { useEffect } from 'react';
 import { HelmetProvider } from 'react-helmet-async';
 import { SettingsProvider, useSettings } from './context/SettingsContext';
@@ -24,9 +24,8 @@ import { SettingsProvider, useSettings } from './context/SettingsContext';
 import { Shop } from './pages/Shop';
 import { BoxBuilderPage } from './pages/BoxBuilderPage';
 import { MySubscriptionsPage } from './pages/MySubscriptionsPage';
-import { LoginPage } from './pages/LoginPage';
 import { WhatsAppButton } from './components/WhatsAppButton';
-import { AdminLoginPage } from './pages/admin/AdminLoginPage';
+import { LoginModal } from './components/LoginModal';
 import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
 import { TikTokBioPage } from './pages/TikTokBioPage';
 
@@ -47,6 +46,26 @@ function AdminExternalRedirect() {
             </div>
         </div>
     );
+}
+
+/** Semua login melalui modal di frontend utama — laluan lama dipetakan semula. */
+function LoginRedirect() {
+    const [params] = useSearchParams();
+    const q = new URLSearchParams(params);
+    q.set('login', '1');
+    if (!q.get('redirect')) q.set('redirect', isLocalhost ? '/admin' : '/langganan');
+    return <Navigate to={`/?${q.toString()}`} replace />;
+}
+
+function AdminToMainLogin() {
+    useEffect(() => {
+        const [params] = [new URLSearchParams(window.location.search)];
+        const err = params.get('error') ? `&error=${encodeURIComponent(params.get('error'))}` : '';
+        window.location.replace(
+            `https://dinoempire.my/?login=1&redirect=${encodeURIComponent('https://admin.dinoempire.my/')}${err}`
+        );
+    }, []);
+    return null;
 }
 
 function AppLayout() {
@@ -76,8 +95,8 @@ function AppLayout() {
             >
                 <main className="flex-1 min-h-0">
                     <Routes>
-                        <Route path="/login" element={<AdminLoginPage />} />
-                        <Route path="/admin/login" element={<AdminLoginPage />} />
+                        <Route path="/login" element={<AdminToMainLogin />} />
+                        <Route path="/admin/login" element={<AdminToMainLogin />} />
                         <Route path="/" element={<AdminDashboardPage />} />
                         <Route path="/admin" element={<AdminDashboardPage />} />
                         <Route path="/admin/*" element={<AdminDashboardPage />} />
@@ -123,7 +142,7 @@ function AppLayout() {
                     <Route path="/kedai" element={<Shop />} />
                     <Route path="/bina-box" element={<BoxBuilderPage />} />
                     <Route path="/langganan" element={<MySubscriptionsPage />} />
-                    <Route path="/log-masuk" element={<LoginPage />} />
+                    <Route path="/log-masuk" element={<LoginRedirect />} />
                     <Route path="/produk/:slug" element={<ProductDetailPage />} />
                     <Route path="/product/:id" element={<ProductDetailPage />} />
                     <Route path="/checkout" element={<CheckoutPage />} />
@@ -135,8 +154,8 @@ function AppLayout() {
                     <Route path="/soalan-lazim" element={<FAQPage />} />
                     <Route path="/tentang" element={<AboutPage />} />
 
-                    <Route path="/login" element={isLocalhost ? <AdminLoginPage /> : <AdminExternalRedirect />} />
-                    <Route path="/admin/login" element={isLocalhost ? <AdminLoginPage /> : <AdminExternalRedirect />} />
+                    <Route path="/login" element={<LoginRedirect />} />
+                    <Route path="/admin/login" element={isLocalhost ? <LoginRedirect /> : <AdminExternalRedirect />} />
                     <Route path="/admin" element={isLocalhost ? <AdminDashboardPage /> : <AdminExternalRedirect />} />
                     <Route path="/admin/*" element={isLocalhost ? <AdminDashboardPage /> : <AdminExternalRedirect />} />
 
@@ -163,6 +182,7 @@ function AppLayout() {
             </main>
             {!isCustomLayout && <Footer />}
             <CartSidebar />
+            <LoginModal />
             {!isCustomLayout && <WhatsAppButton />}
         </div>
     );
