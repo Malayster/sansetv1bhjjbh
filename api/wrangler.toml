@@ -45,15 +45,16 @@ migrations_dir = "migrations"
 binding = "IMAGES_BUCKET"
 bucket_name = "dino-empire-assets"
 
-[[ratelimits]]
-name = "API_RATE_LIMITER"
-namespace_id = "dinoapi01"
-simple = { limit = 300, period = 60 }
-
-[[ratelimits]]
-name = "SENSITIVE_RATE_LIMITER"
-namespace_id = "dinoap002"
-simple = { limit = 30, period = 60 }
+# TODO(keselamatan): binding [[ratelimits]] ditolak Cloudflare (error 10021) —
+# semak plan Workers / sokongan API sebelum aktifkan:
+# [[ratelimits]]
+# name = "API_RATE_LIMITER"
+# namespace_id = "dinoapii"
+# simple = { limit = 300, period = 60 }
+# [[ratelimits]]
+# name = "SENSITIVE_RATE_LIMITER"
+# namespace_id = "dinoapis"
+# simple = { limit = 30, period = 60 }
 
 [[send_email]]
 name = "EMAIL"

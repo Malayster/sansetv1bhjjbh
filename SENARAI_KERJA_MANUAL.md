@@ -1,23 +1,24 @@
 # SENARAI KERJA MANUAL — DIN'O EMPIRE
-**Dicipta:** 2026-12-03 · **Rujukan kod:** commit `7c530e0` + `276cec4` + `39cb023` (belum di-push/di-deploy)
+**Dicipta:** 2026-12-03 · **Status:** code fixes DIPUSH & DEPLOYED to production 2026-12-03 ~12:05 UTC
 
-## ⚡ STATUS SEMASA (disemak automasi 2026-12-03)
+## ⚡ STATUS SEMASA (dikemas kini 2026-12-03 ~12:05 UTC — DEPLOY SELESAI)
 
 | Semakan | Keputusan |
 |---|---|
-| **Login PIN admin** | ✅ **DIBUANG DARI PRODUKSI (13:41 UTC)** — migration 0017+0018 remote applied (adminPin=NULL, jadual auth wujud), `ADMIN_SESSION_SECRET` dipadam. Disahkan: `dino1234` → 401, send-otp → 503. Admin masuk melalui **Cloudflare Access** (TEAM_DOMAIN/POLICY_AUD masih aktif) sampai Google OAuth siap |
-| Repo GitHub | **AWAM** (`Malayster/sansetv1bhjjbh`, isPrivate:false) |
-| XSS EasyParcel callback | 🔴 Masih reflect input mentah di api.dinoempire.my (patch ada dalam commit — **perlu deploy kod**) |
-| Enterprise simulate-order | 🔴 Masih tulis tanpa auth (200) — *probe audit menambah 1 baris noise `AUDIT-CHECK-NOISE`, perlu dipadam semasa deploy* |
-| Points balance tanpa login | 🔴 Masih terbuka (kod lama deployed) |
-| Migration D1 remote | ✅ 0016 ditanda (drift), 0017 & 0018 applied |
-| Secrets produksi | `TOYYIBPAY_USER_SECRET_KEY`, `EASYPARCEL_*`, `TEAM_DOMAIN`, `POLICY_AUD` ada; `ADMIN_SESSION_SECRET` dipadam; **BETTER_AUTH_SECRET / GOOGLE_CLIENT_* belum** |
-| Push git | ⏳ 4 commit ahead dari origin/main, belum dipush |
+| **Deploy produksi** | ✅ API (version `cb9a6bba`) + client + admin selesai. **Disahkan LIVE:** XSS callback di-escape ✓ simulate-order/logs 401 ✓ points balance 401 ✓ PIN login 401 mati ✓ `/api/auth/ok` 200 ✓ `/log-masuk` + butang Google dalam bundle ✓ |
+| Login admin sekarang | ✅ Cloudflare Access (gerbang asal, tidak terjejas). Tab `/login` Google sedia berfungsi sebaik `GOOGLE_CLIENT_ID/SECRET` diset — **tanpa perlu deploy baru** |
+| ⚠️ Drift kritikal ditemui+dibaiki | `langganan_items` + lajur `nota`/`guncellenmeTarihi` TIADA di DB remote → **ciri langganan senyap 500 di produksi selama ini** (0 baris langganan pernah berjaya). Migration `0019`+`0020` applied remote; `/subscriptions/me` kini 200 ✓ |
+| `[[ratelimits]]` | ⚠️ Cloudflare menolak binding (error 10021, format sudah sah) — dijadikan TODO dalam `api/wrangler.toml`. Semak: plan Workers Free hadapi rate-limit binding? Aktifkan via dashboard/plan kemudian |
+| Repo GitHub | Masih **AWAM** — sejarah git masih mengandungi kunci ToyyibPay/EasyParcel lama |
+| **Rotate ToyyibPay** | 🔴 SATU-SATUNYA kunci sah yang masih terdedah. Hanya 2 nilai perlu diurus (disahkan pengguna): User Secret Key + Category Code — key-in di **dashboard → tab Integrasi** (selepas OAuth) atau CLI sekarang |
+| Kesan deployment diketahui | Cipta langganan baru perlukan login Google (seksyen C dulu). Checkout/jejak/kedai: normal. ⚠️ WAJIB uji: 1 pesanan sebenar FPX + semak `[Payment]` log — semakan jumlah baru kini dikuatkuasakan |
+| Push git | ✅ `1ef245b..7cd4b8d` dipush; commit drift-fix menyusul |
+| `AUDIT-CHECK-NOISE` | Padam baris probe dari `admin_audit_log`/`admin_notifications` remote (boleh saya buat bila anda kata ya) |
 
 ## 🚀 JEJAK PEMITIGAN (status dikemas kini 2026-12-03)
 
 1. ⏳ **Rotate ToyyibPay** di toyyibpay.com (±5 min, anda) — satu-satunya kunci yang masih sah & terdedah. Selepas itu: `! cd api && npx wrangler secret put TOYYIBPAY_USER_SECRET_KEY` (paste kunci baru) ATAP bila ciri Integrasi sudah live: dashboard → tab Integrasi.
-2. ✅ SEPARUH — migration remote + secret padam sudah (PIN/OTP mati). **Baki: deploy kod worker** untuk menutup XSS/enterprise/points (cakap "go" untuk saya push+deploy API; admin tidak terjejas kerana Cloudflare Access masih jadi gerbang).
+2. ✅ SELESAI 2026-12-03 — migration remote, secret dipadam, dan **semua kod patched sudah di-deploy** (API+client+admin). Lubang XSS/enterprise/points/PIN disahkan tertutup live.
 3. **Semak log/admin audit produksi** — sebelum hari ini sesiapa dengan `dino1234` boleh masuk; cari aktiviti pelik (pesanan berubah status, perubahan tetapan). Padam baris noise `AUDIT-CHECK-NOISE` hasil probe audit.
 4. Siapkan seksyen C (Google OAuth) → set `BETTER_AUTH_SECRET` + `GOOGLE_CLIENT_ID` + `GOOGLE_CLIENT_SECRET` → deploy API+client+admin → login Google hidup, Access boleh dibuang jika anda mahu.
 
