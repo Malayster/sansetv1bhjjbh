@@ -1,8 +1,12 @@
 import { Hono } from 'hono';
 import crypto from 'crypto';
 import { adminAuth } from '../middlewares/adminAuth.js';
+import { config } from '../config.js';
 
 const router = new Hono();
+
+const epClientId = (c) => c.env.EASYPARCEL_CLIENT_ID || config.easyparcelClientId || '';
+const epClientSecret = (c) => c.env.EASYPARCEL_CLIENT_SECRET || config.easyparcelClientSecret || '';
 
 const escapeHtml = (s) => String(s ?? '')
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -21,7 +25,7 @@ async function getKv(db, key) {
 
 // Mula aliran OAuth — HANYA pentadbir. state disimpan pelayan untuk disahkan pada callback.
 router.get('/connect', adminAuth, (c) => {
-    const clientId = c.env.EASYPARCEL_CLIENT_ID || '';
+    const clientId = epClientId(c);
     if (!clientId) {
         return c.html(page('EasyParcel belum dikonfigurasi', '#ef4444',
             '<p style="color:#aaa">Set EASYPARCEL_CLIENT_ID / EASYPARCEL_CLIENT_SECRET sebagai secret terlebih dahulu.</p>'), 503);
@@ -68,8 +72,8 @@ router.get('/callback', async (c) => {
             '<p style="color:#aaa">Tiada state OAuth dikesan. Mulakan sambungan dari panel pentadbir.</p>'), 403);
     }
 
-    const clientId = c.env.EASYPARCEL_CLIENT_ID || '';
-    const clientSecret = c.env.EASYPARCEL_CLIENT_SECRET || '';
+    const clientId = epClientId(c);
+    const clientSecret = epClientSecret(c);
     const redirectUri = c.env.EASYPARCEL_REDIRECT_URI || `https://www.dinoempire.my/api/v1/easyparcel/callback`;
 
     const basic = btoa(`${clientId}:${clientSecret}`);

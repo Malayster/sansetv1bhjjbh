@@ -205,6 +205,7 @@ model SistemAyarlari {
   faviconUrl            String?
   adminPin              String?
   adminEmail            String?  @default("dinoempireenterprise@gmail.com")
+  kunciIntegrasi        String?  @map("kunci_integrasi")
   posKedah              Float?   @default(6.00)
   posSemenanjung        Float?   @default(8.00)
   posBorneo             Float?   @default(15.00)

@@ -16,6 +16,11 @@ import {
 import { ShippingController } from '../controllers/shippingController.js';
 import { EasyParcelService } from '../services/easyParcelService.js';
 import { SubscriptionController } from '../controllers/subscriptionController.js';
+import { logAudit } from '../controllers/auditController.js';
+import {
+    readIntegrations, writeIntegrations, mask, invalidateIntegrationCache,
+    testToyyibpay, testEasyParcel
+} from '../services/integrationService.js';
 import { readCms, writeCms } from '../services/cmsService.js';
 import { getPrisma } from '../prisma.js';
 
@@ -414,6 +419,139 @@ const subscriptionCtrl = (c) => new SubscriptionController(getPrisma(c.env));
 router.get('/subscriptions', requirePermission('subscriptions'), (c) => adapt(subscriptionCtrl(c).adminList)(c));
 router.post('/subscriptions/:id/skip', requirePermission('subscriptions', 'write'), (c) => adapt(subscriptionCtrl(c).adminSkip)(c));
 router.post('/subscriptions/:id/cancel', requirePermission('subscriptions', 'write'), (c) => adapt(subscriptionCtrl(c).adminCancel)(c));
+
+// ── Kunci integrasi (ToyyibPay / EasyParcel) — superadmin sahaja, bacaan termask ──
+const INTEG_UNAVAILABLE = { status: 'error', errorMessage: 'BETTER_AUTH_SECRET belum diset — kunci integrasi memerlukan auth asas.' };
+
+function sourceFor(dbVal, envVal) {
+    if (dbVal) return 'db';
+    if (envVal) return 'env';
+    return 'tiada';
+}
+
+router.get('/integrations', requirePermission('settings'), async (c) => {
+    const db = await readIntegrations(c.env).catch(() => null);
+    const epRow = await c.env.DB.prepare(`SELECT kargo_ayarlari FROM sistem_ayarlari WHERE id = 'global-settings'`).first().catch(() => null);
+    let oauthConnected = false;
+    try {
+        oauthConnected = !!(epRow?.kargo_ayarlari && JSON.parse(epRow.kargo_ayarlari)?.easyparcel?.refresh_token);
+    } catch { /* kosong */ }
+
+    return c.json({
+        status: 'success',
+        data: {
+            toyyibpay: {
+                userSecretKeyMask: mask(db?.toyyibpay?.userSecretKey || c.env.TOYYIBPAY_USER_SECRET_KEY),
+                categoryCode: db?.toyyibpay?.categoryCode || c.env.TOYYIBPAY_CATEGORY_CODE || '',
+                baseUrl: db?.toyyibpay?.baseUrl || c.env.TOYYIBPAY_BASE_URL || 'https://toyyibpay.com',
+                source: sourceFor(db?.toyyibpay?.userSecretKey, c.env.TOYYIBPAY_USER_SECRET_KEY),
+                updatedAt: db?.updatedAt || null
+            },
+            easyparcel: {
+                clientIdMask: mask(db?.easyparcel?.clientId || c.env.EASYPARCEL_CLIENT_ID),
+                clientSecretMask: mask(db?.easyparcel?.clientSecret || c.env.EASYPARCEL_CLIENT_SECRET),
+                oauthConnected,
+                source: sourceFor(db?.easyparcel?.clientSecret, c.env.EASYPARCEL_CLIENT_SECRET),
+                updatedAt: db?.updatedAt || null
+            }
+        }
+    });
+});
+
+router.put('/integrations/toyyibpay', requirePermission('settings', 'write'), async (c) => {
+    if (!c.env.BETTER_AUTH_SECRET) return c.json(INTEG_UNAVAILABLE, 503);
+    const body = await readBody(c);
+    const existing = (await readIntegrations(c.env)) || {};
+    const next = { ...existing, toyyibpay: { ...(existing.toyyibpay || {}) } };
+
+    const key = (body.userSecretKey || '').trim();
+    if (key) {
+        if (!/^[A-Za-z0-9-]{10,64}$/.test(key)) {
+            return c.json({ status: 'error', errorMessage: 'Format User Secret Key tidak sah (UUID-like, tanpa ruang).' }, 400);
+        }
+        next.toyyibpay.userSecretKey = key;
+    }
+    if (body.categoryCode !== undefined) {
+        const code = String(body.categoryCode).trim();
+        if (code && !/^[A-Za-z0-9]{1,32}$/.test(code)) {
+            return c.json({ status: 'error', errorMessage: 'Category Code hanya alfanumerik (maks 32).' }, 400);
+        }
+        next.toyyibpay.categoryCode = code;
+    }
+    if (body.baseUrl !== undefined) {
+        const url = String(body.baseUrl).trim();
+        if (url && !/^https:\/\/[A-Za-z0-9.-]+$/.test(url)) {
+            return c.json({ status: 'error', errorMessage: 'Base URL mesti https:// tanpa laluan.' }, 400);
+        }
+        next.toyyibpay.baseUrl = url;
+    }
+
+    await writeIntegrations(c.env, next);
+    await logAudit(getPrisma(c.env), {
+        adminEmail: c.get('adminUser')?.email,
+        tindakan: 'INTEGRASI_TOYYIBPAY_DIKEMAS_KINI',
+        sumber: 'integrations',
+        sumberId: 'toyyibpay',
+        dataBaru: { userSecretKey: key ? mask(key) : '(kekal)', categoryCode: next.toyyibpay.categoryCode || '' }
+    }).catch(() => {});
+    return c.json({ status: 'success', message: 'Kunci ToyyibPay disimpan (terenkripsi). Berkuat ≤60 saat.' });
+});
+
+router.put('/integrations/easyparcel', requirePermission('settings', 'write'), async (c) => {
+    if (!c.env.BETTER_AUTH_SECRET) return c.json(INTEG_UNAVAILABLE, 503);
+    const body = await readBody(c);
+    const existing = (await readIntegrations(c.env)) || {};
+    const next = { ...existing, easyparcel: { ...(existing.easyparcel || {}) } };
+
+    const id = (body.clientId || '').trim();
+    const secret = (body.clientSecret || '').trim();
+    if (id && !/^[A-Za-z0-9-]{6,64}$/.test(id)) {
+        return c.json({ status: 'error', errorMessage: 'Format Client ID tidak sah.' }, 400);
+    }
+    if (secret && !/^[A-Za-z0-9-]{10,128}$/.test(secret)) {
+        return c.json({ status: 'error', errorMessage: 'Format Client Secret tidak sah.' }, 400);
+    }
+    if (id) next.easyparcel.clientId = id;
+    if (secret) next.easyparcel.clientSecret = secret;
+
+    await writeIntegrations(c.env, next);
+    await logAudit(getPrisma(c.env), {
+        adminEmail: c.get('adminUser')?.email,
+        tindakan: 'INTEGRASI_EASYPARCEL_DIKEMAS_KINI',
+        sumber: 'integrations',
+        sumberId: 'easyparcel',
+        dataBaru: { clientId: id ? mask(id) : '(kekal)', clientSecret: secret ? mask(secret) : '(kekal)' }
+    }).catch(() => {});
+    return c.json({ status: 'success', message: 'Kunci EasyParcel disimpan (terenkripsi). Berkuat ≤60 saat.' });
+});
+
+router.post('/integrations/test/:provider', requirePermission('settings', 'write'), async (c) => {
+    const provider = c.req.param('provider');
+    invalidateIntegrationCache();
+    let result;
+    if (provider === 'toyyibpay') result = await testToyyibpay(c.env);
+    else if (provider === 'easyparcel') result = await testEasyParcel(c.env);
+    else return c.json({ status: 'error', errorMessage: 'Penyedia tidak dikenali.' }, 400);
+    return c.json({ status: 'success', ...result });
+});
+
+router.delete('/integrations/:provider', requirePermission('settings', 'write'), async (c) => {
+    if (!c.env.BETTER_AUTH_SECRET) return c.json(INTEG_UNAVAILABLE, 503);
+    const provider = c.req.param('provider');
+    if (!['toyyibpay', 'easyparcel'].includes(provider)) {
+        return c.json({ status: 'error', errorMessage: 'Penyedia tidak dikenali.' }, 400);
+    }
+    const existing = (await readIntegrations(c.env)) || {};
+    delete existing[provider];
+    await writeIntegrations(c.env, existing);
+    await logAudit(getPrisma(c.env), {
+        adminEmail: c.get('adminUser')?.email,
+        tindakan: 'INTEGRASI_DIBUANG',
+        sumber: 'integrations',
+        sumberId: provider
+    }).catch(() => {});
+    return c.json({ status: 'success', message: `Kunci ${provider} dari dashboard dibuang (fallback ke env jika ada).` });
+});
 
 router.post('/shipping/quotations', requirePermission('orders', 'write'), async (c) => {
   const ctrl = new ShippingController(c.env);

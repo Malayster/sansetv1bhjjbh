@@ -69,6 +69,13 @@ cd api && npx wrangler d1 migrations apply dino-empire-db --remote
 - Dev lokal: isi `api/.dev.vars` (lihat `.dev.vars.example`) — `BETTER_AUTH_URL=http://localhost:8787`, `COOKIE_DOMAIN=""`. `DEV_AUTH_BYPASS=local-dev-only` untuk bypass admin semasa dev.
 - Pelanggan: `/log-masuk` (storefront), portal `/langganan` berasaskan sesi; langganan & points lama auto-claim ikut email Google yang sama.
 
+## Kunci Integrasi (Dashboard Admin)
+
+- ToyyibPay & EasyParcel boleh diset sendiri oleh superadmin di **tab Integrasi** (`/api/v1/admin/integrations/*`).
+- Simpanan: `sistem_ayarlari.kunci_integrasi` — JSON AES-256-GCM, kunci derivasi PBKDF2 daripada `BETTER_AUTH_SECRET`. Kedahuluan: DB override > env fallback (cache ~60s).
+- **JANGAN** paparkan/log nilai penuh di mana-mana (API hanya pulang mask `••••xxxx`; `logAudit` wajib mask).
+- Jangan tambah `kunci_integrasi`/`kunciIntegrasi` ke `getPublicSettings` atau mana-mana response awam.
+
 ## Perintah Berguna
 
 ```bash

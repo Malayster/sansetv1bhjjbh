@@ -256,6 +256,22 @@ describe('admin role allowlist', () => {
     });
 });
 
+describe('integration keys endpoints locked', () => {
+    it('GET /admin/integrations requires admin session', async () => {
+        const res = await call('/api/v1/admin/integrations');
+        expect([401, 503]).toContain(res.status);
+    });
+
+    it('PUT /admin/integrations/toyyibpay requires admin session', async () => {
+        const res = await call('/api/v1/admin/integrations/toyyibpay', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ userSecretKey: 'abc' })
+        });
+        expect([401, 503]).toContain(res.status);
+    });
+});
+
 describe('admin dev bypass removed', () => {
     it('NODE_ENV=development no longer bypasses admin authentication', async () => {
         const res = await call('/api/v1/admin/orders', {}, { ...baseEnv, NODE_ENV: 'development' });

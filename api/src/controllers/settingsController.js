@@ -8,7 +8,7 @@ export class SettingsController {
     getSettings = asyncHandler(async (req, res, next) => {
         const settings = await this.settingsService.getSettings();
         if (!settings) return res.json({ status: 'success', data: {} });
-        const { adminPin, ...safe } = settings;
+        const { adminPin, kunciIntegrasi: _ki1, kunci_integrasi: _ki1b, ...safe } = settings;
         res.json({ status: 'success', data: safe });
     });
 
@@ -17,7 +17,7 @@ export class SettingsController {
         if (!settings) {
             return res.json({ status: 'success', data: {} });
         }
-        const { googleMerchantToken, adminPin, adminEmail, ...publicSettings } = settings;
+        const { googleMerchantToken, adminPin, adminEmail, kunciIntegrasi: _ki2, kunci_integrasi: _ki2b, ...publicSettings } = settings;
         res.json({ status: 'success', data: publicSettings });
     });
 
@@ -70,7 +70,7 @@ export class SettingsController {
         if (body.installPrompt !== undefined) data.installPrompt = body.installPrompt ? 1 : 0;
 
         const saved = await this.settingsService.updateSettings(data);
-        const { adminPin, ...settings } = saved || {};
+        const { adminPin, kunciIntegrasi: _ki3, kunci_integrasi: _ki3b, ...settings } = saved || {};
         res.json({ status: 'success', data: settings });
     });
 }

@@ -24,6 +24,7 @@ import enterpriseRoutes from './routes/enterpriseRoutes.js';
 import { feedController } from './container.js';
 import { adapt } from './utils/honoAdapter.js';
 import { createAuth } from './auth.js';
+import { applyOverrides } from './services/integrationService.js';
 import { processDueSubscriptions } from './services/subscriptionBillingService.js';
 import { readCms } from './services/cmsService.js';
 
@@ -51,6 +52,16 @@ for (const path of ['/api/v1/orders/*', '/api/v1/payment/*', '/api/v1/returns/*'
 app.use('*', async (c, next) => {
     initConfig(c.env);
     getPrisma(c.env);
+    await next();
+});
+
+// Kunci integrasi dari dashboard (DB) mengatasi env secrets; cache ~60s.
+app.use('/api/*', async (c, next) => {
+    try {
+        await applyOverrides(c.env);
+    } catch (e) {
+        console.warn('[Integration] applyOverrides dilangkau:', e.message);
+    }
     await next();
 });
 

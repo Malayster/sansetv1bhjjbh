@@ -57,7 +57,8 @@ import {
     MapPin,
     MessageSquare,
     Bell,
-    Repeat
+    Repeat,
+    Plug
 } from 'lucide-react';
 import SEO from '../../components/SEO';
 import api from '../../lib/axios';
@@ -79,6 +80,7 @@ import { ElderlyUserGuideModal } from '../../components/admin/ElderlyUserGuideMo
 import { GuideImagesTab } from '../../components/admin/GuideImagesTab';
 import { HomepageV2Tab } from '../../components/admin/HomepageV2Tab';
 import { SubscriptionsTab } from '../../components/admin/SubscriptionsTab';
+import { IntegrationsTab } from '../../components/admin/IntegrationsTab';
 import ImageUploader from '../../components/common/ImageUploader';
 
 export function AdminDashboardPage() {
@@ -89,6 +91,7 @@ export function AdminDashboardPage() {
     const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
     const [isGuideModalOpen, setIsGuideModalOpen] = useState(false);
     const [isAuthVerified, setIsAuthVerified] = useState(false);
+    const [adminRole, setAdminRole] = useState('superadmin');
 
     // Pengendali pemilihan tab dengan Auto-Hide untuk mobile drawer
     const handleSelectTab = (tabId) => {
@@ -103,7 +106,10 @@ export function AdminDashboardPage() {
             try {
                 const res = await api.get('/api/v1/admin/me');
                 if (res?.data?.status === 'success') {
-                    if (isMounted) setIsAuthVerified(true);
+                    if (isMounted) {
+                        setAdminRole(res?.data?.data?.role || 'superadmin');
+                        setIsAuthVerified(true);
+                    }
                     return;
                 }
             } catch (err) {
@@ -1256,6 +1262,7 @@ export function AdminDashboardPage() {
                                     { id: 'coupons', label: 'Kupon & Promosi', icon: Tag, badge: couponsList.length },
                                     { id: 'returns', label: 'Pemulangan', icon: RotateCcw },
                                     { id: 'subscriptions', label: 'Langganan', icon: Repeat },
+                                    ...(adminRole === 'superadmin' ? [{ id: 'integrations', label: 'Integrasi', icon: Plug }] : []),
                                     { id: 'settings', label: 'Tetapan & Mod Cuti', icon: Settings, badge: holidayMode.active ? 'Cuti Aktif' : null },
                                     { id: 'audit', label: 'Jejak Audit', icon: ShieldCheck },
                                     { id: 'guideimages', label: 'Imej Manual', icon: Images },
@@ -1363,6 +1370,7 @@ export function AdminDashboardPage() {
                         { id: 'coupons', label: 'Kupon & Promosi', icon: Tag, badge: couponsList.length },
                         { id: 'returns', label: 'Pemulangan', icon: RotateCcw },
                         { id: 'subscriptions', label: 'Langganan', icon: Repeat },
+                        ...(adminRole === 'superadmin' ? [{ id: 'integrations', label: 'Integrasi', icon: Plug }] : []),
                         { id: 'settings', label: 'Tetapan & Mod Cuti', icon: Settings, badge: holidayMode.active ? 'Cuti Aktif' : null },
                         { id: 'audit', label: 'Jejak Audit', icon: ShieldCheck },
                         { id: 'guideimages', label: 'Imej Manual', icon: Images },
@@ -2883,6 +2891,11 @@ export function AdminDashboardPage() {
                             </div>
                         )}
                     </div>
+                )}
+
+                {/* Tab Integrasi */}
+                {activeTab === 'integrations' && adminRole === 'superadmin' && (
+                    <IntegrationsTab />
                 )}
 
                 {/* Tab Langganan */}

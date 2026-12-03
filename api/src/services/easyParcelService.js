@@ -11,6 +11,8 @@
  * - DB (Cloudflare D1 database for token auto-persistence)
  */
 
+import { config } from '../config.js';
+
 const BASE = 'https://api.easyparcel.com';
 const VERSION = '2026-09';
 
@@ -19,8 +21,9 @@ export class EasyParcelService {
     this.env = env;
     this.token = env.EASYPARCEL_ACCESS_TOKEN || '';
     this.refreshToken = env.EASYPARCEL_REFRESH_TOKEN || '';
-    this.clientId = env.EASYPARCEL_CLIENT_ID || '';
-    this.clientSecret = env.EASYPARCEL_CLIENT_SECRET || '';
+    // DB override (dashboard admin) mendahului env fallback
+    this.clientId = env.EASYPARCEL_CLIENT_ID || config.easyparcelClientId || '';
+    this.clientSecret = env.EASYPARCEL_CLIENT_SECRET || config.easyparcelClientSecret || '';
     this.base = env.EASYPARCEL_BASE_URL || BASE;
     this.db = env.DB || null;
   }

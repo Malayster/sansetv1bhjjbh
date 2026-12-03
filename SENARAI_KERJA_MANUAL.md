@@ -7,6 +7,10 @@ Semua item di bawah **hanya anda** yang boleh buat (perlukan akses dashboard/aka
 
 ## A. 🔴 KRITIKAL — ROTATE KUNCI (buat HARI INI)
 
+> **BARU (2026-12-03):** selepas ciri *Integrasi* di-deploy, rotate boleh dibuat terus dari
+> **dashboard admin → tab Integrasi** (key-in + butang "Uji Sambungan", simpan terenkripsi AES-256-GCM).
+> Arahan CLI di bawah kekal untuk setup pertama / jika belum login Google.
+
 Kunci produksi berikut terdedah dalam sejarah git repo ini (dan repo berada di GitHub). Walaupun fail docs telah diredaksi, **nilai lama kekal dalam commit lama** (`b0a549c`, `029fe1b`, `8e60177`, `90715c9`, `5dd3dee`, `abad793`). Sehingga dirotasi, penyerang boleh palsukan callback ToyyibPay.
 
 - [ ] **A1. ToyyibPay User Secret Key** (bermula `buy5h8p1…`)
@@ -91,6 +95,7 @@ Sistem login baru (pelanggan + admin) **belum boleh digunakan** sehingga ini sia
 - [ ] **D8. Uji login produksi:** `https://dinoempire.my/log-masuk` dan `https://admin.dinoempire.my/login` (Google) — di **Chrome DAN Safari**; pastikan sesi juga kelihatan di admin (cookie `.dinoempire.my`).
 - [ ] **D9. Uji auto-claim:** log masuk dengan email Google yang sama dengan pelanggan lama → langganan + points mesti muncul.
 - [ ] **D10. Push commit `7c530e0` ke GitHub** (setelah anda selesa — saya boleh buat bila anda kata "push").
+- [ ] **D11. Key-in kunci di dashboard:** selepas login admin → tab **Integrasi** → masukkan ToyyibPay User Secret Key + Category Code → **Uji Sambungan** → OK; sama untuk EasyParcel (Client ID/Secret + "Sambung EasyParcel"). Ini menggantikan keperluan CLI untuk rotate kunci pada masa depan.
 
 ## E. 🟠 CLOUDFLARE DASHBOARD
 
