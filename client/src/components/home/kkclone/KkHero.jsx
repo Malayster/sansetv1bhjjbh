@@ -21,7 +21,7 @@ export function KkHero({ featured, onAdd, v2 = {}, heroGrid = [] }) {
                     <a href="#produk" className="kc-btn kc-btn--line">Lihat Semua Produk</a>
                 </div>
             </div>
-            {p.resimUrl && (
+            {(heroImej || p.resimUrl) && (
                 <div className="kc-hero__photo">
                     <img src={heroImej || p.resimUrl} alt={p.ad} loading="eager" />
                 </div>

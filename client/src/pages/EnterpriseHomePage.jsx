@@ -48,7 +48,7 @@ export function EnterpriseHomePage() {
     const phone = settings?.telefon || '016-6911020';
 
     return (
-        <div className="min-h-screen overflow-x-hidden" style={{ background: '#fff', fontFamily: "var(--kc-body)" }}>
+        <div className="min-h-screen" style={{ background: '#fff', fontFamily: "var(--kc-body)", overflowX: 'clip' }}>
             <SEO title={`${siteName} | Barangan Premium Terus Dari Kilang Kuala Ketil`}
                 description="Produk berkualiti gred kilang, 100% halal, terus dari Kuala Ketil. Pos pantas seluruh Malaysia."
                 canonical="https://dinoempire.my/" />

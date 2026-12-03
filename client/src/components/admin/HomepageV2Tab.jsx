@@ -217,10 +217,10 @@ export function HomepageV2Tab() {
                 </div>
             </div>
 
-            {/* Imej Laman Utama */}
+            {/* Imej Hero & Laman Utama */}
             <div className="glass-panel rounded-2xl p-5 space-y-4">
-                <h3 className="text-sm font-bold text-amber-400 flex items-center gap-2"><Upload size={16} /> Imej Laman Utama</h3>
-                <p className="text-xs text-slate-400 -mt-2">Tekan setiap kotak untuk pilih gambar dari komputer anda.</p>
+                <h3 className="text-sm font-bold text-amber-400 flex items-center gap-2"><Upload size={16} /> Imej Hero (utama) & Laman Utama</h3>
+                <p className="text-xs text-slate-400 -mt-2">Kotak pertama = gambar HERO besar di atas. Kotak 2 & 3 = imej tambahan. Tekan untuk upload dari komputer.</p>
                 <div className="grid grid-cols-3 gap-3">
                     {[0, 1, 2].map((i) => (
                         <button
@@ -229,6 +229,7 @@ export function HomepageV2Tab() {
                             onClick={() => pilihImej(i)}
                             className="relative aspect-[4/3] rounded-xl border-2 border-dashed border-white/20 hover:border-amber-500/60 bg-white/5 overflow-hidden flex items-center justify-center transition group"
                         >
+                            {i === 0 && <span className="absolute top-1.5 left-1.5 z-10 bg-amber-500 text-slate-950 text-[9px] font-black px-1.5 py-0.5 rounded">HERO</span>}
                             {heroGrid[i]?.img ? (
                                 <>
                                     <img src={heroGrid[i].img} alt="" className="absolute inset-0 w-full h-full object-cover" />
