@@ -40,12 +40,20 @@ export function PaymentSuccessPage() {
 
                 <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                     {trackingToken && (
-                        <button
-                            onClick={() => navigate(`/jejak-pesanan?token=${trackingToken}`)}
-                            className="bg-emerald-500 hover:bg-emerald-400 text-black px-8 py-4 rounded-xl font-black uppercase font-mono tracking-wider transition-all duration-200 shadow-[0_0_20px_rgba(16,185,129,0.35)] w-full sm:w-auto cursor-pointer"
-                        >
-                            Jejak Bungkusan Kilang &rarr;
-                        </button>
+                        <>
+                            <button
+                                onClick={() => navigate(`/resit/${encodeURIComponent(trackingToken)}`)}
+                                className="bg-[var(--d-700)] hover:bg-[var(--d-800)] text-white px-8 py-4 rounded-xl font-black uppercase font-mono tracking-wider transition-all w-full sm:w-auto cursor-pointer"
+                            >
+                                Muat Turun Resit &rarr;
+                            </button>
+                            <button
+                                onClick={() => navigate(`/jejak-pesanan?token=${trackingToken}`)}
+                                className="bg-emerald-500 hover:bg-emerald-400 text-black px-8 py-4 rounded-xl font-black uppercase font-mono tracking-wider transition-all duration-200 shadow-[0_0_20px_rgba(16,185,129,0.35)] w-full sm:w-auto cursor-pointer"
+                            >
+                                Jejak Bungkusan Kilang &rarr;
+                            </button>
+                        </>
                     )}
 
                     <button
