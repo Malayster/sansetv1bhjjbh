@@ -1,0 +1,138 @@
+# SENARAI KERJA MANUAL — DIN'O EMPIRE
+**Dicipta:** 2026-12-03 · **Rujukan kod:** commit `7c530e0` (Better Auth + pembetulan audit keselamatan, belum di-push/di-deploy)
+
+Semua item di bawah **hanya anda** yang boleh buat (perlukan akses dashboard/akaun). Tandai `[x]` bila selesai.
+
+---
+
+## A. 🔴 KRITIKAL — ROTATE KUNCI (buat HARI INI)
+
+Kunci produksi berikut terdedah dalam sejarah git repo ini (dan repo berada di GitHub). Walaupun fail docs telah diredaksi, **nilai lama kekal dalam commit lama** (`b0a549c`, `029fe1b`, `8e60177`, `90715c9`, `5dd3dee`, `abad793`). Sehingga dirotasi, penyerang boleh palsukan callback ToyyibPay.
+
+- [ ] **A1. ToyyibPay User Secret Key** (bermula `buy5h8p1…`)
+  1. Log masuk https://toyyibpay.com → Dashboard → Account Information → *User Secret Key* → regenerate/simpan yang baru
+  2. Set di produksi:
+     ```bash
+     cd api && npx wrangler secret put TOYYIBPAY_USER_SECRET_KEY
+     # paste kunci baru
+     ```
+  3. Kemas kini `api/.dev.vars` (lokal) dengan nilai baru
+- [ ] **A2. EasyParcel Client Secret** (bermula `06311766…`)
+  1. Dashboard EasyParcel → integrasi/API → regenerate secret
+  2. ```bash
+     cd api && npx wrangler secret put EASYPARCEL_CLIENT_SECRET
+     # (dan EASYPARCEL_CLIENT_ID jika turut dijana semula)
+     ```
+- [ ] **A3. Audit pesanan selepas rotate** — semak dashboard ToyyibPay & senarai admin: cari pesanan ditanda "dibayar" tanpa transaksi sepadan (lubang hash-bypass mungkin sudah disalah guna sebelum ini). Buat refund/penyesuaian jika perlu.
+- [ ] **A4. Padam secret lama Cloudflare** (selepas deploy & login Google disahkan berfungsi):
+  ```bash
+  cd api && npx wrangler secret delete ADMIN_SESSION_SECRET
+  # jika tidak mahu lagi fallback CF Access: npx wrangler secret delete TEAM_DOMAIN POLICY_AUD
+  ```
+
+## B. 🔴 SEJARAH GIT (perlukan keputusan anda)
+
+- [ ] **B1. Sahkan status repo** — jika `Malayster/sansetv1bhjjbh` **awam**, sesiapa sudah boleh muat turun kunci lama (sebelum rotate pun sudah cukup sebab). Pertimbangkan jadi private sementara: GitHub → Settings → Danger Zone → Change visibility.
+- [ ] **B2. Rewrite sejarah git** (membuang fail docs berahsia dari semua commit lama) — SAYA BOLEH BUAT bila anda lulus, tetapi ia **force-push** (memadam commit lama secara kekal):
+  ```bash
+  pip install git-filter-repo
+  git filter-repo --invert-paths \
+    --path docs/payment_gateways.md \
+    --path docs/LAPORAN_AUDIT_SISTEM_DAN_PELAN_PEMBAIKAN.md
+  git push --force origin main
+  ```
+- [ ] **B3. Selepas rewrite:** buka GitHub Support ticket untuk buang cache commit, dan beritahu kolaborator (jika ada) supaya `git fetch + git reset --hard origin/main`.
+
+## C. 🟠 GOOGLE CLOUD — OAUTH CLIENT (syarat login berfungsi)
+
+Sistem login baru (pelanggan + admin) **belum boleh digunakan** sehingga ini siap:
+
+- [ ] **C1.** https://console.cloud.google.com → pilih/cipta projek (cth. `dino-empire`)
+- [ ] **C2.** APIs & Services → OAuth consent screen:
+  - Type: **External** · App name: DIN'O EMPIRE · SUPPORT email anda
+  - Scopes: `openid`, `email`, `profile`
+  - Jika status *Testing*: tambah emel anda + semua staff/admin sebagai Test Users (atau *Publish app*)
+- [ ] **C3.** Credentials → Create Credentials → **OAuth client ID** → type **Web application**, tambah *Authorized redirect URIs*:
+  - `https://api.dinoempire.my/api/auth/callback/google`
+  - `http://localhost:8787/api/auth/callback/google`
+- [ ] **C4.** Salin **Client ID** + **Client Secret** → guna dalam D1.
+
+## D. 🟠 DEPLOY (turutan WAJIB — selepas A & C)
+
+- [ ] **D1. Secrets API produksi:**
+  ```bash
+  cd api
+  npx wrangler secret put BETTER_AUTH_SECRET      # jana: openssl rand -base64 32
+  npx wrangler secret put GOOGLE_CLIENT_ID        # dari C4
+  npx wrangler secret put GOOGLE_CLIENT_SECRET    # dari C4
+  ```
+- [ ] **D2. `.dev.vars` lokal** untuk uji dulu — contoh:
+  ```
+  BETTER_AUTH_SECRET="…hasil openssl rand…"
+  GOOGLE_CLIENT_ID="…dari C4…"
+  GOOGLE_CLIENT_SECRET="…dari C4…"
+  BETTER_AUTH_URL="http://localhost:8787"
+  COOKIE_DOMAIN=""
+  SUPERADMIN_EMAILS="afalfarizy@gmail.com"
+  ```
+  Kemudian `npm run migrate --prefix api` (lokal) dan `npm run dev` dari root → uji login Google penuh di `http://localhost:8000/log-masuk`
+- [ ] **D3. Migration D1 produksi** (aditif, selamat):
+  ```bash
+  cd api && npx wrangler d1 migrations apply dino-empire-db --remote
+  ```
+- [ ] **D4. Deploy API:** `cd api && npx wrangler deploy`
+- [ ] **D5. ⚠️ UJI PEMBAYARAN SEBELUM LAUNCH:** buat satu pesanan sebenar bernilai kecil (RM) melalui FPX penuh. Semakan jumlah kini **dikuatkuasakan** — jika ToyyibPay tidak hantar medan jumlah seperti dijangka, payment sah mungkin ditolak. Pantau:
+  ```bash
+  cd api && npx wrangler tail | grep -E "Payment|amount|points"
+  ```
+  Jika gagal → beritahu saya, saya longgarkan fallback.
+- [ ] **D6. Deploy storefront:** `cd client && npm run build && npx wrangler deploy`
+- [ ] **D7. Deploy admin:** `cd admin && npm run deploy`
+- [ ] **D8. Uji login produksi:** `https://dinoempire.my/log-masuk` dan `https://admin.dinoempire.my/login` (Google) — di **Chrome DAN Safari**; pastikan sesi juga kelihatan di admin (cookie `.dinoempire.my`).
+- [ ] **D9. Uji auto-claim:** log masuk dengan email Google yang sama dengan pelanggan lama → langganan + points mesti muncul.
+- [ ] **D10. Push commit `7c530e0` ke GitHub** (setelah anda selesa — saya boleh buat bila anda kata "push").
+
+## E. 🟠 CLOUDFLARE DASHBOARD
+
+- [ ] **E1. R2 → bucket `dino-empire-assets`:** imbas & **padam fail `.svg` sedia ada** (lubang stored-XSS lama).
+- [ ] **E2. R2 → Settings → Custom Domain `cdn.dinoempire.my`** → tambah *Custom headers*:
+  - `Content-Security-Policy: default-src 'none'`
+  - `X-Content-Type-Options: nosniff`
+  - (pastikan *Enable public access* hidup — item tertunggak dari README lama)
+- [ ] **E3. Zero Trust (Cloudflare Access):** selepas D8 disahkan, putuskan — buang aplikasi Access untuk `admin.dinoempire.my` (Google + allowlist sahaja), **atau** kekalkan sebagai lapisan kedua (sokongan kod masih ada; jika kekalkan, tambah `ACCESS_TEAM_DOMAIN` + `ACCESS_AUD` sebagai secret).
+- [ ] **E4. Workers → dinoempire-api → Rate Limits:** sahkan binding `API_RATE_LIMITER`/`SENSITIVE_RATE_LIMITER` muncul selepas deploy D4.
+
+## F. 🟡 E-MEL DOMAIN (dinoempire.my)
+
+- [ ] **F1. SPF / DKIM / DMARC** — semak DNS dinoempire.my: jika emel jualan dihantar melalui *Email Sending* Workers, tambah rekod DKIM/SPF yang diberikan Cloudflare + dasar DMARC (`_dmarc` TXT, mula `p=none` → monitor → `p=quarantine`).
+- [ ] **F2. ⚠️ Semak alamat pengirim:** kod hantar sebagai `afalfarizy@gmail.com` tetapi binding `EMAIL` pada zone `dinoempire.my` **mungkin menolak** (Email Sending memerlukan domain milik worker). Jika emel gagal: tukar `SMTP_SENDER`/`SMTP_REPLY_TO` (api/wrangler.toml) ke alamat `@dinoempire.my` dan verify domain di dashboard Email.
+- [ ] **F3. Uji hantar emel** (pengesahan pesanan + jejak) selepas deploy.
+
+## G. 🟡 KUALITAS OPERASI
+
+- [ ] **G1. Cloudflare → Workers → Observability (Logs):** biasa diri dengan log `[Payment]`, `[Cron]`, `[customerAuth]`.
+- [ ] **G2. Esok harinya:** sahkan cron billing langganan jalan (`[Cron] Subscription billing:` dalam log; tiada pesanan berganda).
+- [ ] **G3. GitHub → Settings → Secrets and variables (Actions):** buang secret lama `ADMIN_SESSION_SECRET` jika ada; sahkan `CLOUDFLARE_API_TOKEN` skop minimum.
+- [ ] **G4. GitHub → Security → Dependabot alerts:** semak & selesaikan yang tertunggak.
+- [ ] **G5. (Pilihan) Cloudflare Turnstile** untuk anti-bot checkout — middleware sedia ada; perlu (a) buat widget di dashboard, (b) `npx wrangler secret put TURNSTILE_SECRET`, (c) saya pasang widget di client (kerja kod, beritahu saya).
+
+## H. 🟢 PELAN RELEASE SETERUSNYA (bila pelanggan sudah claim akaun)
+
+- [ ] **H1.** Set `ALLOW_LEGACY_SUBSCRIPTION_TOKENS = "false"` dalam `api/wrangler.toml` → deploy → monitor sebulan → buang kod fallback + lajur `paymentToken` + UI mod lama.
+- [ ] **H2.** Buang lajur `adminPin` daripada schema (migration drop).
+- [ ] **H3.** Pertimbang baik-baiki (dari laporan audit, keutamaan rendah): had penggunaan kupon, semakan zon alamat (Sabah/Sarawak vs Semenanjung), pagination senarai admin, CSP pada worker admin.
+
+---
+
+## Ringkasan status
+
+| Bahagian | Status |
+|---|---|
+| Kod auth + semua pembetulan keselamatan | ✅ Selesai, diuji (95/95), di-commit lokal `7c530e0` |
+| Push ke GitHub | ⏳ Menunggu kata anda |
+| Deploy produksi | ⏳ Menunggu A, C, D |
+| Rotate kunci | 🔴 BELUM — paling kritikal |
+| OAuth Google | 🔴 BELUM — tanpa ini login tak berfungsi |
+| Sejarah git, R2, DMARC, Turnstile | ⏳ Mengikut bahagian B, E, F, G |
+
+**Sudah buat sesuatu dari senarai ini?** Tandai `[x]` dan beritahu saya langkah mana yang seterusnya.
