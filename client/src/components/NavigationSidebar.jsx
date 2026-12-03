@@ -28,7 +28,7 @@ const TikTokIcon = () => (
     </svg>
 );
 
-export function NavigationSidebar({ isOpen, onClose }) {
+export function NavigationSidebar({ isOpen, onClose, categories = [] }) {
     const { settings } = useSettings();
     const navigate = useNavigate();
 
@@ -136,12 +136,32 @@ export function NavigationSidebar({ isOpen, onClose }) {
                             </div>
                         </div>
 
-                        {/* Section 2: Kategori Pantas */}
+                        {/* Section 2: Kategori DB + Laluan Pantas */}
                         <div className="pt-4 border-t border-white/10">
                             <span className="text-[11px] font-mono font-bold text-white/40 uppercase tracking-widest block mb-3">
-                                Kategori Pilihan
+                                Kategori Produk
                             </span>
-                            <div className="grid grid-cols-2 gap-2 text-xs font-semibold">
+                            {categories.length > 0 ? (
+                                <div className="grid grid-cols-2 gap-2 text-xs font-semibold">
+                                    {categories.slice(0, 8).map(c => (
+                                        <button
+                                            key={c.id}
+                                            onClick={() => handleLinkClick(`/kedai?kategori=${encodeURIComponent(c.slug)}`)}
+                                            className="p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 text-left text-white/80 hover:text-emerald-400 transition cursor-pointer line-clamp-2"
+                                        >
+                                            {c.ad}
+                                        </button>
+                                    ))}
+                                </div>
+                            ) : (
+                                <button
+                                    onClick={() => handleLinkClick('/kedai')}
+                                    className="w-full p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 text-left text-xs font-semibold text-white/80 transition cursor-pointer"
+                                >
+                                    Lihat semua produk kilang →
+                                </button>
+                            )}
+                            <div className="grid grid-cols-2 gap-2 text-xs font-semibold mt-2">
                                 <button
                                     onClick={() => handleLinkClick('/kedai?filter=featured')}
                                     className="p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 text-left text-white/80 hover:text-emerald-400 transition cursor-pointer"
@@ -149,10 +169,10 @@ export function NavigationSidebar({ isOpen, onClose }) {
                                     🔥 Paling Laris
                                 </button>
                                 <button
-                                    onClick={() => handleLinkClick('/kedai?filter=new')}
+                                    onClick={() => handleLinkClick('/runcit')}
                                     className="p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 text-left text-white/80 hover:text-emerald-400 transition cursor-pointer"
                                 >
-                                    ✨ Produk Baru
+                                    🛒 Runcit Kilang
                                 </button>
                                 <button
                                     onClick={() => handleLinkClick('/penghantaran')}
@@ -200,7 +220,7 @@ export function NavigationSidebar({ isOpen, onClose }) {
                             </span>
                             <div className="flex items-center gap-2">
                                 <a
-                                    href="https://www.youtube.com"
+                                    href="https://www.youtube.com/@dinoempire"
                                     target="_blank"
                                     rel="noreferrer"
                                     className="flex-1 py-2 px-3 rounded-xl bg-red-600/20 hover:bg-red-600/30 border border-red-500/30 text-red-300 text-xs font-bold flex items-center justify-center gap-2 transition"

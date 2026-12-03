@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
+import { BadgeCheck } from 'lucide-react';
 import { useSettings } from '../context/SettingsContext';
 
 const InstagramIcon = () => (
     <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
-        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.919 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073-1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.791 4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.439 1.441 1.439c.795 0 1.439-.645 1.439-1.439s-.644-1.44-1.439-1.44z" />
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.919 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
     </svg>
 );
 
@@ -31,10 +32,7 @@ const YouTubeIcon = () => (
     </svg>
 );
 
-/**
- * Footer gaya Tema (klon kk-footer) — putih, CTA + 3 lajur pautan +
- * kontak + sosial + bar base. Kandungan kekal DIN'O EMPIRE.
- */
+/** Footer global bersatu — hijau gelap mendalam + aksen emas (theme.css). */
 export function Footer() {
     const { settings } = useSettings();
     const siteTitle = settings.siteAdi || "DIN'O EMPIRE";
@@ -48,88 +46,64 @@ export function Footer() {
     const waText = encodeURIComponent(`Salam, saya dari laman web ${siteTitle}.`);
 
     return (
-        <footer className="kk2-footer">
-            {/* ── TOP: CTA + pautan ── */}
-            <div className="kk2-footer__top">
-                <div className="kk2-in">
+        <footer className="site-footer">
+            <div className="container-x">
+                <div className="site-footer__grid">
                     <div>
-                        <p className="kk2-lbl">{siteTitle}</p>
-                        <p className="kk2-footer__cta-title">Belanja jadi mudah <span>Sentiasa Jadi.</span></p>
-                        <div className="kk2-footer__cta-btns">
-                            <Link to="/kedai" className="kk2-footer__btn kk2-footer__btn--gold">Kedai Sekarang</Link>
-                            <Link to="/bina-box" className="kk2-footer__btn">Bina Box</Link>
+                        <div className="site-footer__brand">
+                            {settings?.logoUrl && settings?.logoMode !== 'text'
+                                ? <img src={settings.logoUrl} alt={siteTitle} />
+                                : <span className="site-header__logo" style={{ background: 'var(--d-600)' }}>D•E</span>}
+                            <span>{siteTitle}</span>
+                        </div>
+                        <p style={{ margin: '14px 0 0', fontSize: '.92rem', lineHeight: 1.7, maxWidth: '26rem' }}>
+                            Kualiti kilang tanpa kompromi — 100% halal, terus dari Kuala Ketil ke seluruh Malaysia.
+                        </p>
+                        <div style={{ marginTop: 16, display: 'flex', gap: 12 }}>
+                            <a href="https://www.tiktok.com/@lemunikualaketil" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><TikTokIcon /></a>
+                            <a href={settings.instagramUrl || 'https://www.instagram.com/lemunilaziz/'} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><InstagramIcon /></a>
+                            {(settings.facebookUrl && settings.facebookUrl.includes('facebook.com/') && !/facebook.com\/?$/.test(settings.facebookUrl))
+                                && <a href={settings.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><FacebookIcon /></a>}
+                            <a href={`https://wa.me/${cleanNum}?text=${waText}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><WhatsAppIcon /></a>
+                            <a href="https://www.youtube.com/@dinoempire" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><YouTubeIcon /></a>
                         </div>
                     </div>
-                    <nav aria-label="Footer" className="kk2-footer__links">
-                        <div>
-                            <h2>Kedai</h2>
-                            <ul>
-                                <li><Link to="/kedai">Semua Produk</Link></li>
-                                <li><Link to="/kedai?filter=featured">Pilihan Ramai</Link></li>
-                                <li><Link to="/bina-box">Bina Box Sendiri</Link></li>
-                                <li><Link to="/langganan">Pelan Jimat</Link></li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h2>Syarikat</h2>
-                            <ul>
-                                <li><Link to="/tentang">Tentang Kami</Link></li>
-                                <li><Link to="/hubungi">Hubungi</Link></li>
-                                <li><Link to="/soalan-lazim">Soalan Lazim</Link></li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h2>Bantuan</h2>
-                            <ul>
-                                <li><Link to="/penghantaran">Penghantaran</Link></li>
-                                <li><Link to="/pulangan">Pulangan &amp; Bayaran Balik</Link></li>
-                                <li><Link to="/terma-syarat">Terma &amp; Syarat</Link></li>
-                                <li><Link to="/privasi">Dasar Privasi (PDPA)</Link></li>
-                            </ul>
-                        </div>
-                    </nav>
-                </div>
-            </div>
 
-            {/* ── BOTTOM: brand + kontak + sosial ── */}
-            <div className="kk2-footer__bottom">
-                <div className="kk2-in">
-                    <div className="kk2-footer__brand">
-                        <span className="kk2-header__logo-badge" aria-hidden="true">D•E</span>
-                        <div>
-                            <p className="kk2-footer__tag">Kualiti Kilang Tanpa Kompromi</p>
-                            <p className="kk2-footer__line">Sentiasa Bersamamu | Terus Dari Kilang | Kuala Ketil, Kedah</p>
-                        </div>
+                    <div>
+                        <h4>Kedai</h4>
+                        <ul>
+                            <li><Link to="/kedai">Semua Produk</Link></li>
+                            <li><Link to="/kedai?filter=featured">Pilihan Ramai</Link></li>
+                            <li><Link to="/bina-box">Bina Box Sendiri</Link></li>
+                            <li><Link to="/langganan">Pelan Jimat Langganan</Link></li>
+                            <li><Link to="/runcit">Runcit Kilang</Link></li>
+                        </ul>
                     </div>
-                    <div className="kk2-footer__contact">
-                        <h2>Hubungi Kami</h2>
-                        <address style={{ fontStyle: 'normal' }}>
-                            <strong>{siteTitle}</strong><br />
-                            Kawasan Perusahaan Kuala Ketil,<br />
-                            09300 Kuala Ketil, Kedah, Malaysia
-                        </address>
-                        <div className="kk2-footer__mails" style={{ marginTop: 8 }}>
-                            <p>Emel: <a href={`mailto:${email}`}>{email}</a></p>
-                            <p>WhatsApp: <a href={`https://wa.me/${cleanNum}?text=${waText}`} target="_blank" rel="noopener noreferrer">{displayNum}</a></p>
-                        </div>
+
+                    <div>
+                        <h4>Syarikat</h4>
+                        <ul>
+                            <li><Link to="/tentang">Tentang Kami</Link></li>
+                            <li><Link to="/hubungi">Hubungi</Link></li>
+                            <li><Link to="/soalan-lazim">Soalan Lazim</Link></li>
+                            <li><Link to="/jejak-pesanan">Jejak Pesanan</Link></li>
+                        </ul>
                     </div>
-                    <div style={{ marginTop: 18 }}>
-                        <span className="text-xs font-bold tracking-widest uppercase text-slate-400 block mb-3">Ikut Kami</span>
-                        <div className="flex items-center gap-3 text-slate-600">
-                            <a href="https://www.tiktok.com/@lemunikualaketil" target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="hover:text-slate-900 transition"><TikTokIcon /></a>
-                            <a href={settings.instagramUrl || 'https://www.instagram.com/lemunilaziz/'} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:text-slate-900 transition"><InstagramIcon /></a>
-                            <a href={settings.facebookUrl || 'https://www.facebook.com/'} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="hover:text-slate-900 transition"><FacebookIcon /></a>
-                            <a href={`https://wa.me/${cleanNum}?text=${waText}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="hover:text-slate-900 transition"><WhatsAppIcon /></a>
-                            <a href="https://www.youtube.com/@dinoempire" target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="hover:text-slate-900 transition"><YouTubeIcon /></a>
-                        </div>
+
+                    <div>
+                        <h4>Polisi</h4>
+                        <ul>
+                            <li><Link to="/penghantaran">Penghantaran</Link></li>
+                            <li><Link to="/pulangan">Pulangan &amp; Bayaran Balik</Link></li>
+                            <li><Link to="/terma-syarat">Terma &amp; Syarat</Link></li>
+                            <li><Link to="/privasi">Dasar Privasi (PDPA)</Link></li>
+                        </ul>
                     </div>
                 </div>
-            </div>
 
-            {/* ── BASE ── */}
-            <div className="kk2-footer__base">
-                <div className="kk2-in">
-                    <span>&copy; {new Date().getFullYear()} {siteTitle}. Hak Cipta Terpelihara.</span>
+                <div className="site-footer__bottom">
+                    <span>&copy; {new Date().getFullYear()} {siteTitle} • Kawasan Perusahaan Kuala Ketil, 09300 Kuala Ketil, Kedah</span>
+                    <span className="site-footer__halal"><BadgeCheck size={14} /> 100% HALAL • EMEL <a href={`mailto:${email}`} style={{ color: 'inherit' }}>{email}</a> • <a href={`https://wa.me/${cleanNum}`} style={{ color: 'inherit' }}>{displayNum}</a></span>
                 </div>
             </div>
         </footer>

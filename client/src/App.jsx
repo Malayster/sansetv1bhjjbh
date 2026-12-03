@@ -74,7 +74,7 @@ function AppLayout() {
     const isAdminRoute = isAdminDomain || location.pathname.startsWith('/admin') || location.pathname === '/login';
     const isBioRoute = location.pathname === '/tt' || location.pathname === '/bio';
     const isHomeRoute = location.pathname === '/' || location.pathname === '/enterprise';
-    const isCustomLayout = isAdminRoute || isBioRoute || isHomeRoute;  // homepage: chrome sendiri (GlassNavbar/Footer)
+    const isCustomLayout = isAdminRoute || isBioRoute;  // home kini dapat Header/Footer global (tema bersatu)
 
     const activeTheme = settings?.parsedTheme || {};
     const themeScope = activeTheme.scope || 'both';

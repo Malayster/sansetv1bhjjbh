@@ -52,7 +52,7 @@ export function FeaturedProducts() {
 
                     <button
                         onClick={() => navigate('/kedai')}
-                        className="hidden md:flex items-center gap-2 text-corporate-black font-bold hover:text-indigo-600 transition-colors group cursor-pointer"
+                        className="hidden md:flex items-center gap-2 text-corporate-black font-bold hover:text-primary-600 transition-colors group cursor-pointer"
                     >
                         Lihat Semua
                         <ChevronRight size={20} className="group-hover:translate-x-1 transition-transform" />
@@ -78,7 +78,7 @@ export function FeaturedProducts() {
                 <div className="mt-8 text-center md:hidden">
                     <button
                         onClick={() => navigate('/kedai')}
-                        className="inline-flex items-center gap-2 bg-brand-primary text-white px-6 py-3 rounded-full font-bold hover:bg-indigo-700 transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-2 bg-brand-primary text-white px-6 py-3 rounded-full font-bold hover:bg-primary-700 transition-colors cursor-pointer"
                     >
                         Lihat Semua
                         <ChevronRight size={18} />

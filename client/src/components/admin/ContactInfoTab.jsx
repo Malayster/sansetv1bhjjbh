@@ -168,8 +168,8 @@ export function ContactInfoTab({ settingsData, cmsData, onSaveSuccess, showNotif
             </div>
 
             {/* Notis Keselamatan Pengasingan Akaun Admin */}
-            <div className="bg-gradient-to-r from-slate-900 via-indigo-950/40 to-slate-900 border border-indigo-500/30 rounded-2xl p-5 shadow-lg flex items-start gap-3.5">
-                <div className="p-2.5 bg-indigo-500/10 border border-indigo-500/20 rounded-xl text-indigo-400 shrink-0">
+            <div className="bg-gradient-to-r from-slate-900 via-indigo-950/40 to-slate-900 border border-primary-500/30 rounded-2xl p-5 shadow-lg flex items-start gap-3.5">
+                <div className="p-2.5 bg-primary-500/10 border border-primary-500/20 rounded-xl text-primary-400 shrink-0">
                     <ShieldCheck size={22} />
                 </div>
                 <div className="space-y-1">
@@ -321,7 +321,7 @@ export function ContactInfoTab({ settingsData, cmsData, onSaveSuccess, showNotif
                     {/* Seksyen 3: Bar Pengumuman & Media Sosial */}
                     <div className="glass-panel border border-white/10 rounded-2xl p-6 space-y-5">
                         <div className="flex items-center gap-2.5 pb-4 border-b border-white/10">
-                            <div className="p-2 bg-indigo-500/10 text-indigo-400 rounded-lg">
+                            <div className="p-2 bg-primary-500/10 text-primary-400 rounded-lg">
                                 <Globe size={18} />
                             </div>
                             <div>
@@ -339,7 +339,7 @@ export function ContactInfoTab({ settingsData, cmsData, onSaveSuccess, showNotif
                                 placeholder="PENGHANTARAN PERCUMA ke seluruh Semenanjung untuk pesanan atas RM100 • 100% Halal Kilang Kuala Ketil"
                                 value={contact.announcementText}
                                 onChange={(e) => setContact({ ...contact, announcementText: e.target.value })}
-                                className="w-full px-3.5 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white text-sm focus:border-indigo-500 focus:outline-none transition font-medium"
+                                className="w-full px-3.5 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white text-sm focus:border-primary-500 focus:outline-none transition font-medium"
                             />
                         </div>
 

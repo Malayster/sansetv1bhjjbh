@@ -105,12 +105,12 @@ export function FinancialTrajectoryTab({ data, onRefresh, isLoading }) {
                     </div>
                 </div>
 
-                <div className="rounded-2xl border border-indigo-500/20 bg-gradient-to-br from-indigo-500/10 via-slate-900 to-slate-900 p-6 shadow-sm">
-                    <div className="flex items-center justify-between text-indigo-400 mb-2">
+                <div className="rounded-2xl border border-primary-500/20 bg-gradient-to-br from-primary-500/10 via-slate-900 to-slate-900 p-6 shadow-sm">
+                    <div className="flex items-center justify-between text-primary-400 mb-2">
                         <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Kutipan Tertunggak</span>
                         <Clock size={20} />
                     </div>
-                    <div className="text-3xl font-black text-indigo-400 font-mono">RM {kutipanTertunggak.toFixed(2)}</div>
+                    <div className="text-3xl font-black text-primary-400 font-mono">RM {kutipanTertunggak.toFixed(2)}</div>
                     <div className="mt-3 text-[11px] text-slate-400 border-t border-white/10 pt-2">
                         <span className="font-bold text-white font-mono">{pesananTertunggakBil} pesanan</span> sedang diproses / menunggu.
                     </div>
@@ -162,12 +162,12 @@ export function FinancialTrajectoryTab({ data, onRefresh, isLoading }) {
                     </div>
 
                     {/* Unjuran 90 Hari */}
-                    <div className="rounded-2xl border border-white/10 glass-panel p-6 relative overflow-hidden group hover:border-purple-500/40 transition">
+                    <div className="rounded-2xl border border-white/10 glass-panel p-6 relative overflow-hidden group hover:border-primary-500/40 transition">
                         <div className="flex items-center justify-between mb-3">
                             <span className="text-xs font-black uppercase tracking-wider text-slate-400">Unjuran 90 Hari</span>
-                            <span className="px-2 py-0.5 rounded-md bg-purple-500/10 text-purple-400 font-mono text-[10px] font-bold">1 Suku Tahun (Q1)</span>
+                            <span className="px-2 py-0.5 rounded-md bg-primary-500/10 text-primary-400 font-mono text-[10px] font-bold">1 Suku Tahun (Q1)</span>
                         </div>
-                        <div className="text-3xl font-black text-white font-mono group-hover:text-purple-400 transition">
+                        <div className="text-3xl font-black text-white font-mono group-hover:text-primary-400 transition">
                             RM {Number(traj.hari90 || 0).toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </div>
                         <p className="text-xs text-slate-400 mt-3 leading-relaxed">

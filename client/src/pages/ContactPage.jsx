@@ -85,7 +85,7 @@ export function ContactPage() {
                         </div>
 
                         <div className="bg-white p-6 rounded-2xl border border-slate-200 flex items-start gap-4 hover:border-emerald-500/40 transition-all">
-                            <div className="w-12 h-12 bg-purple-500/10 text-purple-400 rounded-xl flex items-center justify-center shrink-0 border border-purple-500/20">
+                            <div className="w-12 h-12 bg-primary-500/10 text-primary-400 rounded-xl flex items-center justify-center shrink-0 border border-primary-500/20">
                                 <MapPin size={22} />
                             </div>
                             <div>

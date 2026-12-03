@@ -4,12 +4,12 @@ import { useSettings } from '../context/SettingsContext';
 import SEO from '../components/SEO';
 import api from '../lib/axios';
 import {
-    KkNavbar, KkHero, KkTicker, KkBelief, KkProducts, KkStats,
-    KkHeritage, KkReviews, KkFaq, KkCta, KkTabbar, KkFooter
+    KkHero, KkTicker, KkBelief, KkProducts, KkStats,
+    KkHeritage, KkReviews, KkFaq, KkCta
 } from '../components/home/kkclone';
 
 export function EnterpriseHomePage() {
-    const { cartItems, addToCart, setIsSidebarOpen, toggleSidebar } = useCart();
+    const { addToCart } = useCart();
     const { settings, cms } = useSettings();
     const [products, setProducts] = useState([]);
     const [categories, setCategories] = useState([]);
@@ -42,8 +42,6 @@ export function EnterpriseHomePage() {
         resimUrl: prod.resimUrl, secilenRenk: 'Standard', quantity: 1
     });
 
-    const openCart = () => (typeof setIsSidebarOpen === 'function' ? setIsSidebarOpen(true) : toggleSidebar?.());
-    const cartCount = cartItems.reduce((s, i) => s + (i.quantity || 1), 0);
     const siteName = settings?.siteAdi || "DIN'O EMPIRE";
     const phone = settings?.telefon || '016-6911020';
 
@@ -53,7 +51,7 @@ export function EnterpriseHomePage() {
                 description="Produk berkualiti gred kilang, 100% halal, terus dari Kuala Ketil. Pos pantas seluruh Malaysia."
                 canonical="https://dinoempire.my/" />
 
-            <KkNavbar cartCount={cartCount} onCartClick={openCart} />
+            {/* Chrome situs (header/footer/tabbar) dijaga AppLayout — tema bersatu */}
             <KkHero featured={featured} onAdd={handleAdd} v2={v2} heroGrid={heroGrid} />
             <KkTicker items={marquee} />
             <KkBelief beliefText={v2.beliefText} />
@@ -63,8 +61,6 @@ export function EnterpriseHomePage() {
             <KkReviews />
             <KkFaq />
             <KkCta phone={phone} ctaPrimaryText={v2.ctaPrimaryText} />
-            <KkFooter />
-            <KkTabbar onOpenCart={openCart} cartCount={cartCount} />
         </div>
     );
 }

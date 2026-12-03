@@ -1101,7 +1101,7 @@ export function AdminDashboardPage() {
             case 'HAZIRLANIYOR':
             case 'PREPARING':
             case 'PAID':
-                return { label: 'Sedang Dibungkus', cls: 'bg-indigo-500/10 text-indigo-400 border border-indigo-500/20', icon: Package };
+                return { label: 'Sedang Dibungkus', cls: 'bg-primary-500/10 text-primary-400 border border-primary-500/20', icon: Package };
             case 'KARGOLANDI':
             case 'SHIPPED':
                 return { label: 'Telah Diposkan', cls: 'bg-blue-500/10 text-blue-400 border border-blue-500/20', icon: Truck };
@@ -1509,10 +1509,10 @@ export function AdminDashboardPage() {
                             href={quickLinks.yahooMailUrl || 'https://mail.yahoo.com'}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 px-3.5 py-2 bg-purple-600/15 hover:bg-purple-600/25 text-purple-300 hover:text-purple-200 border border-purple-500/30 rounded-xl text-xs font-bold shadow-sm transition active:scale-95"
+                            className="inline-flex items-center gap-2 px-3.5 py-2 bg-purple-600/15 hover:bg-purple-600/25 text-purple-300 hover:text-purple-200 border border-primary-500/30 rounded-xl text-xs font-bold shadow-sm transition active:scale-95"
                             title="Buka Yahoo Mail Rasmi"
                         >
-                            <Mail size={15} className="text-purple-400" />
+                            <Mail size={15} className="text-primary-400" />
                             <span>Yahoo Mail</span>
                             <ExternalLink size={12} className="opacity-60" />
                         </a>
@@ -1627,7 +1627,7 @@ export function AdminDashboardPage() {
                         {/* KAD TUGAS GAYA TIKTOK SELLER CENTER: PENGHANTARAN PESANAN 24 JAM */}
                         <div className="glass-panel rounded-3xl p-5 md:p-6 shadow-xl space-y-4">
                             <div className="flex items-center gap-2.5">
-                                <div className="p-2 bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 rounded-xl">
+                                <div className="p-2 bg-primary-500/10 border border-primary-500/20 text-primary-400 rounded-xl">
                                     <Clipboard size={18} />
                                 </div>
                                 <div>
@@ -1727,7 +1727,7 @@ export function AdminDashboardPage() {
                             <div className="glass-panel border border-white/10 p-4 sm:p-6 rounded-2xl shadow-sm hover:border-white/10 transition">
                                 <div className="flex items-center justify-between mb-3">
                                     <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-400">Pesanan</span>
-                                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center shrink-0">
+                                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-primary-500/15 border border-primary-500/30 text-primary-400 flex items-center justify-center shrink-0">
                                         <ShoppingBag size={18} />
                                     </div>
                                 </div>
@@ -4264,7 +4264,7 @@ export function AdminDashboardPage() {
                                     value={quickLinksForm.yahooMailUrl}
                                     onChange={(e) => setQuickLinksForm({ ...quickLinksForm, yahooMailUrl: e.target.value })}
                                     placeholder="https://mail.yahoo.com"
-                                    className="w-full px-3.5 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white font-mono text-xs focus:outline-none focus:border-purple-500"
+                                    className="w-full px-3.5 py-2.5 glass-panel-strong border border-white/10 rounded-xl text-white font-mono text-xs focus:outline-none focus:border-primary-500"
                                 />
                             </div>
 

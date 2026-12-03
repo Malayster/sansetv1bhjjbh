@@ -42,7 +42,7 @@ export function FeaturesSection() {
                     {/* Jaminan Pemulangan */}
                     <div className="group relative bg-[#060d11] p-8 rounded-3xl shadow-xl transition-all duration-300 border border-white/10 hover:border-emerald-500/40 hover:-translate-y-1">
                         <div className="relative">
-                            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-400 to-purple-700 flex items-center justify-center mb-6 shadow-lg shadow-purple-500/20 group-hover:scale-105 transition-all">
+                            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary-400 to-primary-700 flex items-center justify-center mb-6 shadow-lg shadow-primary-500/20 group-hover:scale-105 transition-all">
                                 <RotateCcw size={30} className="text-black" />
                             </div>
                             <h3 className="text-lg font-black mb-2 text-white group-hover:text-emerald-400 transition-colors">Jaminan Kepuasan</h3>

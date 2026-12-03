@@ -423,7 +423,7 @@ export function ElderlyUserGuideModal({ isOpen, onClose }) {
                                 </h3>
                                 <p className="text-slate-300">Di bar atas sebelah kanan ada 3 butang berwarna yang memudahkan urusan harian anda:</p>
                                 <div className="space-y-2.5">
-                                    <div className="flex items-center gap-3 p-3.5 rounded-xl bg-purple-950/40 border border-purple-500/30 text-purple-300">
+                                    <div className="flex items-center gap-3 p-3.5 rounded-xl bg-purple-950/40 border border-primary-500/30 text-purple-300">
                                         <div className="p-2.5 rounded-lg bg-purple-600 text-white font-bold shrink-0"><Mail size={18} /></div>
                                         <div>
                                             <p className="font-bold text-xs text-white">1. Butang Ungu: Yahoo Mail Rasmi</p>

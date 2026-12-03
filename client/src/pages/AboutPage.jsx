@@ -64,7 +64,7 @@ export function AboutPage() {
                         </div>
 
                         <div className="bg-white p-6 rounded-2xl border border-slate-200 hover:border-emerald-500/40 transition-all text-center group">
-                            <div className="w-14 h-14 bg-purple-500/10 border border-purple-500/20 rounded-2xl flex items-center justify-center text-purple-400 mx-auto mb-4 group-hover:scale-110 transition-transform">
+                            <div className="w-14 h-14 bg-primary-500/10 border border-primary-500/20 rounded-2xl flex items-center justify-center text-primary-400 mx-auto mb-4 group-hover:scale-110 transition-transform">
                                 <Users size={28} />
                             </div>
                             <h3 className="font-bold text-lg text-slate-900 mb-2">Khidmat Pelanggan Mesra</h3>

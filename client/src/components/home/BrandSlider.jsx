@@ -50,8 +50,8 @@ export function BrandSlider({ brands, selectedBrandId, onSelectBrand }) {
                         onClick={() => onSelectBrand(selectedBrandId === brand.id ? null : brand.id)}
                     >
                         <div className={`w-20 h-20 rounded-full bg-white shadow-2xl flex items-center justify-center p-2 border-[3px] transition-all duration-700 overflow-hidden ${selectedBrandId === brand.id
-                            ? 'border-indigo-600 ring-8 ring-brand-primary/20 scale-110'
-                            : 'border-transparent group-hover:border-indigo-600/30 group-hover:scale-105'
+                            ? 'border-primary-600 ring-8 ring-brand-primary/20 scale-110'
+                            : 'border-transparent group-hover:border-primary-600/30 group-hover:scale-105'
                             }`}
                         >
                             {brand.logoUrl ? (
@@ -60,7 +60,7 @@ export function BrandSlider({ brands, selectedBrandId, onSelectBrand }) {
                                 <div className="font-black text-3xl text-corporate-black opacity-10 uppercase">{brand.ad[0]}</div>
                             )}
                         </div>
-                        <span className={`text-[12px] font-black uppercase tracking-[0.15em] transition-all duration-300 ${selectedBrandId === brand.id ? 'text-indigo-600 scale-110' : 'text-gray-400 group-hover:text-corporate-black'}`}>
+                        <span className={`text-[12px] font-black uppercase tracking-[0.15em] transition-all duration-300 ${selectedBrandId === brand.id ? 'text-primary-600 scale-110' : 'text-gray-400 group-hover:text-corporate-black'}`}>
                             {brand.ad}
                         </span>
                     </button>

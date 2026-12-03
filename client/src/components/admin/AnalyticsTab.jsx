@@ -152,8 +152,8 @@ export function AnalyticsTab({ data }) {
                         <span className="text-2xl font-black text-white font-mono mt-1 block">{status.menunggu}</span>
                     </div>
 
-                    <div className="rounded-2xl border border-indigo-500/20 bg-indigo-500/5 p-4 text-center">
-                        <ShoppingBag size={20} className="mx-auto text-indigo-400 mb-2" />
+                    <div className="rounded-2xl border border-primary-500/20 bg-primary-500/5 p-4 text-center">
+                        <ShoppingBag size={20} className="mx-auto text-primary-400 mb-2" />
                         <span className="text-[11px] text-slate-400 font-bold block">Dibungkus</span>
                         <span className="text-2xl font-black text-white font-mono mt-1 block">{status.dibungkus}</span>
                     </div>

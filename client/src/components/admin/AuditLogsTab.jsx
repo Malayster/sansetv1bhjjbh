@@ -18,9 +18,9 @@ export function AuditLogsTab({ logs, onRefresh, isLoading }) {
             case 'KEMAS_KINI_CMS':
                 return { label: 'CMS Kandungan', cls: 'bg-amber-500/10 text-amber-400 border-amber-500/20' };
             case 'KEMAS_KINI_STOK':
-                return { label: 'Inventori Stok', cls: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20' };
+                return { label: 'Inventori Stok', cls: 'bg-primary-500/10 text-primary-400 border-primary-500/20' };
             case 'KEMAS_KINI_TETAPAN':
-                return { label: 'Tetapan Kedai', cls: 'bg-purple-500/10 text-purple-400 border-purple-500/20' };
+                return { label: 'Tetapan Kedai', cls: 'bg-primary-500/10 text-primary-400 border-primary-500/20' };
             default:
                 return { label: action || 'Aktiviti', cls: 'bg-slate-800 text-slate-300 border-white/10' };
         }

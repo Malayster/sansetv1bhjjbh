@@ -15,12 +15,12 @@ export function MaintenancePage() {
             </div>
 
             <div className="z-10 max-w-2xl w-full bg-slate-100 backdrop-blur-lg rounded-3xl p-8 md:p-12 border border-slate-200 shadow-2xl">
-                <div className="w-24 h-24 bg-brand-primary rounded-full flex items-center justify-center mx-auto mb-8 shadow-lg shadow-indigo-500/20 animate-pulse">
+                <div className="w-24 h-24 bg-brand-primary rounded-full flex items-center justify-center mx-auto mb-8 shadow-lg shadow-primary-500/20 animate-pulse">
                     <Settings size={48} className="text-emerald-600 animate-spin-slow" />
                 </div>
 
                 <h1 className="text-4xl md:text-5xl font-black text-slate-900 mb-6 tracking-tight">
-                    MOD <span className="text-indigo-600">PENYELENGGARAAN</span>
+                    MOD <span className="text-primary-600">PENYELENGGARAAN</span>
                 </h1>
 
                 <p className="text-lg md:text-xl text-gray-300 mb-8 leading-relaxed">
@@ -37,7 +37,7 @@ export function MaintenancePage() {
                     <p className="text-sm text-gray-400">Untuk sebarang pertanyaan kecemasan atau bantuan:</p>
                     <a
                         href="mailto:support@dinoempire.my"
-                        className="text-indigo-600 font-bold hover:text-slate-900 transition-colors text-lg"
+                        className="text-primary-600 font-bold hover:text-slate-900 transition-colors text-lg"
                     >
                         support@dinoempire.my
                     </a>

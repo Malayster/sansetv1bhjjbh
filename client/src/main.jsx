@@ -4,6 +4,7 @@ import App from './App.jsx';
 import './index.css';
 import './fonts.css';
 import './tema.css';
+import './theme.css';
 
 // Nyahaktifkan sebarang Service Worker & Cache Storage Workbox lama secara senyap (tanpa reload)
 if (typeof window !== 'undefined') {

@@ -1,43 +1,43 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-brand-primary: #4f46e5;
+  --color-brand-primary: #0E5E45;
 
-  --color-corporate-black: #0f172a;
+  --color-corporate-black: #093C2D;
 
-  --color-action-red: #dc2a12;
+  --color-action-red: #B42318;
 
   --color-bg-white: #ffffff;
-  --color-bg-soft: #f8fafc;
+  --color-bg-soft: #F7F9F7;
 
-  --color-text-gray: #64748b;
-  --color-text-main: #0f172a;
+  --color-text-gray: #6C7A72;
+  --color-text-main: #10201A;
 
-  --color-primary-50: #f5f3ff;
-  --color-primary-100: #ede9fe;
-  --color-primary-200: #ddd6fe;
-  --color-primary-300: #c4b5fd;
-  --color-primary-400: #a78bfa;
-  --color-primary-500: #8b5cf6;
-  --color-primary-600: #7c3aed;
-  --color-primary-700: #6d28d9;
-  --color-primary-800: #5b21b6;
-  --color-primary-900: #4c1d95;
-  --color-primary: #4f46e5;
+  --color-primary-50: #ECF7F2;
+  --color-primary-100: #D6EFE4;
+  --color-primary-200: #AEDFC7;
+  --color-primary-300: #7FC9A5;
+  --color-primary-400: #4FAE83;
+  --color-primary-500: #2B9468;
+  --color-primary-600: #16794F;
+  --color-primary-700: #0E5E45;
+  --color-primary-800: #0B4A37;
+  --color-primary-900: #093C2D;
+  --color-primary: #0E5E45;
   --color-primary-foreground: #ffffff;
 
-  --color-secondary-50: #f8fafc;
-  --color-secondary-100: #f1f5f9;
-  --color-secondary-200: #e2e8f0;
-  --color-secondary-300: #cbd5e1;
-  --color-secondary-400: #94a3b8;
-  --color-secondary-500: #64748b;
-  --color-secondary-600: #475569;
-  --color-secondary-700: #334155;
-  --color-secondary-800: #1e293b;
-  --color-secondary-900: #0f172a;
-  --color-secondary: #0f172a;
-  --color-secondary-foreground: #4f46e5;
+  --color-secondary-50: #F7F9F7;
+  --color-secondary-100: #EFF3F0;
+  --color-secondary-200: #E4E9E5;
+  --color-secondary-300: #CBD8D0;
+  --color-secondary-400: #9AA8A0;
+  --color-secondary-500: #6C7A72;
+  --color-secondary-600: #4C5A52;
+  --color-secondary-700: #33413A;
+  --color-secondary-800: #1C2B24;
+  --color-secondary-900: #10201A;
+  --color-secondary: #10201A;
+  --color-secondary-foreground: #0E5E45;
 
   --color-neutral-50: #ffffff;
   --color-neutral-100: #f8fafc;
@@ -78,8 +78,8 @@
         --foreground: 222.2 84% 4.9%;
 
         /* E-Market Corporate Colors */
-        --primary: 243 75% 59%;
-        /* Premium Indigo */
+        --primary: 163 74% 21%;
+        /* Premium Emerald */
         --primary-foreground: 0 0% 100%;
 
         --secondary: 215.4 16.3% 46.9%;
@@ -98,7 +98,7 @@
 
         --border: 214.3 31.8% 91.4%;
         --input: 214.3 31.8% 91.4%;
-        --ring: 243 75% 59%;
+        --ring: 163 74% 21%;
         --radius: 0.5rem;
     }
 
@@ -132,43 +132,43 @@
 /* ===== CSS Variables & Design System ===== */
 :root {
     /* E-Market Corporate Colors */
-    --color-primary: #4f46e5;
-    /* Ana Marka Rengi - Indigo Blue */
-    --color-primary-dark: #4338ca;
-    --color-primary-light: #818cf8;
-    --color-secondary: #0f172a;
-    /* Kurumsal Koyu Lacivert/Siyah (slate-900) */
-    --color-accent: #f43f5e;
+    --color-primary: #0E5E45;
+    /* Warna Brand — Premium Emerald */
+    --color-primary-dark: #0B4A37;
+    --color-primary-light: #4FAE83;
+    --color-secondary: #093C2D;
+    /* Hijau gelap mendalam */
+    --color-accent: #C9A227;
     /* Aksiyon Pembesi/Kirmizisi (rose-500) */
-    --color-neutral: #64748b;
+    --color-neutral: #6C7A72;
     /* Metin Grisi (slate-500) */
 
     /* Neutrals - Light Theme */
     --color-bg: #FFFFFF;
-    --color-bg-secondary: #F8FAFC;
-    --color-bg-tertiary: #F1F5F9;
+    --color-bg-secondary: #F7F9F7;
+    --color-bg-tertiary: #EFF3F0;
     --color-surface: #FFFFFF;
-    --color-text: #0F172A;
+    --color-text: #10201A;
     /* Corporate Slate-900 */
-    --color-text-secondary: #64748B;
-    --color-text-muted: #94A3B8;
+    --color-text-secondary: #6C7A72;
+    --color-text-muted: #9AA8A0;
     /* Concrete Gray */
 
     /* Gradients */
-    --gradient-primary: linear-gradient(135deg, #4f46e5 0%, #312e81 100%);
-    --gradient-secondary: linear-gradient(135deg, #4f46e5 0%, #f43f5e 100%);
-    --gradient-accent: linear-gradient(135deg, #0f172a 0%, #334155 100%);
-    --gradient-hero: linear-gradient(135deg, rgba(79, 70, 229, 0.1) 0%, rgba(244, 63, 94, 0.05) 100%);
+    --gradient-primary: linear-gradient(135deg, #0E5E45 0%, #06291E 100%);
+    --gradient-secondary: linear-gradient(135deg, #0E5E45 0%, #C9A227 100%);
+    --gradient-accent: linear-gradient(135deg, #093C2D 0%, #16794F 100%);
+    --gradient-hero: linear-gradient(135deg, rgba(14, 94, 69, 0.07) 0%, rgba(201, 162, 39, 0.06) 100%);
 
     /* Shadows */
     --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
     --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.1);
     --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.1);
     --shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.15);
-    --shadow-glow: 0 0 30px rgba(79, 70, 229, 0.3);
+    --shadow-glow: 0 0 30px rgba(14, 94, 69, 0.22);
 
     /* Typography */
-    --font-primary: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-primary: 'DM Sans', 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-display: 'Outfit', 'Roboto', 'Inter', sans-serif;
 
     /* Spacing */
